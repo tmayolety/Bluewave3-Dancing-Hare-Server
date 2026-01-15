@@ -102,7 +102,17 @@ git push
 
    O instalar manualmente (ver sección "Ubuntu (PC Industrial)")
 
+> Nota: el script copia todo a `/opt/alarms-history` y crea el servicio
+> `alarms-history`. El repo clonado queda en `/home/<usuario>/Bluewave3-Mirage-Server`
+> (solo para referencia). El servicio SIEMPRE apunta a `/opt/alarms-history`.
+
 3. **Configurar conexión al PLC:**
+   **Opción rápida (recomendada):**
+   ```bash
+   sudo /opt/alarms-history/setup_ubuntu.sh
+   ```
+
+   **Opción manual:**
    ```bash
    sudo nano /opt/alarms-history/config.py
    # O usar variables de entorno en el servicio systemd
