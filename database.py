@@ -1,0 +1,306 @@
+"""
+Módulo de base de datos para el servidor de datos históricos.
+Maneja la creación de tablas y operaciones de base de datos.
+"""
+import sqlite3
+import logging
+from datetime import datetime
+from typing import Optional, List, Dict, Any
+from contextlib import contextmanager
+
+logger = logging.getLogger(__name__)
+
+# Estados de alarma según el código del AMS
+ALARM_STATE_NO_ACTIVE = 0
+ALARM_STATE_ACTIVE = 1
+ALARM_STATE_ACKNOWLEDGED = 2
+ALARM_STATE_RESET = 3
+ALARM_STATE_ACKNOWLEDGED_RESET = 4
+
+class Database:
+    def __init__(self, db_path: str = "alarms_history.db"):
+        """
+        Inicializa la conexión a la base de datos.
+        
+        Args:
+            db_path: Ruta al archivo de base de datos SQLite
+        """
+        self.db_path = db_path
+        self._init_database()
+    
+    def _init_database(self):
+        """Inicializa las tablas de la base de datos si no existen"""
+        with self._get_connection() as conn:
+            cursor = conn.cursor()
+            
+            # Tabla de alarmas (catálogo de alarmas)
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS alarms_catalog (
+                    alarm_id TEXT PRIMARY KEY,
+                    description TEXT NOT NULL,
+                    group_name TEXT,
+                    type TEXT,
+                    signal_id TEXT,
+                    operator TEXT,
+                    condition_value TEXT,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+            
+            # Tabla de histórico de cambios de estado de alarmas
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS alarms_history (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    alarm_id TEXT NOT NULL,
+                    state INTEGER NOT NULL,
+                    previous_state INTEGER,
+                    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (alarm_id) REFERENCES alarms_catalog(alarm_id)
+                )
+            """)
+            
+            # Índices para mejorar el rendimiento de consultas
+            cursor.execute("""
+                CREATE INDEX IF NOT EXISTS idx_alarms_history_alarm_id 
+                ON alarms_history(alarm_id)
+            """)
+            
+            cursor.execute("""
+                CREATE INDEX IF NOT EXISTS idx_alarms_history_timestamp 
+                ON alarms_history(timestamp DESC)
+            """)
+            
+            cursor.execute("""
+                CREATE INDEX IF NOT EXISTS idx_alarms_history_state 
+                ON alarms_history(state)
+            """)
+            
+            conn.commit()
+            logger.info("✅ Base de datos inicializada correctamente")
+    
+    @contextmanager
+    def _get_connection(self):
+        """Context manager para obtener conexiones a la base de datos"""
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row  # Permite acceso por nombre de columna
+        try:
+            yield conn
+        finally:
+            conn.close()
+    
+    def insert_alarm_catalog(self, alarm_id: str, description: str, 
+                            group_name: str = None, type: str = None,
+                            signal_id: str = None, operator: str = None,
+                            condition_value: str = None) -> bool:
+        """
+        Inserta o actualiza una alarma en el catálogo.
+        
+        Returns:
+            True si se insertó/actualizó correctamente
+        """
+        try:
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute("""
+                    INSERT OR REPLACE INTO alarms_catalog 
+                    (alarm_id, description, group_name, type, signal_id, operator, condition_value, updated_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+                """, (alarm_id, description, group_name, type, signal_id, operator, condition_value))
+                conn.commit()
+                return True
+        except Exception as e:
+            logger.error(f"❌ Error insertando alarma en catálogo {alarm_id}: {e}")
+            return False
+    
+    def get_alarm_last_state(self, alarm_id: str) -> Optional[int]:
+        """
+        Obtiene el último estado registrado de una alarma.
+        
+        Returns:
+            Estado de la alarma (0-4) o None si no hay registros
+        """
+        try:
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute("""
+                    SELECT state FROM alarms_history
+                    WHERE alarm_id = ?
+                    ORDER BY timestamp DESC
+                    LIMIT 1
+                """, (alarm_id,))
+                row = cursor.fetchone()
+                return row[0] if row else None
+        except Exception as e:
+            logger.error(f"❌ Error obteniendo último estado de alarma {alarm_id}: {e}")
+            return None
+    
+    def insert_alarm_state_change(self, alarm_id: str, state: int, 
+                                  previous_state: Optional[int] = None) -> bool:
+        """
+        Inserta un cambio de estado de alarma en el histórico.
+        
+        Args:
+            alarm_id: ID de la alarma
+            state: Nuevo estado (0-4)
+            previous_state: Estado anterior (opcional, se obtiene automáticamente si no se proporciona)
+        
+        Returns:
+            True si se insertó correctamente
+        """
+        try:
+            # Si no se proporciona el estado anterior, obtenerlo de la BD
+            if previous_state is None:
+                previous_state = self.get_alarm_last_state(alarm_id)
+            
+            # Solo insertar si el estado cambió
+            if previous_state is not None and previous_state == state:
+                return False  # No hay cambio, no insertar
+            
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute("""
+                    INSERT INTO alarms_history (alarm_id, state, previous_state, timestamp)
+                    VALUES (?, ?, ?, CURRENT_TIMESTAMP)
+                """, (alarm_id, state, previous_state))
+                conn.commit()
+                
+                logger.debug(f"📝 Cambio de estado registrado: alarma {alarm_id} {previous_state} → {state}")
+                return True
+        except Exception as e:
+            logger.error(f"❌ Error insertando cambio de estado para alarma {alarm_id}: {e}")
+            return False
+    
+    def get_alarm_history(self, alarm_id: str = None, limit: int = 100, 
+                         offset: int = 0, state: int = None,
+                         start_date: datetime = None, end_date: datetime = None) -> List[Dict[str, Any]]:
+        """
+        Obtiene el histórico de cambios de estado de alarmas.
+        
+        Args:
+            alarm_id: ID de alarma específica (None para todas)
+            limit: Número máximo de registros a retornar
+            offset: Offset para paginación
+            state: Filtrar por estado específico
+            start_date: Fecha de inicio para filtrar
+            end_date: Fecha de fin para filtrar
+        
+        Returns:
+            Lista de diccionarios con los registros del histórico
+        """
+        try:
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+                
+                # Construir query dinámicamente
+                query = """
+                    SELECT 
+                        h.id,
+                        h.alarm_id,
+                        a.description,
+                        a.group_name,
+                        h.state,
+                        h.previous_state,
+                        h.timestamp
+                    FROM alarms_history h
+                    LEFT JOIN alarms_catalog a ON h.alarm_id = a.alarm_id
+                    WHERE 1=1
+                """
+                params = []
+                
+                if alarm_id:
+                    query += " AND h.alarm_id = ?"
+                    params.append(alarm_id)
+                
+                if state is not None:
+                    query += " AND h.state = ?"
+                    params.append(state)
+                
+                if start_date:
+                    query += " AND h.timestamp >= ?"
+                    params.append(start_date.isoformat())
+                
+                if end_date:
+                    query += " AND h.timestamp <= ?"
+                    params.append(end_date.isoformat())
+                
+                query += " ORDER BY h.timestamp DESC LIMIT ? OFFSET ?"
+                params.extend([limit, offset])
+                
+                cursor.execute(query, params)
+                rows = cursor.fetchall()
+                
+                # Convertir a lista de diccionarios
+                result = []
+                for row in rows:
+                    result.append({
+                        "id": row["id"],
+                        "alarm_id": row["alarm_id"],
+                        "description": row["description"],
+                        "group": row["group_name"],
+                        "state": row["state"],
+                        "previous_state": row["previous_state"],
+                        "timestamp": row["timestamp"]
+                    })
+                
+                return result
+        except Exception as e:
+            logger.error(f"❌ Error obteniendo histórico de alarmas: {e}")
+            return []
+    
+    def get_alarm_statistics(self, alarm_id: str = None, 
+                            start_date: datetime = None, 
+                            end_date: datetime = None) -> Dict[str, Any]:
+        """
+        Obtiene estadísticas de alarmas.
+        
+        Returns:
+            Diccionario con estadísticas (total cambios, por estado, etc.)
+        """
+        try:
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+                
+                query = """
+                    SELECT 
+                        COUNT(*) as total_changes,
+                        COUNT(DISTINCT alarm_id) as unique_alarms,
+                        SUM(CASE WHEN state = 0 THEN 1 ELSE 0 END) as no_active_count,
+                        SUM(CASE WHEN state = 1 THEN 1 ELSE 0 END) as active_count,
+                        SUM(CASE WHEN state = 2 THEN 1 ELSE 0 END) as acknowledged_count,
+                        SUM(CASE WHEN state = 3 THEN 1 ELSE 0 END) as reset_count,
+                        SUM(CASE WHEN state = 4 THEN 1 ELSE 0 END) as acknowledged_reset_count
+                    FROM alarms_history
+                    WHERE 1=1
+                """
+                params = []
+                
+                if alarm_id:
+                    query += " AND alarm_id = ?"
+                    params.append(alarm_id)
+                
+                if start_date:
+                    query += " AND timestamp >= ?"
+                    params.append(start_date.isoformat())
+                
+                if end_date:
+                    query += " AND timestamp <= ?"
+                    params.append(end_date.isoformat())
+                
+                cursor.execute(query, params)
+                row = cursor.fetchone()
+                
+                return {
+                    "total_changes": row["total_changes"],
+                    "unique_alarms": row["unique_alarms"],
+                    "by_state": {
+                        "no_active": row["no_active_count"],
+                        "active": row["active_count"],
+                        "acknowledged": row["acknowledged_count"],
+                        "reset": row["reset_count"],
+                        "acknowledged_reset": row["acknowledged_reset_count"]
+                    }
+                }
+        except Exception as e:
+            logger.error(f"❌ Error obteniendo estadísticas: {e}")
+            return {}

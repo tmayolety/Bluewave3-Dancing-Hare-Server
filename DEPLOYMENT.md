@@ -1,0 +1,362 @@
+# Guía de Despliegue - Servidor de Datos Históricos
+
+## Arquitectura del Sistema
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    PC INDUSTRIAL (Ubuntu)                    │
+│  (Servidor donde se ejecuta el Historical Server)           │
+│                                                              │
+│  ┌──────────────────────┐                                   │
+│  │  Historical Server   │                                   │
+│  │  (Este proyecto)     │                                   │
+│  │                      │                                   │
+│  │  - OPC UA Client ────┼──────────────────┐               │
+│  │  - Monitor          │                  │               │
+│  │  - API REST         │                  │               │
+│  │  - Database         │                  │               │
+│  └──────────────────────┘                  │               │
+│                                            │               │
+│                                    ┌───────▼───────┐      │
+│                                    │     PLC       │      │
+│                                    │  (192.168.x.x)│      │
+│                                    │  OPC UA :4840 │      │
+│                                    └───────────────┘      │
+└─────────────────────────────────────────────────────────────┘
+
+NOTA: El Historical Server se conecta DIRECTAMENTE al PLC vía OPC UA,
+      no necesita el AMS Server para funcionar.
+
+┌─────────────────────────────────────────────────────────────┐
+│              PC DE DESARROLLO                               │
+│  (Tu PC actual - solo para desarrollo)                      │
+│                                                              │
+│  - Código fuente                                            │
+│  - Git repository                                           │
+│  - Testing                                                  │
+└─────────────────────────────────────────────────────────────┘
+```
+
+## Pasos de Despliegue
+
+### 1. En tu PC de Desarrollo (Actual)
+
+**Preparar el código para producción:**
+
+```bash
+# 1. Asegúrate de que todo funciona localmente
+py -m pip install -r requirements.txt
+py import_alarms.py
+py start_server.py  # Para probar (necesitarás acceso al PLC o simular)
+
+# 2. Verificar que no hay errores
+py -m py_compile *.py
+
+# 3. Preparar para transferir al PC industrial
+# Opción A: Usar Git (recomendado)
+git add .
+git commit -m "Preparado para producción"
+git push
+
+# Opción B: Copiar archivos manualmente
+# (Ver sección "Transferir Código al PC Industrial")
+```
+
+### 2. En el PC Industrial (Servidor Histórico)
+
+**Opciones para desplegar:**
+
+#### Opción A: Copiar archivos manualmente
+
+1. **Transferir archivos al PC industrial:**
+   - Copia todos los archivos `.py` al PC industrial
+   - Copia `alarms.json` al PC industrial
+   - Copia `requirements.txt` al PC industrial
+
+2. **En el PC industrial, instalar dependencias:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Importar alarmas:**
+   ```bash
+   python import_alarms.py
+   ```
+
+4. **Configurar para que inicie automáticamente:**
+   - Ver sección "Configuración de Inicio Automático"
+
+#### Opción B: Usar Git (recomendado)
+
+1. **En el PC industrial (Ubuntu), clonar el repositorio:**
+   ```bash
+   cd /opt
+   sudo git clone <url-del-repositorio> alarms-history
+   cd alarms-history
+   ```
+
+2. **Ejecutar script de instalación:**
+   ```bash
+   sudo ./install_ubuntu.sh
+   ```
+
+   O instalar manualmente (ver sección "Ubuntu (PC Industrial)")
+
+3. **Configurar conexión al PLC:**
+   ```bash
+   sudo nano /opt/alarms-history/config.py
+   # O usar variables de entorno en el servicio systemd
+   ```
+
+4. **Iniciar servicio:**
+   ```bash
+   sudo systemctl start alarms-history
+   sudo systemctl enable alarms-history
+   ```
+
+## Configuración en el PC Industrial
+
+### 1. Ajustar Configuración del PLC
+
+Edita `config.py` o usa variables de entorno para configurar la conexión al PLC:
+
+```python
+# En config.py o como variables de entorno:
+PLC_IP = "192.168.11.11"        # IP del PLC
+PLC_PORT = 4840                  # Puerto OPC UA del PLC
+PLC_USERNAME = "admin"           # Usuario OPC UA
+PLC_PASSWORD = "wago"            # Contraseña OPC UA
+POLL_INTERVAL = 0.5              # Intervalo de lectura en segundos
+```
+
+O usando variables de entorno:
+```bash
+export PLC_IP="192.168.11.11"
+export PLC_PORT="4840"
+export PLC_USERNAME="admin"
+export PLC_PASSWORD="wago"
+export POLL_INTERVAL="0.5"
+```
+
+### 2. Verificar Conexión al PLC
+
+El monitor se conecta directamente al PLC vía OPC UA. Verifica:
+
+- **Conectividad de red:** `ping 192.168.11.11`
+- **Puerto OPC UA:** `telnet 192.168.11.11 4840` (debe estar abierto)
+- **Credenciales OPC UA:** Deben coincidir con las del PLC
+
+### 3. Configuración de Inicio Automático
+
+#### Windows (PC Industrial)
+
+**Crear servicio con NSSM (Non-Sucking Service Manager):**
+
+1. Descargar NSSM: https://nssm.cc/download
+2. Instalar el servicio:
+   ```cmd
+   nssm install AlarmsHistoryServer "C:\Python\python.exe" "C:\ruta\al\proyecto\start_server.py"
+   nssm set AlarmsHistoryServer AppDirectory "C:\ruta\al\proyecto"
+   nssm start AlarmsHistoryServer
+   ```
+
+**O crear un script de inicio (.bat):**
+
+```batch
+@echo off
+cd /d C:\ruta\al\proyecto
+python start_server.py
+```
+
+Y agregarlo al inicio de Windows (Task Scheduler).
+
+#### Ubuntu (PC Industrial)
+
+**Opción A: Usar script de instalación automática (recomendado):**
+
+```bash
+# Desde el directorio del proyecto
+sudo ./install_ubuntu.sh
+```
+
+Este script:
+- Instala dependencias del sistema
+- Crea usuario de servicio
+- Configura entorno virtual Python
+- Instala dependencias Python
+- Importa alarmas
+- Crea servicio systemd
+
+**Opción B: Instalación manual:**
+
+1. **Instalar dependencias:**
+   ```bash
+   sudo apt-get update
+   sudo apt-get install -y python3 python3-pip python3-venv git
+   ```
+
+2. **Crear directorio y usuario:**
+   ```bash
+   sudo mkdir -p /opt/alarms-history
+   sudo useradd -r -s /bin/false -d /opt/alarms-history alarms
+   sudo chown alarms:alarms /opt/alarms-history
+   ```
+
+3. **Copiar archivos:**
+   ```bash
+   sudo cp *.py /opt/alarms-history/
+   sudo cp requirements.txt /opt/alarms-history/
+   sudo cp alarms.json /opt/alarms-history/
+   sudo chown -R alarms:alarms /opt/alarms-history
+   ```
+
+4. **Configurar entorno virtual:**
+   ```bash
+   cd /opt/alarms-history
+   sudo -u alarms python3 -m venv venv
+   sudo -u alarms venv/bin/pip install --upgrade pip
+   sudo -u alarms venv/bin/pip install -r requirements.txt
+   ```
+
+5. **Importar alarmas:**
+   ```bash
+   sudo -u alarms venv/bin/python import_alarms.py
+   ```
+
+6. **Crear servicio systemd:**
+   ```bash
+   sudo nano /etc/systemd/system/alarms-history.service
+   ```
+   
+   Contenido:
+   ```ini
+   [Unit]
+   Description=Alarms History Server
+   After=network.target
+
+   [Service]
+   Type=simple
+   User=alarms
+   WorkingDirectory=/opt/alarms-history
+   Environment="PATH=/opt/alarms-history/venv/bin"
+   ExecStart=/opt/alarms-history/venv/bin/python /opt/alarms-history/start_server.py
+   Restart=always
+   RestartSec=10
+   StandardOutput=journal
+   StandardError=journal
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+7. **Activar servicio:**
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl enable alarms-history.service
+   sudo systemctl start alarms-history.service
+   ```
+
+8. **Verificar estado:**
+   ```bash
+   sudo systemctl status alarms-history
+   sudo journalctl -u alarms-history -f
+   ```
+
+## Verificación Post-Despliegue
+
+### 1. Verificar que el Monitor está Conectado
+
+Revisa los logs del monitor:
+```bash
+# Deberías ver:
+# ✅ Conectado al WebSocket del AMS
+# 📝 Alarma X: 0 → 1  (cuando hay cambios)
+```
+
+### 2. Verificar que la API Responde
+
+```bash
+# Desde el PC industrial o desde otro PC en la red:
+curl http://localhost:8000/health
+
+# O desde un navegador:
+http://<IP_PC_INDUSTRIAL>:8000/docs
+```
+
+### 3. Verificar que se Registran Cambios
+
+```bash
+# Consultar histórico:
+curl http://localhost:8000/api/alarms/history?limit=10
+
+# Deberías ver registros de cambios de estado
+```
+
+## Estructura de Archivos en PC Industrial
+
+```
+C:\AlarmsHistory\  (o /opt/alarms-history en Linux)
+├── alarms.json              # Archivo de definiciones
+├── alarms_history.db         # Base de datos (se crea automáticamente)
+├── database.py
+├── import_alarms.py
+├── alarm_monitor.py
+├── api_server.py
+├── config.py
+├── start_server.py
+├── requirements.txt
+└── logs/                     # (opcional) Carpeta para logs
+```
+
+## Preguntas Frecuentes
+
+### ¿El AMS y el Historical Server deben estar en el mismo PC?
+
+**No necesariamente.** Pueden estar en PCs diferentes siempre que:
+- El Historical Server pueda conectarse al WebSocket del AMS (puerto 8765)
+- Ambos estén en la misma red o haya conectividad de red
+
+### ¿Qué puertos necesito abrir en el firewall?
+
+- **Puerto 8000:** Para la API REST (si quieres acceder desde otros PCs)
+- **Puerto 8765:** Solo si el AMS está en otro servidor (para WebSocket)
+
+### ¿Puedo ejecutar el Historical Server en el mismo PC que el AMS?
+
+**Sí, es la configuración más común y recomendada.** Ambos pueden correr en el mismo PC industrial.
+
+### ¿Cómo actualizo el código en producción?
+
+1. **Si usas Git:**
+   ```bash
+   cd /ruta/al/proyecto
+   git pull
+   # Reiniciar servicio
+   ```
+
+2. **Si copias manualmente:**
+   - Detener el servicio
+   - Copiar nuevos archivos
+   - Reiniciar el servicio
+
+## Troubleshooting
+
+### El monitor no se conecta al PLC
+
+1. Verifica conectividad de red: `ping <PLC_IP>`
+2. Verifica que el puerto OPC UA esté abierto: `telnet <PLC_IP> 4840` o `nc -zv <PLC_IP> 4840`
+3. Verifica las credenciales en `config.py` (username/password)
+4. Verifica que el PLC no tenga demasiadas sesiones abiertas (error "TooManySessions")
+5. Revisa los logs del monitor para ver el error específico
+
+### La API no responde
+
+1. Verifica que el servidor esté corriendo: `netstat -an | findstr 8000`
+2. Revisa logs del servidor
+3. Verifica firewall
+
+### No se registran cambios de estado
+
+1. Verifica que el monitor esté conectado (logs)
+2. Verifica que el AMS esté enviando actualizaciones de alarmas
+3. Verifica permisos de escritura en la base de datos

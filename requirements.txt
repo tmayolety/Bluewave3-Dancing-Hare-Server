@@ -1,0 +1,16 @@
+# Dependencias del servidor de datos históricos
+
+# Base de datos (SQLite viene incluido en Python, pero podemos usar otros)
+# Para PostgreSQL: psycopg2-binary
+# Para MySQL: mysql-connector-python
+
+# OPC UA Client para conectar directamente al PLC
+opcua==0.98.13
+
+# API REST
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# Utilidades
+python-dateutil==2.8.2
+requests==2.31.0

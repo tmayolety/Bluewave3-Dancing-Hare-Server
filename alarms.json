@@ -1,0 +1,4210 @@
+{
+  "41": {
+    "description": "House Battery Insulation Fault",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "41",
+    "operator": "==",
+    "condition": "1"
+  },
+  "42": {
+    "description": "Earth Fault Warning",
+    "group": "Electric",
+    "type": "",
+    "signalId": "42",
+    "operator": "==",
+    "condition": "1"
+  },
+  "43": {
+    "description": "Earth Fault Alarm",
+    "group": "Electric",
+    "type": "",
+    "signalId": "43",
+    "operator": "==",
+    "condition": "1"
+  },
+  "44": {
+    "description": "DEIF PS Gen Alarm",
+    "group": "Generators",
+    "type": "",
+    "signalId": "44",
+    "operator": "==",
+    "condition": "1"
+  },
+  "45": {
+    "description": "DEIF SB Gen Alarm",
+    "group": "Generators",
+    "type": "",
+    "signalId": "45",
+    "operator": "==",
+    "condition": "1"
+  },
+  "46": {
+    "description": "Fridge & Freezer General Alarm",
+    "group": "MSB Starters",
+    "type": "",
+    "signalId": "46",
+    "operator": "==",
+    "condition": "0"
+  },
+  "47": {
+    "description": "ER Fwd Water Tight Door Opened & COG > 3Knots",
+    "group": "Doors",
+    "type": "",
+    "signalId": "46",
+    "operator": "==",
+    "condition": "0"
+  },
+  "50": {
+    "description": "Oily Water Separator Collective Alarm",
+    "group": "ERM",
+    "type": "",
+    "signalId": "50",
+    "operator": "==",
+    "condition": "0"
+  },
+  "52": {
+    "description": "Hamman Sewage Common Alarm",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "52",
+    "operator": "==",
+    "condition": "0"
+  },
+  "53": {
+    "description": "Hamman Sewage Warning",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "53",
+    "operator": "==",
+    "condition": "0"
+  },
+  "55": {
+    "description": "Vacuum Sewage System Pump Fault Trip",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "55",
+    "operator": "==",
+    "condition": "1"
+  },
+  "56": {
+    "description": "Vacuum Sewage System Continuous Running Of Pumps",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "56",
+    "operator": "==",
+    "condition": "1"
+  },
+  "57": {
+    "description": "Door Engine Room Deck Entrance & COG > 3 knots",
+    "group": "Doors",
+    "type": "",
+    "signalId": "59",
+    "operator": "==",
+    "condition": "0"
+  },
+  "59": {
+    "description": "FUSE A1+ Blown DAU A",
+    "group": "Electric",
+    "type": "",
+    "signalId": "60",
+    "operator": "==",
+    "condition": "0"
+  },
+  "60": {
+    "description": "Sea Water PS Generator Flow Switch",
+    "group": "Generators",
+    "type": "",
+    "signalId": "319",
+    "operator": "==",
+    "condition": "1"
+  },
+  "61": {
+    "description": "PS Generator Oil Level  Switch",
+    "group": "Generators",
+    "type": "",
+    "signalId": "62",
+    "operator": "==",
+    "condition": "1"
+  },
+  "62": {
+    "description": "Sea Water SB Generator Flow Switch",
+    "group": "Generators",
+    "type": "",
+    "signalId": "371",
+    "operator": "==",
+    "condition": "1"
+  },
+  "63": {
+    "description": "SB Generator Oil Level Switch",
+    "group": "Generators",
+    "type": "",
+    "signalId": "64",
+    "operator": "==",
+    "condition": "1"
+  },
+  "64": {
+    "description": "Stabiliser Low Oil Alarm",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "68",
+    "operator": "==",
+    "condition": "0"
+  },
+  "65": {
+    "description": "Stabiliser High Temperature Alarm",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "69",
+    "operator": "==",
+    "condition": "0"
+  },
+  "66": {
+    "description": "Air Conditioning Compressor Fault 1",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "78",
+    "operator": "==",
+    "condition": "0"
+  },
+  "67": {
+    "description": "Air Conditioning Compressor Fault 2",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "79",
+    "operator": "==",
+    "condition": "0"
+  },
+  "68": {
+    "description": "Air Conditioning Compressor Fault 3",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "80",
+    "operator": "==",
+    "condition": "0"
+  },
+  "69": {
+    "description": "Air Conditioning Compressor Fault 4",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "81",
+    "operator": "==",
+    "condition": "0"
+  },
+  "70": {
+    "description": "Sea Water Flow Low",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "82",
+    "operator": "==",
+    "condition": "0"
+  },
+  "71": {
+    "description": "Chilled Water Pressure Low",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "",
+    "operator": "==",
+    "condition": "0"
+  },
+  "72": {
+    "description": "Chilled Water Flow Low",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "84",
+    "operator": "==",
+    "condition": "0"
+  },
+  "73": {
+    "description": "PS Generator High Engine Temperature",
+    "group": "Generators",
+    "type": "",
+    "signalId": "85",
+    "operator": "==",
+    "condition": "1"
+  },
+  "74": {
+    "description": "PS Generator Oil Pressure Alarm",
+    "group": "Generators",
+    "type": "",
+    "signalId": "86",
+    "operator": "==",
+    "condition": "1"
+  },
+  "75": {
+    "description": "PS Generator Fuel Line Leak",
+    "group": "Generators",
+    "type": "",
+    "signalId": "87",
+    "operator": "==",
+    "condition": "1"
+  },
+  "76": {
+    "description": "PS Generator Coolant Pressure",
+    "group": "Generators",
+    "type": "",
+    "signalId": "88",
+    "operator": "==",
+    "condition": "1"
+  },
+  "77": {
+    "description": "PS Generator High Oil Temperature",
+    "group": "Generators",
+    "type": "",
+    "signalId": "89",
+    "operator": "==",
+    "condition": "1"
+  },
+  "78": {
+    "description": "PS Generator Coolant Level Low",
+    "group": "Generators",
+    "type": "",
+    "signalId": "90",
+    "operator": "==",
+    "condition": "1"
+  },
+  "79": {
+    "description": "SB Generator High Engine Temperature",
+    "group": "Generators",
+    "type": "",
+    "signalId": "91",
+    "operator": "==",
+    "condition": "1"
+  },
+  "80": {
+    "description": "SB Generator Oil Pressure Alarm",
+    "group": "Generators",
+    "type": "",
+    "signalId": "92",
+    "operator": "==",
+    "condition": "1"
+  },
+  "81": {
+    "description": "SB Generator Fuel Line Leak",
+    "group": "Generators",
+    "type": "",
+    "signalId": "93",
+    "operator": "==",
+    "condition": "1"
+  },
+  "82": {
+    "description": "SB Generator Coolant Pressure",
+    "group": "Generators",
+    "type": "",
+    "signalId": "94",
+    "operator": "==",
+    "condition": "1"
+  },
+  "83": {
+    "description": "SB Generator High Oil Temperature",
+    "group": "Generators",
+    "type": "",
+    "signalId": "95",
+    "operator": "==",
+    "condition": "1"
+  },
+  "84": {
+    "description": "SB Generator Coolant Level Low",
+    "group": "Generators",
+    "type": "",
+    "signalId": "96",
+    "operator": "==",
+    "condition": "1"
+  },
+  "85": {
+    "description": "Failure on alarm Column",
+    "group": "Electric",
+    "type": "",
+    "signalId": "",
+    "operator": "==",
+    "condition": "0"
+  },
+  "88": {
+    "description": "FUSE A2+ Blown DAU A",
+    "group": "Electric",
+    "type": "",
+    "signalId": "100",
+    "operator": "==",
+    "condition": "0"
+  },
+  "89": {
+    "description": "DAUA Main Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "118",
+    "operator": "==",
+    "condition": "0"
+  },
+  "90": {
+    "description": "DAUA Emergency Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "119",
+    "operator": "==",
+    "condition": "0"
+  },
+  "91": {
+    "description": "FUSE A3+ Blown DAU A",
+    "group": "Electric",
+    "type": "",
+    "signalId": "120",
+    "operator": "==",
+    "condition": "0"
+  },
+  "92": {
+    "description": "House Battery Voltage High High Voltage",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "169",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "93": {
+    "description": "House Battery Voltage High Voltage",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "169",
+    "operator": ">",
+    "condition": "H"
+  },
+  "94": {
+    "description": "House Battery Voltage Low Voltage",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "169",
+    "operator": "<",
+    "condition": "L"
+  },
+  "95": {
+    "description": "House Battery Voltage Low Low Voltage",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "169",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "96": {
+    "description": "Temperature PLC Cabinet High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "177",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "97": {
+    "description": "Temperature PLC Cabinet High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "177",
+    "operator": ">",
+    "condition": "H"
+  },
+  "98": {
+    "description": "Temperature Central Cabinet High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "178",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "99": {
+    "description": "Temperature Central Cabinet High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "178",
+    "operator": ">",
+    "condition": "H"
+  },
+  "100": {
+    "description": "Temperature AC Cabinet High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "179",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "101": {
+    "description": "Temperature AC Cabinet High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "179",
+    "operator": ">",
+    "condition": "H"
+  },
+  "102": {
+    "description": "PS Shaft Oil Level",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "181",
+    "operator": "==",
+    "condition": "0"
+  },
+  "103": {
+    "description": "PS Shaft Flow Alarm",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "182",
+    "operator": "==",
+    "condition": "1"
+  },
+  "104": {
+    "description": "SB Shaft Oil Level",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "183",
+    "operator": "==",
+    "condition": "0"
+  },
+  "105": {
+    "description": "SB Shaft Flow Alarm",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "184",
+    "operator": "==",
+    "condition": "1"
+  },
+  "106": {
+    "description": "Purifier Tripped",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "185",
+    "operator": "==",
+    "condition": "0"
+  },
+  "107": {
+    "description": "Water Maker Pre Alarm",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "",
+    "operator": "==",
+    "condition": "0"
+  },
+  "108": {
+    "description": "Water Maker General Shut Down Alarm",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "",
+    "operator": "==",
+    "condition": "0"
+  },
+  "109": {
+    "description": "ME PS Batteries Insulation Fault Feedback",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "191",
+    "operator": "==",
+    "condition": "1"
+  },
+  "110": {
+    "description": "ME SB Batteries Insulation Fault Feedback",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "192",
+    "operator": "==",
+    "condition": "1"
+  },
+  "111": {
+    "description": "Bilge Engine Room",
+    "group": "Bilges",
+    "type": "",
+    "signalId": "193",
+    "operator": "==",
+    "condition": "0"
+  },
+  "112": {
+    "description": "Bilge Engine Room High High",
+    "group": "Bilges",
+    "type": "",
+    "signalId": "194",
+    "operator": "==",
+    "condition": "0"
+  },
+  "113": {
+    "description": "Engine Room Aft Water Tight Door ans NMEA_SOG > 3Knots",
+    "group": "Doors",
+    "type": "",
+    "signalId": "195",
+    "operator": "==",
+    "condition": "0"
+  },
+  "115": {
+    "description": "PS Generator Batteries Insulation Feedback",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "196",
+    "operator": "==",
+    "condition": "1"
+  },
+  "116": {
+    "description": "SB Generator Batteries Insulation Feedback",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "197",
+    "operator": "==",
+    "condition": "1"
+  },
+  "117": {
+    "description": "DAU3 Main Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "198",
+    "operator": "==",
+    "condition": "0"
+  },
+  "118": {
+    "description": "DAU3 Emergency Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "199",
+    "operator": "==",
+    "condition": "0"
+  },
+  "119": {
+    "description": "FUSE A1+ Blown DAU 3",
+    "group": "Electric",
+    "type": "",
+    "signalId": "200",
+    "operator": "==",
+    "condition": "0"
+  },
+  "120": {
+    "description": "ME PS Batteries Voltage High High",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "201",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "121": {
+    "description": "ME PS Batteries Voltage High",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "201",
+    "operator": ">",
+    "condition": "H"
+  },
+  "122": {
+    "description": "ME PS Batteries Voltage Low",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "201",
+    "operator": "<",
+    "condition": "L"
+  },
+  "123": {
+    "description": "ME PS Batteries Voltage Low Low",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "201",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "124": {
+    "description": "ME SB Batteries Voltage High High",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "202",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "125": {
+    "description": "ME SB Batteries Voltage High",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "202",
+    "operator": ">",
+    "condition": "H"
+  },
+  "126": {
+    "description": "ME SB Batteries Voltage Low",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "202",
+    "operator": "<",
+    "condition": "L"
+  },
+  "127": {
+    "description": "ME SB Batteries Voltage Low Low",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "202",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "128": {
+    "description": "PS Generator Batteries Voltage High High",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "203",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "129": {
+    "description": "PS Generator Batteries Voltage High",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "203",
+    "operator": ">",
+    "condition": "H"
+  },
+  "130": {
+    "description": "PS Generator Batteries Voltage Low",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "203",
+    "operator": "<",
+    "condition": "L"
+  },
+  "131": {
+    "description": "PS Generator Batteries Voltage Low Low",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "203",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "132": {
+    "description": "SB Generator Batteries Voltage High High",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "204",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "133": {
+    "description": "SB Generator Batteries Voltage High",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "204",
+    "operator": ">",
+    "condition": "H"
+  },
+  "134": {
+    "description": "SB Generator Batteries Voltage Low",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "204",
+    "operator": "<",
+    "condition": "L"
+  },
+  "135": {
+    "description": "SB Generator Batteries Voltage Low Low",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "204",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "136": {
+    "description": "Tank Fuel #8 High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "205",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "137": {
+    "description": "Tank Fuel #8 High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "205",
+    "operator": ">",
+    "condition": "H"
+  },
+  "138": {
+    "description": "Tank PS Day High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "206",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "139": {
+    "description": "Tank PS Day High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "206",
+    "operator": ">",
+    "condition": "H"
+  },
+  "140": {
+    "description": "Tank PS Day Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "206",
+    "operator": "<",
+    "condition": "L"
+  },
+  "141": {
+    "description": "Tank PS Day  Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "206",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "142": {
+    "description": "Tank SB Day High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "207",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "143": {
+    "description": "Tank SB Day High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "207",
+    "operator": ">",
+    "condition": "H"
+  },
+  "144": {
+    "description": "Tank SB Day Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "207",
+    "operator": "<",
+    "condition": "L"
+  },
+  "145": {
+    "description": "Tank SB Day Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "207",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "146": {
+    "description": "Tank Black Water High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "248",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "147": {
+    "description": "Tank Black Water High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "248",
+    "operator": ">",
+    "condition": "H"
+  },
+  "148": {
+    "description": "Tank Black Water Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "248",
+    "operator": "<",
+    "condition": "L"
+  },
+  "149": {
+    "description": "Tank Black Water Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "248",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "150": {
+    "description": "Tank Dirty Oil High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "209",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "151": {
+    "description": "Tank Dirty Oil High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "209",
+    "operator": ">",
+    "condition": "H"
+  },
+  "152": {
+    "description": "Tank Dirty Oil Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "209",
+    "operator": "<",
+    "condition": "L"
+  },
+  "153": {
+    "description": "Tank Dirty Oil Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "209",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "154": {
+    "description": "Tank Clean Oil High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "210",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "155": {
+    "description": "Tank Clean Oil High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "210",
+    "operator": ">",
+    "condition": "H"
+  },
+  "156": {
+    "description": "Tank Clean Oil Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "210",
+    "operator": "<",
+    "condition": "L"
+  },
+  "157": {
+    "description": "Tank Clean Oil Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "210",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "158": {
+    "description": "Engine Room Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "180",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "159": {
+    "description": "Engine Room Temperature High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "180",
+    "operator": ">",
+    "condition": "H"
+  },
+  "162": {
+    "description": "PS Shaft High Oil Temperature. FWD High High",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "213",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "163": {
+    "description": "PS Shaft High Oil Temperature. FWD High",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "213",
+    "operator": ">",
+    "condition": "H"
+  },
+  "164": {
+    "description": "SB Shaft High Oil Temperature. FWD High High",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "214",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "165": {
+    "description": "SB Shaft High Oil Temperature. FWD High",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "214",
+    "operator": ">",
+    "condition": "H"
+  },
+  "166": {
+    "description": "Calorifiers Temperature #1 High High",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "215",
+    "operator": ">",
+    "condition": "H"
+  },
+  "167": {
+    "description": "Calorifiers Temperature #1 Low",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "215",
+    "operator": "<",
+    "condition": "L"
+  },
+  "168": {
+    "description": "Calorifiers Temperature #2 High",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "216",
+    "operator": ">",
+    "condition": "H"
+  },
+  "169": {
+    "description": "Calorifiers Temperature #2 Low",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "216",
+    "operator": "<",
+    "condition": "L"
+  },
+  "170": {
+    "description": "Calorifiers Temperature #3 High",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "217",
+    "operator": ">",
+    "condition": "H"
+  },
+  "171": {
+    "description": "Calorifiers Temperature #3 Low",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "217",
+    "operator": "<",
+    "condition": "L"
+  },
+  "172": {
+    "description": "Calorifiers Temperature #4 High",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "218",
+    "operator": ">",
+    "condition": "H"
+  },
+  "173": {
+    "description": "Calorifiers Temperature #4 Low",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "218",
+    "operator": "<",
+    "condition": "L"
+  },
+  "174": {
+    "description": "Steering Gear 1 Low Oil Level",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "225",
+    "operator": "==",
+    "condition": "0"
+  },
+  "175": {
+    "description": "Steering Gear 1 Low Pressure Alarm",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "",
+    "operator": "==",
+    "condition": "0"
+  },
+  "176": {
+    "description": "Steering Gear 1 High Filter DP",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "227",
+    "operator": "==",
+    "condition": "0"
+  },
+  "177": {
+    "description": "Steering Gear 1 Hydraulic Lock",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "",
+    "operator": "==",
+    "condition": "0"
+  },
+  "178": {
+    "description": "Steering Gear 1 Fault On Power Pack",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "229",
+    "operator": "==",
+    "condition": "0"
+  },
+  "180": {
+    "description": "Steering Gear 2 Low Oil Level",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "231",
+    "operator": "==",
+    "condition": "0"
+  },
+  "181": {
+    "description": "Steering Gear 2 Low Pressure Alarm",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "",
+    "operator": "==",
+    "condition": "0"
+  },
+  "182": {
+    "description": "Steering Gear 2 High Filter DP",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "233",
+    "operator": "==",
+    "condition": "0"
+  },
+  "183": {
+    "description": "Steering Gear 2 Hydraulic Lock",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "",
+    "operator": "==",
+    "condition": "0"
+  },
+  "184": {
+    "description": "Steering Gear 2 Fault On Power Pack",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "235",
+    "operator": "==",
+    "condition": "0"
+  },
+  "187": {
+    "description": "Steering Oil Reservoir Tank",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "237",
+    "operator": "==",
+    "condition": "0"
+  },
+  "188": {
+    "description": "Passarelle Low Oil Level",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "239",
+    "operator": "==",
+    "condition": "0"
+  },
+  "189": {
+    "description": "Passarelle High Oil Temperature",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "240",
+    "operator": "==",
+    "condition": "0"
+  },
+  "190": {
+    "description": "Bilge Lazarette",
+    "group": "Bilges",
+    "type": "",
+    "signalId": "241",
+    "operator": "==",
+    "condition": "0"
+  },
+  "191": {
+    "description": "Water Tight Doors Aft Deck Hatch&SOG > 3Knots",
+    "group": "Doors",
+    "type": "",
+    "signalId": "242",
+    "operator": "==",
+    "condition": "0"
+  },
+  "193": {
+    "description": "Water Tight Door Laz PS Door&SOG > 3Knots",
+    "group": "Doors",
+    "type": "",
+    "signalId": "243",
+    "operator": "==",
+    "condition": "0"
+  },
+  "195": {
+    "description": "Water Tight Door Laz SB Door&SOG > 3Knots",
+    "group": "Doors",
+    "type": "",
+    "signalId": "244",
+    "operator": "==",
+    "condition": "0"
+  },
+  "197": {
+    "description": "Water Tight Doors Passarelle Hatch&SOG > 3Knots",
+    "group": "Doors",
+    "type": "",
+    "signalId": "245",
+    "operator": "==",
+    "condition": "0"
+  },
+  "200": {
+    "description": "Capstan PS Aft Deck High Oil Temperature",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "247",
+    "operator": "==",
+    "condition": "0"
+  },
+  "202": {
+    "description": "Capstan SB Aft Deck High Oil Temperature",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "249",
+    "operator": "==",
+    "condition": "0"
+  },
+  "203": {
+    "description": "DAU7 Main Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "262",
+    "operator": "==",
+    "condition": "0"
+  },
+  "204": {
+    "description": "DAU7 Emergency Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "263",
+    "operator": "==",
+    "condition": "0"
+  },
+  "205": {
+    "description": "FUSE A1+ Blown DAU 7",
+    "group": "Electric",
+    "type": "",
+    "signalId": "264",
+    "operator": "==",
+    "condition": "0"
+  },
+  "206": {
+    "description": "Steering Gear 1 Oil Temperature High High",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "265",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "207": {
+    "description": "Steering Gear 1 Oil Temperature High",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "265",
+    "operator": ">",
+    "condition": "H"
+  },
+  "208": {
+    "description": "Steering Gear 2 Oil Temperature High High",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "266",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "209": {
+    "description": "Steering Gear 2 Oil Temperature High",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "266",
+    "operator": ">",
+    "condition": "H"
+  },
+  "210": {
+    "description": "Temperature Lazarette High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "273",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "211": {
+    "description": "Temperature Lazarette High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "273",
+    "operator": ">",
+    "condition": "H"
+  },
+  "212": {
+    "description": "AFT Sliding Doors&NMEA_SOG > 3Knots",
+    "group": "Doors",
+    "type": "",
+    "signalId": "277",
+    "operator": "==",
+    "condition": "0"
+  },
+  "214": {
+    "description": "Bilge Guest Area",
+    "group": "Bilges",
+    "type": "",
+    "signalId": "278",
+    "operator": "==",
+    "condition": "0"
+  },
+  "215": {
+    "description": "DAU6 Main Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "294",
+    "operator": "==",
+    "condition": "0"
+  },
+  "216": {
+    "description": "DAU6 Emergency Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "295",
+    "operator": "==",
+    "condition": "0"
+  },
+  "217": {
+    "description": "FUSE A1+ Blown DAU 6",
+    "group": "Electric",
+    "type": "",
+    "signalId": "296",
+    "operator": "==",
+    "condition": "0"
+  },
+  "218": {
+    "description": "Tank No 9 Center Fuel Tank High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "297",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "219": {
+    "description": "Tank No 9 Center Fuel Tank High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "297",
+    "operator": ">",
+    "condition": "H"
+  },
+  "220": {
+    "description": "Tank No 9 Center Fuel Tank Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "297",
+    "operator": "<",
+    "condition": "L"
+  },
+  "221": {
+    "description": "Tank No 9 Center Fuel Tank Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "297",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "222": {
+    "description": "Tank No 9 PS Fuel Tank  High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "298",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "223": {
+    "description": "Tank No 9 PS Fuel Tank  High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "298",
+    "operator": ">",
+    "condition": "H"
+  },
+  "224": {
+    "description": "Tank No 9 PS Fuel Tank Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "298",
+    "operator": "<",
+    "condition": "L"
+  },
+  "225": {
+    "description": "Tank No 9 PS Fuel Tank Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "298",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "226": {
+    "description": "Tank No 9 SB Fuel Tank High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "299",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "227": {
+    "description": "Tank No 9 SB Fuel Tank  High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "299",
+    "operator": ">",
+    "condition": "H"
+  },
+  "228": {
+    "description": "Tank No 9 SB Fuel Tank Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "299",
+    "operator": "<",
+    "condition": "L"
+  },
+  "229": {
+    "description": "Tank No 9 SB Fuel Tank  Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "299",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "230": {
+    "description": "Tank No 11 PS  Fuel Tank High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "300",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "231": {
+    "description": "Tank No 11 PS  Fuel Tank  High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "300",
+    "operator": ">",
+    "condition": "H"
+  },
+  "232": {
+    "description": "Tank No 11 PS  Fuel Tank Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "300",
+    "operator": "<",
+    "condition": "L"
+  },
+  "233": {
+    "description": "Tank No 11 PS  Fuel Tank  Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "300",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "234": {
+    "description": "Tank No 11 SB  Fuel Tank High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "301",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "235": {
+    "description": "Tank No 11 SB  Fuel Tank  High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "301",
+    "operator": ">",
+    "condition": "H"
+  },
+  "236": {
+    "description": "Tank No 11 SB  Fuel Tank Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "301",
+    "operator": "<",
+    "condition": "L"
+  },
+  "237": {
+    "description": "Tank No 11 SB  Fuel Tank  Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "301",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "238": {
+    "description": "Tank Grey Aft High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "302",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "239": {
+    "description": "Tank Grey Aft  High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "302",
+    "operator": ">",
+    "condition": "H"
+  },
+  "240": {
+    "description": "Tank Grey Aft  Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "302",
+    "operator": "<",
+    "condition": "L"
+  },
+  "241": {
+    "description": "Tank Grey Aft  Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "302",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "242": {
+    "description": "PS Shaft Oil Temperature Aft High High",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "303",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "243": {
+    "description": "PS Shaft Oil Temperature Aft  High",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "303",
+    "operator": ">",
+    "condition": "H"
+  },
+  "244": {
+    "description": "PS Shaft Oil Temperature Aft Low",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "303",
+    "operator": "<",
+    "condition": "L"
+  },
+  "245": {
+    "description": "PS Shaft Oil Temperature Aft  Low Low",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "303",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "246": {
+    "description": "SB Shaft Oil Temperature Aft  High High",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "304",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "247": {
+    "description": "SB Shaft Oil Temperature Aft  High",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "304",
+    "operator": ">",
+    "condition": "H"
+  },
+  "248": {
+    "description": "SB Shaft Oil Temperature Aft  Low",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "304",
+    "operator": "<",
+    "condition": "L"
+  },
+  "249": {
+    "description": "SB Shaft Oil Temperature Aft  Low Low",
+    "group": "Gearbox ABD Shaft",
+    "type": "",
+    "signalId": "304",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "250": {
+    "description": "Aft PS Guest Cabin Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "305",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "251": {
+    "description": "Aft PS Guest Cabin Temperature  High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "305",
+    "operator": ">",
+    "condition": "H"
+  },
+  "252": {
+    "description": "Aft SB Guest Cabin Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "306",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "253": {
+    "description": "Aft SB Guest Cabin Temperature  High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "306",
+    "operator": ">",
+    "condition": "H"
+  },
+  "254": {
+    "description": "PS Mid Guest Cabin Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "307",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "255": {
+    "description": "PS Mid Guest Cabin Temperature  High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "307",
+    "operator": ">",
+    "condition": "H"
+  },
+  "256": {
+    "description": "SB Mid Guest Cabin Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "308",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "257": {
+    "description": "SB Mid Guest Cabin Temperature  High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "308",
+    "operator": ">",
+    "condition": "H"
+  },
+  "258": {
+    "description": "PS FWD Guest Cabin Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "309",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "259": {
+    "description": "PS FWD Guest Cabin Temperature  High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "309",
+    "operator": ">",
+    "condition": "H"
+  },
+  "260": {
+    "description": "Fwd Store Cupboard Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "310",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "261": {
+    "description": "Fwd Store Cupboard Temperature High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "310",
+    "operator": ">",
+    "condition": "H"
+  },
+  "262": {
+    "description": "SB Fwd Guest Cabin Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "311",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "263": {
+    "description": "SB Fwd Guest Cabin Temperature High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "311",
+    "operator": ">",
+    "condition": "H"
+  },
+  "264": {
+    "description": "ME PS Fuel Leak",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "313",
+    "operator": "==",
+    "condition": "0"
+  },
+  "267": {
+    "description": "ME PS Cooling Water Level",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "316",
+    "operator": "==",
+    "condition": "0"
+  },
+  "268": {
+    "description": "ME PS Water in Fuel",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "317",
+    "operator": "==",
+    "condition": "0"
+  },
+  "269": {
+    "description": "Generator PS Water in Fuel",
+    "group": "Generators",
+    "type": "",
+    "signalId": "318",
+    "operator": "==",
+    "condition": "0"
+  },
+  "270": {
+    "description": "DAU1 Main Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "330",
+    "operator": "==",
+    "condition": "0"
+  },
+  "271": {
+    "description": "DAU1 Emergency Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "331",
+    "operator": "==",
+    "condition": "0"
+  },
+  "272": {
+    "description": "FUSE A1+ Blown DAU 1",
+    "group": "Electric",
+    "type": "",
+    "signalId": "332",
+    "operator": "==",
+    "condition": "0"
+  },
+  "273": {
+    "description": "ME PS Oil Pressure High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "333",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "274": {
+    "description": "ME PS Oil Pressure High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "333",
+    "operator": ">",
+    "condition": "H"
+  },
+  "275": {
+    "description": "ME PS Oil Pressure Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "333",
+    "operator": "==",
+    "condition": "1"
+  },
+  "276": {
+    "description": "ME PS Oil Pressure Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "333",
+    "operator": "==",
+    "condition": "1"
+  },
+  "277": {
+    "description": "ME PS Coolant Temperature High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "334",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "278": {
+    "description": "ME PS Coolant Temperature High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "334",
+    "operator": ">",
+    "condition": "H"
+  },
+  "279": {
+    "description": "ME PS Coolant Temperature Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "334",
+    "operator": "<",
+    "condition": "L"
+  },
+  "280": {
+    "description": "ME PS Coolant Temperature Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "334",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "281": {
+    "description": "ME PS Inlet Air Temperature Right High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "335",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "282": {
+    "description": "ME PS Inlet Air Temperature Right High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "335",
+    "operator": ">",
+    "condition": "H"
+  },
+  "283": {
+    "description": "ME PS Inlet Air Temperature Right Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "335",
+    "operator": "<",
+    "condition": "L"
+  },
+  "284": {
+    "description": "ME PS Inlet Air Temperature Right Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "335",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "285": {
+    "description": "Me PS inlet Air Temperature Left High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "336",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "286": {
+    "description": "Me PS inlet Air Temperature Left High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "336",
+    "operator": ">",
+    "condition": "H"
+  },
+  "287": {
+    "description": "Me PS inlet Air Temperature Left Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "336",
+    "operator": "<",
+    "condition": "L"
+  },
+  "288": {
+    "description": "Me PS inlet Air Temperature Left Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "336",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "289": {
+    "description": "ME PS Fuel Pressure High  High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "337",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "290": {
+    "description": "ME PS Fuel Pressure High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "337",
+    "operator": ">",
+    "condition": "H"
+  },
+  "291": {
+    "description": "ME PS Fuel Pressure Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "337",
+    "operator": "<",
+    "condition": "L"
+  },
+  "292": {
+    "description": "ME PS Fuel Pressure Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "337",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "293": {
+    "description": "ME PS Gearbox Oil Pressure High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "338",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "294": {
+    "description": "ME PS Gearbox Oil Pressure High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "338",
+    "operator": ">",
+    "condition": "H"
+  },
+  "295": {
+    "description": "ME PS Gearbox Oil Pressure Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "338",
+    "operator": "<",
+    "condition": "L"
+  },
+  "296": {
+    "description": "ME PS Gearbox Oil Pressure Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "338",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "297": {
+    "description": "ME PS Gearbox Oil Temperature High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "339",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "298": {
+    "description": "ME PS Gearbox Oil Temperature High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "339",
+    "operator": ">",
+    "condition": "H"
+  },
+  "299": {
+    "description": "ME PS Gearbox Oil Temperature Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "339",
+    "operator": "<",
+    "condition": "L"
+  },
+  "300": {
+    "description": "ME PS Gearbox Oil Temperature Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "339",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "301": {
+    "description": "ME PS Oil Temperature High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "340",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "302": {
+    "description": "ME PS Oil Temperature High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "340",
+    "operator": ">",
+    "condition": "H"
+  },
+  "303": {
+    "description": "ME PS Oil Temperature Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "340",
+    "operator": "<",
+    "condition": "L"
+  },
+  "304": {
+    "description": "ME PS Oil Temperature Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "340",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "305": {
+    "description": "ME PS Exhaust Temperature Cylinder 1 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "341",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "306": {
+    "description": "ME PS Exhaust Temperature Cylinder 1 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "341",
+    "operator": ">",
+    "condition": "H"
+  },
+  "307": {
+    "description": "ME PS Exhaust Temperature Cylinder 1 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "341",
+    "operator": "<",
+    "condition": "L"
+  },
+  "308": {
+    "description": "ME PS Exhaust Temperature Cylinder 1 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "341",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "309": {
+    "description": "ME PS Exhaust Temperature Cylinder 2 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "342",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "310": {
+    "description": "ME PS Exhaust Temperature Cylinder 2 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "342",
+    "operator": ">",
+    "condition": "H"
+  },
+  "311": {
+    "description": "ME PS Exhaust Temperature Cylinder 2 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "342",
+    "operator": "<",
+    "condition": "L"
+  },
+  "312": {
+    "description": "ME PS Exhaust Temperature Cylinder 2 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "342",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "313": {
+    "description": "ME PS Exhaust Temperature Cylinder 3 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "343",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "314": {
+    "description": "ME PS Exhaust Temperature Cylinder 3 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "343",
+    "operator": ">",
+    "condition": "H"
+  },
+  "315": {
+    "description": "ME PS Exhaust Temperature Cylinder 3 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "343",
+    "operator": "<",
+    "condition": "L"
+  },
+  "316": {
+    "description": "ME PS Exhaust Temperature Cylinder 3 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "343",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "317": {
+    "description": "ME PS Exhaust Temperature Cylinder 4 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "344",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "318": {
+    "description": "ME PS Exhaust Temperature Cylinder 4 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "344",
+    "operator": ">",
+    "condition": "H"
+  },
+  "319": {
+    "description": "ME PS Exhaust Temperature Cylinder 4 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "344",
+    "operator": "<",
+    "condition": "L"
+  },
+  "320": {
+    "description": "ME PS Exhaust Temperature Cylinder 4 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "344",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "321": {
+    "description": "ME PS Exhaust Temperature Cylinder 5 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "345",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "322": {
+    "description": "ME PS Exhaust Temperature Cylinder 5 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "345",
+    "operator": ">",
+    "condition": "H"
+  },
+  "323": {
+    "description": "ME PS Exhaust Temperature Cylinder 5 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "345",
+    "operator": "<",
+    "condition": "L"
+  },
+  "324": {
+    "description": "ME PS Exhaust Temperature Cylinder 5 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "345",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "325": {
+    "description": "ME PS Exhaust Temperature Cylinder 6 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "346",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "326": {
+    "description": "ME PS Exhaust Temperature Cylinder 6 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "346",
+    "operator": ">",
+    "condition": "H"
+  },
+  "327": {
+    "description": "ME PS Exhaust Temperature Cylinder 6 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "346",
+    "operator": "<",
+    "condition": "L"
+  },
+  "328": {
+    "description": "ME PS Exhaust Temperature Cylinder 6 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "346",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "329": {
+    "description": "ME PS Exhaust Temperature Cylinder 7 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "347",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "330": {
+    "description": "ME PS Exhaust Temperature Cylinder 7 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "347",
+    "operator": ">",
+    "condition": "H"
+  },
+  "331": {
+    "description": "ME PS Exhaust Temperature Cylinder 7 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "347",
+    "operator": "<",
+    "condition": "L"
+  },
+  "332": {
+    "description": "ME PS Exhaust Temperature Cylinder 7 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "347",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "333": {
+    "description": "ME PS Exhaust Temperature Cylinder 8 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "348",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "334": {
+    "description": "ME PS Exhaust Temperature Cylinder 8 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "348",
+    "operator": ">",
+    "condition": "H"
+  },
+  "335": {
+    "description": "ME PS Exhaust Temperature Cylinder 8 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "348",
+    "operator": "<",
+    "condition": "L"
+  },
+  "336": {
+    "description": "ME PS Exhaust Temperature Cylinder 8 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "348",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "337": {
+    "description": "ME PS Exhaust Temperature Cylinder 9 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "349",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "338": {
+    "description": "ME PS Exhaust Temperature Cylinder 9 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "349",
+    "operator": ">",
+    "condition": "H"
+  },
+  "339": {
+    "description": "ME PS Exhaust Temperature Cylinder 9 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "349",
+    "operator": "<",
+    "condition": "L"
+  },
+  "340": {
+    "description": "ME PS Exhaust Temperature Cylinder 9 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "349",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "341": {
+    "description": "ME PS Exhaust Temperature Cylinder 10 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "350",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "342": {
+    "description": "ME PS Exhaust Temperature Cylinder 10 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "350",
+    "operator": ">",
+    "condition": "H"
+  },
+  "343": {
+    "description": "ME PS Exhaust Temperature Cylinder 10 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "350",
+    "operator": "<",
+    "condition": "L"
+  },
+  "344": {
+    "description": "ME PS Exhaust Temperature Cylinder 10 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "350",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "345": {
+    "description": "ME PS Exhaust Temperature Cylinder 11 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "351",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "346": {
+    "description": "ME PS Exhaust Temperature Cylinder 11 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "351",
+    "operator": ">",
+    "condition": "H"
+  },
+  "347": {
+    "description": "ME PS Exhaust Temperature Cylinder 11 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "351",
+    "operator": "<",
+    "condition": "L"
+  },
+  "348": {
+    "description": "ME PS Exhaust Temperature Cylinder 11 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "351",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "349": {
+    "description": "ME PS Exhaust Temperature Cylinder 12 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "352",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "350": {
+    "description": "ME PS Exhaust Temperature Cylinder 12 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "352",
+    "operator": ">",
+    "condition": "H"
+  },
+  "351": {
+    "description": "ME PS Exhaust Temperature Cylinder 12 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "352",
+    "operator": "<",
+    "condition": "L"
+  },
+  "352": {
+    "description": "ME PS Exhaust Temperature Cylinder 12 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "352",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "353": {
+    "description": "ME PS Exhaust Temperature Cylinder 13 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "353",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "354": {
+    "description": "ME PS Exhaust Temperature Cylinder 13 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "353",
+    "operator": ">",
+    "condition": "H"
+  },
+  "355": {
+    "description": "ME PS Exhaust Temperature Cylinder 13 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "353",
+    "operator": "<",
+    "condition": "L"
+  },
+  "356": {
+    "description": "ME PS Exhaust Temperature Cylinder 13 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "353",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "357": {
+    "description": "ME PS Exhaust Temperature Cylinder 14 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "354",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "358": {
+    "description": "ME PS Exhaust Temperature Cylinder 14 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "354",
+    "operator": ">",
+    "condition": "H"
+  },
+  "359": {
+    "description": "ME PS Exhaust Temperature Cylinder 14 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "354",
+    "operator": "<",
+    "condition": "L"
+  },
+  "360": {
+    "description": "ME PS Exhaust Temperature Cylinder 14 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "354",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "361": {
+    "description": "ME PS Exhaust Temperature Cylinder 15 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "355",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "362": {
+    "description": "ME PS Exhaust Temperature Cylinder 15 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "355",
+    "operator": ">",
+    "condition": "H"
+  },
+  "363": {
+    "description": "ME PS Exhaust Temperature Cylinder 15 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "355",
+    "operator": "<",
+    "condition": "L"
+  },
+  "364": {
+    "description": "ME PS Exhaust Temperature Cylinder 15 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "355",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "365": {
+    "description": "ME PS Exhaust Temperature Cylinder 16 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "356",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "366": {
+    "description": "ME PS Exhaust Temperature Cylinder 16 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "356",
+    "operator": ">",
+    "condition": "H"
+  },
+  "367": {
+    "description": "ME PS Exhaust Temperature Cylinder 16 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "356",
+    "operator": "<",
+    "condition": "L"
+  },
+  "368": {
+    "description": "ME PS Exhaust Temperature Cylinder 16 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "356",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "369": {
+    "description": "ME PS Exhaust Temperature High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "370": {
+    "description": "ME PS Exhaust Temperature High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "",
+    "operator": ">",
+    "condition": "H"
+  },
+  "371": {
+    "description": "ME SB Fuel Leak",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "365",
+    "operator": "==",
+    "condition": "0"
+  },
+  "374": {
+    "description": "ME SB Cooling Water Level",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "368",
+    "operator": "==",
+    "condition": "0"
+  },
+  "375": {
+    "description": "ME SB Water in Fuel",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "369",
+    "operator": "==",
+    "condition": "0"
+  },
+  "376": {
+    "description": "Generator SB Water in Fuel",
+    "group": "Generators",
+    "type": "",
+    "signalId": "370",
+    "operator": "==",
+    "condition": "0"
+  },
+  "377": {
+    "description": "DAU2 Main Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "382",
+    "operator": "==",
+    "condition": "0"
+  },
+  "378": {
+    "description": "DAU2 Emergency Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "383",
+    "operator": "==",
+    "condition": "0"
+  },
+  "379": {
+    "description": "FUSE A1+ Blown DAU 2",
+    "group": "Electric",
+    "type": "",
+    "signalId": "384",
+    "operator": "==",
+    "condition": "0"
+  },
+  "380": {
+    "description": "ME SB Oil Pressure High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "385",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "381": {
+    "description": "ME SB Oil Pressure High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "385",
+    "operator": ">",
+    "condition": "H"
+  },
+  "382": {
+    "description": "ME SB Oil Pressure Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "385",
+    "operator": "==",
+    "condition": "1"
+  },
+  "383": {
+    "description": "ME SB Oil Pressure Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "385",
+    "operator": "==",
+    "condition": "1"
+  },
+  "384": {
+    "description": "ME SB Coolant Temperature High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "386",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "385": {
+    "description": "ME SB Coolant Temperature High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "386",
+    "operator": ">",
+    "condition": "H"
+  },
+  "386": {
+    "description": "ME SB Inlet Air Temperature Right High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "387",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "387": {
+    "description": "ME SB Inlet Air Temperature Right High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "387",
+    "operator": ">",
+    "condition": "H"
+  },
+  "388": {
+    "description": "Me SB inlet Air Temperature Left High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "388",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "389": {
+    "description": "Me SB inlet Air Temperature Left High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "388",
+    "operator": ">",
+    "condition": "H"
+  },
+  "390": {
+    "description": "ME SB Fuel Pressure High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "389",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "391": {
+    "description": "ME SB Fuel Pressure High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "389",
+    "operator": ">",
+    "condition": "H"
+  },
+  "392": {
+    "description": "ME SB Fuel Pressure Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "389",
+    "operator": "==",
+    "condition": "1"
+  },
+  "393": {
+    "description": "ME SB Fuel Pressure Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "389",
+    "operator": "==",
+    "condition": "1"
+  },
+  "394": {
+    "description": "ME SB Gearbox Oil Pressure High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "390",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "395": {
+    "description": "ME SB Gearbox Oil Pressure High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "390",
+    "operator": ">",
+    "condition": "H"
+  },
+  "396": {
+    "description": "ME SB Gearbox Oil Pressure Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "390",
+    "operator": "==",
+    "condition": "1"
+  },
+  "397": {
+    "description": "ME SB Gearbox Oil Pressure Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "390",
+    "operator": "==",
+    "condition": "1"
+  },
+  "398": {
+    "description": "ME SB Gearbox Oil Temperature High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "391",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "399": {
+    "description": "ME SB Gearbox Oil Temperature High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "391",
+    "operator": ">",
+    "condition": "H"
+  },
+  "400": {
+    "description": "ME SB Oil Temperature High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "392",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "401": {
+    "description": "ME SB Oil Temperature High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "392",
+    "operator": ">",
+    "condition": "H"
+  },
+  "402": {
+    "description": "ME SB Exhaust Temperature Cylinder 1 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "393",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "403": {
+    "description": "ME SB Exhaust Temperature Cylinder 1 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "393",
+    "operator": ">",
+    "condition": "H"
+  },
+  "404": {
+    "description": "ME SB Exhaust Temperature Cylinder 1 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "393",
+    "operator": "<",
+    "condition": "L"
+  },
+  "405": {
+    "description": "ME SB Exhaust Temperature Cylinder 1 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "393",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "406": {
+    "description": "ME SB Exhaust Temperature Cylinder 2 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "394",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "407": {
+    "description": "ME SB Exhaust Temperature Cylinder 2 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "394",
+    "operator": ">",
+    "condition": "H"
+  },
+  "408": {
+    "description": "ME SB Exhaust Temperature Cylinder 2 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "394",
+    "operator": "<",
+    "condition": "L"
+  },
+  "409": {
+    "description": "ME SB Exhaust Temperature Cylinder 2 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "394",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "410": {
+    "description": "ME SB Exhaust Temperature Cylinder 3 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "395",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "411": {
+    "description": "ME SB Exhaust Temperature Cylinder 3 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "395",
+    "operator": ">",
+    "condition": "H"
+  },
+  "412": {
+    "description": "ME SB Exhaust Temperature Cylinder 3 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "395",
+    "operator": "<",
+    "condition": "L"
+  },
+  "413": {
+    "description": "ME SB Exhaust Temperature Cylinder 3 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "395",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "414": {
+    "description": "ME SB Exhaust Temperature Cylinder 4 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "396",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "415": {
+    "description": "ME SB Exhaust Temperature Cylinder 4 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "396",
+    "operator": ">",
+    "condition": "H"
+  },
+  "416": {
+    "description": "ME SB Exhaust Temperature Cylinder 4 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "396",
+    "operator": "<",
+    "condition": "L"
+  },
+  "417": {
+    "description": "ME SB Exhaust Temperature Cylinder 4 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "396",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "418": {
+    "description": "ME SB Exhaust Temperature Cylinder 5 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "397",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "419": {
+    "description": "ME SB Exhaust Temperature Cylinder 5 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "397",
+    "operator": ">",
+    "condition": "H"
+  },
+  "420": {
+    "description": "ME SB Exhaust Temperature Cylinder 5 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "397",
+    "operator": "<",
+    "condition": "L"
+  },
+  "421": {
+    "description": "ME SB Exhaust Temperature Cylinder 5 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "397",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "422": {
+    "description": "ME SB Exhaust Temperature Cylinder 6 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "398",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "423": {
+    "description": "ME SB Exhaust Temperature Cylinder 6 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "398",
+    "operator": ">",
+    "condition": "H"
+  },
+  "424": {
+    "description": "ME SB Exhaust Temperature Cylinder 6 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "398",
+    "operator": "<",
+    "condition": "L"
+  },
+  "425": {
+    "description": "ME SB Exhaust Temperature Cylinder 6 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "398",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "426": {
+    "description": "ME SB Exhaust Temperature Cylinder 7 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "399",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "427": {
+    "description": "ME SB Exhaust Temperature Cylinder 7 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "399",
+    "operator": ">",
+    "condition": "H"
+  },
+  "428": {
+    "description": "ME SB Exhaust Temperature Cylinder 7 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "399",
+    "operator": "<",
+    "condition": "L"
+  },
+  "429": {
+    "description": "ME SB Exhaust Temperature Cylinder 7 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "399",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "430": {
+    "description": "ME SB Exhaust Temperature Cylinder 8 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "400",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "431": {
+    "description": "ME SB Exhaust Temperature Cylinder 8 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "400",
+    "operator": ">",
+    "condition": "H"
+  },
+  "432": {
+    "description": "ME SB Exhaust Temperature Cylinder 8 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "400",
+    "operator": "<",
+    "condition": "L"
+  },
+  "433": {
+    "description": "ME SB Exhaust Temperature Cylinder 8 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "400",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "434": {
+    "description": "ME SB Exhaust Temperature Cylinder 9 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "401",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "435": {
+    "description": "ME SB Exhaust Temperature Cylinder 9 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "401",
+    "operator": ">",
+    "condition": "H"
+  },
+  "436": {
+    "description": "ME SB Exhaust Temperature Cylinder 9 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "401",
+    "operator": "<",
+    "condition": "L"
+  },
+  "437": {
+    "description": "ME SB Exhaust Temperature Cylinder 9 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "401",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "438": {
+    "description": "ME SB Exhaust Temperature Cylinder 10 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "402",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "439": {
+    "description": "ME SB Exhaust Temperature Cylinder 10 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "402",
+    "operator": ">",
+    "condition": "H"
+  },
+  "440": {
+    "description": "ME SB Exhaust Temperature Cylinder 10 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "402",
+    "operator": "<",
+    "condition": "L"
+  },
+  "441": {
+    "description": "ME SB Exhaust Temperature Cylinder 10 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "402",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "442": {
+    "description": "ME SB Exhaust Temperature Cylinder 11 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "403",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "443": {
+    "description": "ME SB Exhaust Temperature Cylinder 11 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "403",
+    "operator": ">",
+    "condition": "H"
+  },
+  "444": {
+    "description": "ME SB Exhaust Temperature Cylinder 11 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "403",
+    "operator": "<",
+    "condition": "L"
+  },
+  "445": {
+    "description": "ME SB Exhaust Temperature Cylinder 11 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "403",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "446": {
+    "description": "ME SB Exhaust Temperature Cylinder 12 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "404",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "447": {
+    "description": "ME SB Exhaust Temperature Cylinder 12 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "404",
+    "operator": ">",
+    "condition": "H"
+  },
+  "448": {
+    "description": "ME SB Exhaust Temperature Cylinder 12 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "404",
+    "operator": "<",
+    "condition": "L"
+  },
+  "449": {
+    "description": "ME SB Exhaust Temperature Cylinder 12 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "404",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "450": {
+    "description": "ME SB Exhaust Temperature Cylinder 13 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "405",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "451": {
+    "description": "ME SB Exhaust Temperature Cylinder 13 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "405",
+    "operator": ">",
+    "condition": "H"
+  },
+  "452": {
+    "description": "ME SB Exhaust Temperature Cylinder 13 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "405",
+    "operator": "<",
+    "condition": "L"
+  },
+  "453": {
+    "description": "ME SB Exhaust Temperature Cylinder 13 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "405",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "454": {
+    "description": "ME SB Exhaust Temperature Cylinder 14 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "406",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "455": {
+    "description": "ME SB Exhaust Temperature Cylinder 14 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "406",
+    "operator": ">",
+    "condition": "H"
+  },
+  "456": {
+    "description": "ME SB Exhaust Temperature Cylinder 14 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "406",
+    "operator": "<",
+    "condition": "L"
+  },
+  "457": {
+    "description": "ME SB Exhaust Temperature Cylinder 14 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "406",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "458": {
+    "description": "ME SB Exhaust Temperature Cylinder 15 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "407",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "459": {
+    "description": "ME SB Exhaust Temperature Cylinder 15 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "407",
+    "operator": ">",
+    "condition": "H"
+  },
+  "460": {
+    "description": "ME SB Exhaust Temperature Cylinder 15 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "407",
+    "operator": "<",
+    "condition": "L"
+  },
+  "461": {
+    "description": "ME SB Exhaust Temperature Cylinder 15 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "407",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "462": {
+    "description": "ME SB Exhaust Temperature Cylinder 16 High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "408",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "463": {
+    "description": "ME SB Exhaust Temperature Cylinder 16 High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "408",
+    "operator": ">",
+    "condition": "H"
+  },
+  "464": {
+    "description": "ME SB Exhaust Temperature Cylinder 16 Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "408",
+    "operator": "<",
+    "condition": "L"
+  },
+  "465": {
+    "description": "ME SB Exhaust Temperature Cylinder 16 Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "408",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "466": {
+    "description": "ME SB EXHAUST Temperature High High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "409",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "467": {
+    "description": "ME SB EXHAUST Temperature High",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "409",
+    "operator": ">",
+    "condition": "H"
+  },
+  "468": {
+    "description": "ME SB EXHAUST Temperature Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "409",
+    "operator": "<",
+    "condition": "L"
+  },
+  "469": {
+    "description": "ME SB EXHAUST Temperature Low Low",
+    "group": "Main Engines",
+    "type": "",
+    "signalId": "409",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "470": {
+    "description": "Freezer & Fridge Locked In",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "417",
+    "operator": "==",
+    "condition": "0"
+  },
+  "471": {
+    "description": "Bilge Crew Area Cofferdam",
+    "group": "Bilges",
+    "type": "",
+    "signalId": "418",
+    "operator": "==",
+    "condition": "0"
+  },
+  "472": {
+    "description": "Bilge Crew AV Rack",
+    "group": "Bilges",
+    "type": "",
+    "signalId": "419",
+    "operator": "==",
+    "condition": "0"
+  },
+  "473": {
+    "description": "Water Tight Door Crew Area&NMEA_SOG  > 3 Knots",
+    "group": "Doors",
+    "type": "",
+    "signalId": "420",
+    "operator": "==",
+    "condition": "0"
+  },
+  "477": {
+    "description": "DAU5 Main Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "434",
+    "operator": "==",
+    "condition": "0"
+  },
+  "478": {
+    "description": "DAU5 Emergency Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "435",
+    "operator": "==",
+    "condition": "0"
+  },
+  "479": {
+    "description": "FUSE A1+ Blown DAU 5",
+    "group": "Electric",
+    "type": "",
+    "signalId": "436",
+    "operator": "==",
+    "condition": "0"
+  },
+  "480": {
+    "description": "Tank Fresh Water PS High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "453",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "481": {
+    "description": "Tank Fresh Water PS High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "453",
+    "operator": ">",
+    "condition": "H"
+  },
+  "482": {
+    "description": "Tank Fresh Water PS Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "453",
+    "operator": "<",
+    "condition": "L"
+  },
+  "483": {
+    "description": "Tank Fresh Water PS Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "453",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "484": {
+    "description": "Tank Fresh Water SB High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "454",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "485": {
+    "description": "Tank Fresh Water SB High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "454",
+    "operator": ">",
+    "condition": "H"
+  },
+  "486": {
+    "description": "Tank Fresh Water SB Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "454",
+    "operator": "<",
+    "condition": "L"
+  },
+  "487": {
+    "description": "Tank Fresh Water SB (Pressure Transducer)",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "454",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "488": {
+    "description": "Tank No 3 PS Fuel High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "455",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "489": {
+    "description": "Tank No 3 PS Fuel High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "455",
+    "operator": ">",
+    "condition": "H"
+  },
+  "490": {
+    "description": "Tank No 3 PS Fuel Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "455",
+    "operator": "<",
+    "condition": "L"
+  },
+  "491": {
+    "description": "Tank No 3 PS Fuel Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "455",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "492": {
+    "description": "Tank No 3 SB Fuel High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "456",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "493": {
+    "description": "Tank No 3 SB Fuel High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "456",
+    "operator": ">",
+    "condition": "H"
+  },
+  "494": {
+    "description": "Tank No 3 SB Fuel Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "456",
+    "operator": "<",
+    "condition": "L"
+  },
+  "495": {
+    "description": "Tank No 3 SB Fuel Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "456",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "496": {
+    "description": "Tank Sludge High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "208",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "497": {
+    "description": "Tank Sludge High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "208",
+    "operator": ">",
+    "condition": "H"
+  },
+  "498": {
+    "description": "Tank Sludge Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "208",
+    "operator": "<",
+    "condition": "L"
+  },
+  "499": {
+    "description": "Tank Sludge Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "208",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "500": {
+    "description": "Temperature Laundry  High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "461",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "501": {
+    "description": "Temperature Laundry  High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "461",
+    "operator": ">",
+    "condition": "H"
+  },
+  "502": {
+    "description": "Temperature Crew Mess  High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "461",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "503": {
+    "description": "Temperature Crew Mess  High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "461",
+    "operator": ">",
+    "condition": "H"
+  },
+  "504": {
+    "description": "Temperature Engineers Cabin High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "463",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "505": {
+    "description": "Temperature Engineers Cabin High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "463",
+    "operator": ">",
+    "condition": "H"
+  },
+  "506": {
+    "description": "Temperature SB Aft Crew Cabin High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "464",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "507": {
+    "description": "Temperature SB Aft Crew Cabin High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "464",
+    "operator": ">",
+    "condition": "H"
+  },
+  "508": {
+    "description": "Temperature PS Aft Crew Cabin High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "465",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "509": {
+    "description": "Temperature PS Aft Crew Cabin High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "465",
+    "operator": ">",
+    "condition": "H"
+  },
+  "510": {
+    "description": "Temperature SB FWD Crew Cabin High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "466",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "511": {
+    "description": "Temperature SB FWD Crew Cabin High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "466",
+    "operator": ">",
+    "condition": "H"
+  },
+  "512": {
+    "description": "Temperature PS FWD Crew Cabin High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "467",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "513": {
+    "description": "Temperature PS FWD Crew Cabin High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "467",
+    "operator": ">",
+    "condition": "H"
+  },
+  "514": {
+    "description": "Temperature 4 Man Crew Cabin High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "468",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "515": {
+    "description": "Temperature 4 Man Crew Cabin High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "468",
+    "operator": ">",
+    "condition": "H"
+  },
+  "516": {
+    "description": "Bow Thruster Low Level Oil Alarm",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "489?",
+    "operator": "==",
+    "condition": "0"
+  },
+  "518": {
+    "description": "Windlass High Oil Temperature",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "472",
+    "operator": "==",
+    "condition": "0"
+  },
+  "519": {
+    "description": "Water Tight Doors Crew FWD Escape&SOG > 3",
+    "group": "Doors",
+    "type": "",
+    "signalId": "474",
+    "operator": "==",
+    "condition": "0"
+  },
+  "521": {
+    "description": "Water Tight Doors Fore Deck Hatch &SOG > 3",
+    "group": "Doors",
+    "type": "",
+    "signalId": "",
+    "operator": "==",
+    "condition": "0"
+  },
+  "523": {
+    "description": "Bilge Fore Peak",
+    "group": "Bilges",
+    "type": "",
+    "signalId": "476",
+    "operator": "==",
+    "condition": "0"
+  },
+  "524": {
+    "description": "Bilge Spares Locker",
+    "group": "Bilges",
+    "type": "",
+    "signalId": "477",
+    "operator": "==",
+    "condition": "0"
+  },
+  "526": {
+    "description": "Cranes Fore Deck High Oil Temperature",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "479/560??",
+    "operator": "==",
+    "condition": "0"
+  },
+  "527": {
+    "description": "DAU4 Main Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "486",
+    "operator": "==",
+    "condition": "0"
+  },
+  "528": {
+    "description": "DAU4 Emergency Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "487",
+    "operator": "==",
+    "condition": "0"
+  },
+  "529": {
+    "description": "FUSE A1+ Blown DAU 4",
+    "group": "Electric",
+    "type": "",
+    "signalId": "488",
+    "operator": "==",
+    "condition": "0"
+  },
+  "530": {
+    "description": "BowThruster Oil Temperature Transmitter",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "531": {
+    "description": "BowThruster Oil Temperature Transmitter Warning",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "",
+    "operator": ">",
+    "condition": "H"
+  },
+  "532": {
+    "description": "Fuel Tank N1 High High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "491",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "533": {
+    "description": "Fuel Tank N1 High",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "491",
+    "operator": ">",
+    "condition": "H"
+  },
+  "534": {
+    "description": "Fuel Tank N1 Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "491",
+    "operator": "<",
+    "condition": "L"
+  },
+  "535": {
+    "description": "Fuel Tank N1 Low Low",
+    "group": "Tanks",
+    "type": "",
+    "signalId": "491",
+    "operator": ">",
+    "condition": "LL"
+  },
+  "536": {
+    "description": "Spares Locker Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "497",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "537": {
+    "description": "Spares Locker Temperature High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "497",
+    "operator": ">",
+    "condition": "H"
+  },
+  "538": {
+    "description": "Temperature Forepeak High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "498",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "539": {
+    "description": "Temperature Forepeak High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "498",
+    "operator": ">",
+    "condition": "H"
+  },
+  "540": {
+    "description": "Bilge Area Temperature AV Rack High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "499",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "541": {
+    "description": "Bilge Area Temperature AV Rack High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "499",
+    "operator": ">",
+    "condition": "H"
+  },
+  "542": {
+    "description": "Door Crew Entrance &SOG > 3",
+    "group": "Doors",
+    "type": "",
+    "signalId": "501",
+    "operator": "==",
+    "condition": "0"
+  },
+  "544": {
+    "description": "Master Cabin Escape Hatch &SOG > 3",
+    "group": "Doors",
+    "type": "",
+    "signalId": "502",
+    "operator": "==",
+    "condition": "0"
+  },
+  "546": {
+    "description": "Door PS Bridge Entrance &SOG > 3",
+    "group": "Doors",
+    "type": "",
+    "signalId": "503",
+    "operator": "==",
+    "condition": "0"
+  },
+  "548": {
+    "description": "Door SB Bridge Entrance &SOG > 3",
+    "group": "Doors",
+    "type": "",
+    "signalId": "504",
+    "operator": "==",
+    "condition": "0"
+  },
+  "550": {
+    "description": "Door SB Boat Deck Door &SOG > 3",
+    "group": "Doors",
+    "type": "",
+    "signalId": "505",
+    "operator": "==",
+    "condition": "0"
+  },
+  "552": {
+    "description": "Radio Batteries Insulation Fault Feedback",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "506",
+    "operator": "==",
+    "condition": "1"
+  },
+  "553": {
+    "description": "GMDSS-AC Connected",
+    "group": "Electric",
+    "type": "",
+    "signalId": "507",
+    "operator": "==",
+    "condition": "0"
+  },
+  "554": {
+    "description": "GMDSS-Low/High Battery Alarm",
+    "group": "Electric",
+    "type": "",
+    "signalId": "508",
+    "operator": "==",
+    "condition": "0"
+  },
+  "558": {
+    "description": "DAU9 Main Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "518",
+    "operator": "==",
+    "condition": "0"
+  },
+  "559": {
+    "description": "DAU9 Emergency Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "519",
+    "operator": "==",
+    "condition": "0"
+  },
+  "560": {
+    "description": "FUSE A1+ Blown DAU 9",
+    "group": "Electric",
+    "type": "",
+    "signalId": "520",
+    "operator": "==",
+    "condition": "0"
+  },
+  "561": {
+    "description": "Radio Batteries Voltage High High",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "537",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "562": {
+    "description": "Radio Batteries Voltage High",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "537",
+    "operator": ">",
+    "condition": "H"
+  },
+  "563": {
+    "description": "Radio Batteries Voltage Low",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "537",
+    "operator": "<",
+    "condition": "L"
+  },
+  "564": {
+    "description": "Radio Batteries Voltage Low Low",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "537",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "565": {
+    "description": "Main Saloon Aft Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "545",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "566": {
+    "description": "Main Saloon Aft Temperature High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "545",
+    "operator": ">",
+    "condition": "H"
+  },
+  "567": {
+    "description": "Main Saloon FWD Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "546",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "568": {
+    "description": "Main Saloon FWD Temperature High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "546",
+    "operator": ">",
+    "condition": "H"
+  },
+  "569": {
+    "description": "VIP Corridor Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "547",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "570": {
+    "description": "VIP Corridor Temperature High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "547",
+    "operator": ">",
+    "condition": "H"
+  },
+  "571": {
+    "description": "VIP Cabin Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "548",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "572": {
+    "description": "VIP Cabin Temperature High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "548",
+    "operator": ">",
+    "condition": "H"
+  },
+  "573": {
+    "description": "Master Cabin Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "549",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "574": {
+    "description": "Master Cabin Temperature High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "549",
+    "operator": ">",
+    "condition": "H"
+  },
+  "575": {
+    "description": "Bridge Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "550",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "576": {
+    "description": "Bridge Temperature High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "550",
+    "operator": ">",
+    "condition": "H"
+  },
+  "577": {
+    "description": "Captains Cabin Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "551",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "578": {
+    "description": "Captains Cabin Temperature High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "551",
+    "operator": ">",
+    "condition": "H"
+  },
+  "579": {
+    "description": "Galley Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "552",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "580": {
+    "description": "Galley Temperature High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "552",
+    "operator": ">",
+    "condition": "H"
+  },
+  "583": {
+    "description": "T Cupboard Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "584": {
+    "description": "T Cupboard Temperature High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "",
+    "operator": ">",
+    "condition": "H"
+  },
+  "585": {
+    "description": "Day Head Main Deck Guest Area Temperature High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "555??",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "586": {
+    "description": "Day Head Main Deck Guest Area Temperature High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "555??",
+    "operator": ">",
+    "condition": "H"
+  },
+  "587": {
+    "description": "EM Batteries Insulation Fault Feedback",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "191/192?",
+    "operator": "==",
+    "condition": "1"
+  },
+  "588": {
+    "description": "Sky Lounge Doors&SOG  >  3 Knots",
+    "group": "Doors",
+    "type": "",
+    "signalId": "558",
+    "operator": "==",
+    "condition": "0"
+  },
+  "591": {
+    "description": "Cranes Boat Deck High Oil Temperature",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "560",
+    "operator": "==",
+    "condition": "0"
+  },
+  "593": {
+    "description": "Cranes Batteries Insulation Fault Feedback",
+    "group": "Machinery",
+    "type": "",
+    "signalId": "562",
+    "operator": "==",
+    "condition": "0"
+  },
+  "594": {
+    "description": "DAU8 Main Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "574",
+    "operator": "==",
+    "condition": "0"
+  },
+  "595": {
+    "description": "DAU8 Emergency Supply Lost",
+    "group": "Electric",
+    "type": "",
+    "signalId": "575",
+    "operator": "==",
+    "condition": "0"
+  },
+  "596": {
+    "description": "FUSE A1+ Blown DAU 8",
+    "group": "Electric",
+    "type": "",
+    "signalId": "576",
+    "operator": "==",
+    "condition": "0"
+  },
+  "597": {
+    "description": "EM Battery Voltage High High",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "598": {
+    "description": "EM Battery Voltage High",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "",
+    "operator": ">",
+    "condition": "H"
+  },
+  "599": {
+    "description": "EM Battery Voltage Low",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "",
+    "operator": "<",
+    "condition": "L"
+  },
+  "600": {
+    "description": "EM Battery Voltage Low Low",
+    "group": "Batteries",
+    "type": "",
+    "signalId": "",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "601": {
+    "description": "Cranes Battery Voltage High High",
+    "group": "Electric",
+    "type": "",
+    "signalId": "578",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "602": {
+    "description": "Cranes Battery Voltage High",
+    "group": "Electric",
+    "type": "",
+    "signalId": "578",
+    "operator": ">",
+    "condition": "H"
+  },
+  "603": {
+    "description": "Cranes Battery Voltage Low",
+    "group": "Electric",
+    "type": "",
+    "signalId": "578",
+    "operator": "<",
+    "condition": "L"
+  },
+  "604": {
+    "description": "Cranes Battery Voltage Low Low",
+    "group": "Electric",
+    "type": "",
+    "signalId": "578",
+    "operator": "<",
+    "condition": "LL"
+  },
+  "605": {
+    "description": "Temperature Radio Room High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "585",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "606": {
+    "description": "Temperature Radio Room High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "585",
+    "operator": ">",
+    "condition": "H"
+  },
+  "607": {
+    "description": "Temperature Sky Lounge  High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "586",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "608": {
+    "description": "Temperature Sky Lounge High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "586",
+    "operator": ">",
+    "condition": "H"
+  },
+  "609": {
+    "description": "Temperature Day Head Radio Room  High High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "587",
+    "operator": ">",
+    "condition": "HH"
+  },
+  "610": {
+    "description": "Temperature Day Head Radio Room High",
+    "group": "Room Temperatures",
+    "type": "",
+    "signalId": "587",
+    "operator": ">",
+    "condition": "H"
+  }
+}
