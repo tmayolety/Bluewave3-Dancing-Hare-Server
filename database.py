@@ -265,11 +265,17 @@ class Database:
 
                 if start_date:
                     filters.append("h.timestamp >= ?")
-                    params.append(start_date.isoformat())
+                    if isinstance(start_date, datetime):
+                        params.append(start_date.strftime("%Y-%m-%d %H:%M:%S"))
+                    else:
+                        params.append(start_date)
 
                 if end_date:
                     filters.append("h.timestamp <= ?")
-                    params.append(end_date.isoformat())
+                    if isinstance(end_date, datetime):
+                        params.append(end_date.strftime("%Y-%m-%d %H:%M:%S"))
+                    else:
+                        params.append(end_date)
 
                 where_clause = " AND ".join(filters)
                 if where_clause:
