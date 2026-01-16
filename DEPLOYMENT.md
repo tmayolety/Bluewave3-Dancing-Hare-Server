@@ -137,6 +137,7 @@ PLC_PORT = 4840                  # Puerto OPC UA del PLC
 PLC_USERNAME = "admin"           # Usuario OPC UA
 PLC_PASSWORD = "wago"            # Contraseña OPC UA
 POLL_INTERVAL = 0.5              # Intervalo de lectura en segundos
+ANALOG_POLL_INTERVAL_SEC = 60    # Intervalo de lectura analógicas (segundos)
 ```
 
 O usando variables de entorno:
@@ -146,6 +147,7 @@ export PLC_PORT="4840"
 export PLC_USERNAME="admin"
 export PLC_PASSWORD="wago"
 export POLL_INTERVAL="0.5"
+export ANALOG_POLL_INTERVAL_SEC="60"
 ```
 
 ### 2. Verificar Conexión al PLC

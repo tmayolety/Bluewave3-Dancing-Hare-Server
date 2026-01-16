@@ -75,6 +75,52 @@ class Database:
                 CREATE INDEX IF NOT EXISTS idx_alarms_history_state 
                 ON alarms_history(state)
             """)
+
+            # Tabla de señales (catálogo de señales)
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS signals_catalog (
+                    signal_id TEXT PRIMARY KEY,
+                    signal_name TEXT,
+                    description TEXT,
+                    group_name TEXT,
+                    unit TEXT,
+                    direction TEXT,
+                    signal_type TEXT,
+                    number_array INTEGER,
+                    position INTEGER,
+                    min REAL,
+                    max REAL,
+                    hh REAL,
+                    h REAL,
+                    l REAL,
+                    ll REAL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+
+            # Tabla de histórico de valores analógicos
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS analog_history (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    signal_id TEXT NOT NULL,
+                    value REAL,
+                    raw_value REAL,
+                    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (signal_id) REFERENCES signals_catalog(signal_id)
+                )
+            """)
+
+            # Índices para señales analógicas
+            cursor.execute("""
+                CREATE INDEX IF NOT EXISTS idx_analog_history_signal_id
+                ON analog_history(signal_id)
+            """)
+
+            cursor.execute("""
+                CREATE INDEX IF NOT EXISTS idx_analog_history_timestamp
+                ON analog_history(timestamp DESC)
+            """)
             
             conn.commit()
             logger.info("✅ Base de datos inicializada correctamente")
@@ -134,6 +180,128 @@ class Database:
         except Exception as e:
             logger.error(f"❌ Error obteniendo último estado de alarma {alarm_id}: {e}")
             return None
+
+    def insert_signal_catalog(self, signal_id: str, signal_name: str = None,
+                              description: str = None, group_name: str = None,
+                              unit: str = None, direction: str = None,
+                              signal_type: str = None, number_array: int = None,
+                              position: int = None, min_value: float = None,
+                              max_value: float = None, hh: float = None,
+                              h: float = None, l: float = None, ll: float = None) -> bool:
+        """
+        Inserta o actualiza una señal en el catálogo de señales.
+        """
+        try:
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute("""
+                    INSERT OR REPLACE INTO signals_catalog
+                    (signal_id, signal_name, description, group_name, unit, direction, signal_type,
+                     number_array, position, min, max, hh, h, l, ll, updated_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+                """, (
+                    signal_id,
+                    signal_name,
+                    description,
+                    group_name,
+                    unit,
+                    direction,
+                    signal_type,
+                    number_array,
+                    position,
+                    min_value,
+                    max_value,
+                    hh,
+                    h,
+                    l,
+                    ll
+                ))
+                conn.commit()
+                return True
+        except Exception as e:
+            logger.error(f"❌ Error insertando señal en catálogo {signal_id}: {e}")
+            return False
+
+    def insert_analog_history(self, signal_id: str, value: float,
+                              raw_value: Optional[float] = None) -> bool:
+        """
+        Inserta un valor analógico en el histórico.
+        """
+        try:
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute("""
+                    INSERT INTO analog_history (signal_id, value, raw_value, timestamp)
+                    VALUES (?, ?, ?, CURRENT_TIMESTAMP)
+                """, (signal_id, value, raw_value))
+                conn.commit()
+                return True
+        except Exception as e:
+            logger.error(f"❌ Error insertando histórico analógico {signal_id}: {e}")
+            return False
+
+    def get_analog_history(self, signal_id: Optional[str] = None, limit: int = 100,
+                           offset: int = 0, start_date: datetime = None,
+                           end_date: datetime = None) -> List[Dict[str, Any]]:
+        """
+        Obtiene el histórico de valores analógicos.
+        """
+        try:
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+
+                query = """
+                    SELECT
+                        h.id,
+                        h.signal_id,
+                        c.signal_name,
+                        c.description,
+                        c.group_name,
+                        c.unit,
+                        h.value,
+                        h.raw_value,
+                        h.timestamp
+                    FROM analog_history h
+                    LEFT JOIN signals_catalog c ON h.signal_id = c.signal_id
+                    WHERE 1=1
+                """
+                params = []
+
+                if signal_id:
+                    query += " AND h.signal_id = ?"
+                    params.append(signal_id)
+
+                if start_date:
+                    query += " AND h.timestamp >= ?"
+                    params.append(start_date.isoformat())
+
+                if end_date:
+                    query += " AND h.timestamp <= ?"
+                    params.append(end_date.isoformat())
+
+                query += " ORDER BY h.timestamp DESC LIMIT ? OFFSET ?"
+                params.extend([limit, offset])
+
+                cursor.execute(query, params)
+                rows = cursor.fetchall()
+
+                result = []
+                for row in rows:
+                    result.append({
+                        "id": row["id"],
+                        "signal_id": row["signal_id"],
+                        "signal_name": row["signal_name"],
+                        "description": row["description"],
+                        "group": row["group_name"],
+                        "unit": row["unit"],
+                        "value": row["value"],
+                        "raw_value": row["raw_value"],
+                        "timestamp": row["timestamp"]
+                    })
+                return result
+        except Exception as e:
+            logger.error(f"❌ Error obteniendo histórico analógico: {e}")
+            return []
     
     def insert_alarm_state_change(self, alarm_id: str, state: int, 
                                   previous_state: Optional[int] = None) -> bool:

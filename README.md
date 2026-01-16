@@ -204,6 +204,34 @@ GET /api/alarms/catalog
 curl http://localhost:8000/api/alarms/catalog
 ```
 
+### Obtener Histórico de Señales Analógicas
+
+```http
+GET /api/signals/analog/history?limit=200
+```
+
+**Parámetros:**
+- `limit` (opcional): Número máximo de registros (default: 100, max: 5000)
+- `offset` (opcional): Offset para paginación
+- `signal_id` (opcional): Filtrar por ID de señal
+- `start_date` / `end_date` (opcional): Rango de fechas (ISO format)
+
+**Ejemplo:**
+```bash
+curl http://localhost:8000/api/signals/analog/history?limit=200
+```
+
+### Obtener Catálogo de Señales Analógicas
+
+```http
+GET /api/signals/analog/catalog
+```
+
+**Ejemplo:**
+```bash
+curl http://localhost:8000/api/signals/analog/catalog
+```
+
 ## Estados de Alarma
 
 Los estados de alarma son:
@@ -250,6 +278,7 @@ export PLC_PORT="4840"
 export PLC_USERNAME="admin"
 export PLC_PASSWORD="wago"
 export POLL_INTERVAL="0.5"
+export ANALOG_POLL_INTERVAL_SEC="60"
 
 # API Server
 export API_HOST="0.0.0.0"

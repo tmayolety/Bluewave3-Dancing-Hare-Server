@@ -3,7 +3,9 @@ Sistema de monitoreo de alarmas que se conecta directamente al PLC vía OPC UA
 y registra los cambios de estado en la base de datos histórica.
 """
 import asyncio
+import json
 import logging
+import os
 import time
 from typing import Dict, Optional
 from opcua import Client, ua
@@ -16,9 +18,12 @@ from config import (
     RECONNECT_DELAY,
     DATABASE_PATH as DB_PATH,
     POLL_INTERVAL,
+    ANALOG_POLL_INTERVAL_SEC,
     OPCUA_NAMESPACE,
+    OPCUA_GLOBALVARS_BASE_PATH,
     OPCUA_ALARMS_BASE_PATH,
     OPCUA_ALARM_ARRAY_NAME,
+    OPCUA_ANALOG_ARRAY_NAME,
 )
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -31,10 +36,72 @@ logging.getLogger('opcua.client').setLevel(logging.WARNING)
 # Configuración OPC UA para alarmas (GlobalAlarms)
 ARR_ALARM_STATE_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_ALARMS_BASE_PATH}.{OPCUA_ALARM_ARRAY_NAME}"
 
+# Configuración OPC UA para analógicas (GlobalVars)
+ARR_ANALOG_VALUES_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{OPCUA_ANALOG_ARRAY_NAME}"
+
+# Archivo de señales (catálogo)
+SIGNALS_FILE = os.path.join(os.path.dirname(__file__), "signals.json")
+
+
+def load_signals_config(path: str) -> dict:
+    """Carga la configuración de señales desde signals.json"""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception as e:
+        logger.warning(f"⚠️ No se pudo cargar signals.json: {e}")
+        return {}
+
+
+def build_analog_index_map(signals_config: dict) -> Dict[int, dict]:
+    """
+    Construye un mapa indexado por posición (0-based) para señales analógicas (numberArray=2).
+    """
+    index_map: Dict[int, dict] = {}
+    for signal_id, cfg in signals_config.items():
+        try:
+            if int(cfg.get("numberArray", 0)) != 2:
+                continue
+        except (ValueError, TypeError):
+            continue
+
+        if str(cfg.get("type", "")).upper() != "ANALOG":
+            continue
+
+        position = cfg.get("position")
+        try:
+            index = int(position) - 1  # PLC usa índice 1-based
+        except (ValueError, TypeError):
+            continue
+
+        if index < 0:
+            continue
+
+        index_map[index] = {
+            "id": str(signal_id),
+            "signal_name": cfg.get("SignalName"),
+            "description": cfg.get("description"),
+            "group": cfg.get("group"),
+            "unit": cfg.get("unit"),
+            "direction": cfg.get("direction"),
+            "type": cfg.get("type"),
+            "number_array": cfg.get("numberArray"),
+            "position": cfg.get("position"),
+            "min": cfg.get("min"),
+            "max": cfg.get("max"),
+            "hh": cfg.get("HH"),
+            "h": cfg.get("H"),
+            "l": cfg.get("L"),
+            "ll": cfg.get("LL"),
+        }
+
+    return index_map
+
 class AlarmMonitor:
-    def __init__(self, plc_ip: str = None, plc_port: int = None, 
-                 username: str = None, password: str = None, 
-                 db_path: str = None, poll_interval: float = None):
+    def __init__(self, plc_ip: str = None, plc_port: int = None,
+                 username: str = None, password: str = None,
+                 db_path: str = None, poll_interval: float = None,
+                 analog_poll_interval: float = None):
         """
         Inicializa el monitor de alarmas.
         
@@ -53,10 +120,16 @@ class AlarmMonitor:
         self.endpoint = f"opc.tcp://{self.plc_ip}:{self.plc_port}"
         self.db = Database(db_path or DB_PATH)
         self.last_alarm_states: Dict[str, int] = {}  # Cache del último estado conocido
+        self.last_analog_read_ts: float = 0.0
         self.running = False
         self.client: Optional[Client] = None
         self.connection_status = False
         self.poll_interval = poll_interval or POLL_INTERVAL
+        self.analog_poll_interval = analog_poll_interval or ANALOG_POLL_INTERVAL_SEC
+
+        # Cargar señales analógicas desde signals.json
+        self.signals_config = load_signals_config(SIGNALS_FILE)
+        self.analog_index_map = build_analog_index_map(self.signals_config)
     
     def _create_client(self) -> bool:
         """Crea y conecta el cliente OPC UA"""
@@ -150,6 +223,82 @@ class AlarmMonitor:
             logger.error(f"❌ Error leyendo alarmas del PLC: {e}")
         
         return alarms
+
+    async def _read_analog_array(self) -> Dict[str, float]:
+        """
+        Lee el array completo de analógicas (arrAnalogRealValues) del PLC.
+
+        Returns:
+            Diccionario { "signal_id": value }
+        """
+        analog_values = {}
+
+        if not self.connection_status or not self.client:
+            return analog_values
+
+        try:
+            def read_array():
+                try:
+                    array_node = self.client.get_node(ARR_ANALOG_VALUES_NODE)
+                    return array_node.get_value()
+                except Exception as e:
+                    logger.debug(f"⚠️ Error leyendo array analógico: {e}")
+                    return None
+
+            loop = asyncio.get_event_loop()
+            array_values = await loop.run_in_executor(None, read_array)
+
+            if array_values is None:
+                return analog_values
+
+            if isinstance(array_values, (list, tuple)):
+                for index, entry in self.analog_index_map.items():
+                    if index >= len(array_values):
+                        continue
+                    value = array_values[index]
+                    if value is None:
+                        continue
+                    try:
+                        analog_values[entry["id"]] = float(value)
+                    except (ValueError, TypeError):
+                        continue
+            else:
+                logger.warning(f"⚠️ El array analógico no es lista/tupla: {type(array_values)}")
+        except Exception as e:
+            logger.error(f"❌ Error leyendo analógicas: {e}")
+
+        return analog_values
+
+    def _import_signals_catalog(self):
+        """Importa señales analógicas del signals.json al catálogo (si existe)."""
+        if not self.analog_index_map:
+            logger.warning("⚠️ No hay señales analógicas en signals.json")
+            return
+
+        imported = 0
+        for entry in self.analog_index_map.values():
+            signal_id = entry["id"]
+            success = self.db.insert_signal_catalog(
+                signal_id=signal_id,
+                signal_name=entry.get("signal_name"),
+                description=entry.get("description"),
+                group_name=entry.get("group"),
+                unit=entry.get("unit"),
+                direction=entry.get("direction"),
+                signal_type=entry.get("type"),
+                number_array=entry.get("number_array"),
+                position=entry.get("position"),
+                min_value=entry.get("min"),
+                max_value=entry.get("max"),
+                hh=entry.get("hh"),
+                h=entry.get("h"),
+                l=entry.get("l"),
+                ll=entry.get("ll"),
+            )
+            if success:
+                imported += 1
+
+        logger.info(f"✅ Catálogo de señales analógicas cargado: {imported} señales")
     
     async def process_alarm_update(self, alarms: Dict[str, int]):
         """
@@ -236,6 +385,20 @@ class AlarmMonitor:
                     await self.process_alarm_update(alarms)
                 else:
                     logger.debug("⚠️ No se pudieron leer alarmas del PLC")
+
+                # Leer analógicas cada intervalo configurado
+                now_ts = time.time()
+                if self.analog_index_map and (now_ts - self.last_analog_read_ts) >= self.analog_poll_interval:
+                    analog_values = await self._read_analog_array()
+                    if analog_values:
+                        inserted = 0
+                        for signal_id, value in analog_values.items():
+                            if self.db.insert_analog_history(signal_id, value):
+                                inserted += 1
+                        logger.info(f"📈 Analógicas guardadas: {inserted} señales")
+                    else:
+                        logger.debug("⚠️ No se pudieron leer analógicas del PLC")
+                    self.last_analog_read_ts = now_ts
                 
                 consecutive_errors = 0
                 
@@ -258,7 +421,11 @@ class AlarmMonitor:
         logger.info(f"   PLC: {self.endpoint}")
         logger.info(f"   Base de datos: {self.db.db_path}")
         logger.info(f"   Intervalo de lectura: {self.poll_interval}s")
+        logger.info(f"   Intervalo analógicas: {self.analog_poll_interval}s")
         logger.info("")
+
+        # Importar catálogo de señales analógicas (desde signals.json)
+        self._import_signals_catalog()
         
         # Conectar al PLC
         connected = await asyncio.get_event_loop().run_in_executor(

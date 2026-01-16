@@ -54,8 +54,10 @@ fi
 
 # Copiar archivos necesarios
 cp *.py "$INSTALL_DIR/"
+cp *.sh "$INSTALL_DIR/" 2>/dev/null || true
 cp requirements.txt "$INSTALL_DIR/"
 cp alarms.json "$INSTALL_DIR/" 2>/dev/null || echo -e "${YELLOW}⚠️  alarms.json no encontrado (se puede copiar después)${NC}"
+cp signals.json "$INSTALL_DIR/" 2>/dev/null || echo -e "${YELLOW}⚠️  signals.json no encontrado (se puede copiar después)${NC}"
 
 chown -R "$SERVICE_USER:$SERVICE_USER" "$INSTALL_DIR"
 
@@ -75,6 +77,16 @@ else
     echo -e "${YELLOW}⚠️  alarms.json no encontrado. Importa las alarmas manualmente después:${NC}"
     echo "   cd $INSTALL_DIR"
     echo "   sudo -u $SERVICE_USER venv/bin/python import_alarms.py"
+fi
+
+echo "📦 Paso 8.1: Importando señales analógicas iniciales..."
+if [ -f "$INSTALL_DIR/signals.json" ]; then
+    sudo -u "$SERVICE_USER" "$INSTALL_DIR/venv/bin/python" "$INSTALL_DIR/import_signals.py"
+    echo -e "${GREEN}✅ Señales analógicas importadas${NC}"
+else
+    echo -e "${YELLOW}⚠️  signals.json no encontrado. Importa las señales manualmente después:${NC}"
+    echo "   cd $INSTALL_DIR"
+    echo "   sudo -u $SERVICE_USER venv/bin/python import_signals.py"
 fi
 
 echo "📦 Paso 9: Creando servicio systemd..."

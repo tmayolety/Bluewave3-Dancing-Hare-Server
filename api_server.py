@@ -44,6 +44,8 @@ async def root():
             "history": "/api/alarms/history",
             "alarm_history": "/api/alarms/{alarm_id}/history",
             "statistics": "/api/alarms/statistics",
+            "analog_history": "/api/signals/analog/history",
+            "analog_catalog": "/api/signals/analog/catalog",
             "docs": "/docs"
         }
     }
@@ -229,6 +231,117 @@ async def get_alarms_catalog():
     
     except Exception as e:
         logger.error(f"❌ Error obteniendo catálogo: {e}")
+        raise HTTPException(status_code=500, detail=f"Error interno del servidor: {str(e)}")
+
+@app.get("/api/signals/analog/history")
+async def get_analog_history(
+    limit: int = Query(100, ge=1, le=5000, description="Número máximo de registros a retornar"),
+    offset: int = Query(0, ge=0, description="Offset para paginación"),
+    signal_id: Optional[str] = Query(None, description="ID de señal específica"),
+    start_date: Optional[str] = Query(None, description="Fecha de inicio (ISO format)"),
+    end_date: Optional[str] = Query(None, description="Fecha de fin (ISO format)")
+):
+    """
+    Obtiene el histórico de señales analógicas.
+
+    Ejemplo:
+    - Últimas 200 muestras: GET /api/signals/analog/history?limit=200
+    """
+    try:
+        start_dt = None
+        end_dt = None
+
+        if start_date:
+            try:
+                start_dt = datetime.fromisoformat(start_date.replace('Z', '+00:00'))
+            except ValueError:
+                raise HTTPException(status_code=400, detail="Formato de fecha de inicio inválido")
+
+        if end_date:
+            try:
+                end_dt = datetime.fromisoformat(end_date.replace('Z', '+00:00'))
+            except ValueError:
+                raise HTTPException(status_code=400, detail="Formato de fecha de fin inválido")
+
+        history = db.get_analog_history(
+            signal_id=signal_id,
+            limit=limit,
+            offset=offset,
+            start_date=start_dt,
+            end_date=end_dt
+        )
+
+        return {
+            "success": True,
+            "count": len(history),
+            "limit": limit,
+            "offset": offset,
+            "data": history
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"❌ Error obteniendo histórico analógico: {e}")
+        raise HTTPException(status_code=500, detail=f"Error interno del servidor: {str(e)}")
+
+@app.get("/api/signals/analog/catalog")
+async def get_analog_catalog():
+    """
+    Obtiene el catálogo de señales analógicas.
+    """
+    try:
+        with db._get_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT
+                    signal_id,
+                    signal_name,
+                    description,
+                    group_name,
+                    unit,
+                    direction,
+                    signal_type,
+                    number_array,
+                    position,
+                    min,
+                    max,
+                    hh,
+                    h,
+                    l,
+                    ll
+                FROM signals_catalog
+                WHERE UPPER(signal_type) = 'ANALOG'
+                ORDER BY signal_id
+            """)
+            rows = cursor.fetchall()
+
+            catalog = []
+            for row in rows:
+                catalog.append({
+                    "signal_id": row["signal_id"],
+                    "signal_name": row["signal_name"],
+                    "description": row["description"],
+                    "group": row["group_name"],
+                    "unit": row["unit"],
+                    "direction": row["direction"],
+                    "type": row["signal_type"],
+                    "number_array": row["number_array"],
+                    "position": row["position"],
+                    "min": row["min"],
+                    "max": row["max"],
+                    "hh": row["hh"],
+                    "h": row["h"],
+                    "l": row["l"],
+                    "ll": row["ll"]
+                })
+
+            return {
+                "success": True,
+                "count": len(catalog),
+                "data": catalog
+            }
+    except Exception as e:
+        logger.error(f"❌ Error obteniendo catálogo analógico: {e}")
         raise HTTPException(status_code=500, detail=f"Error interno del servidor: {str(e)}")
 
 @app.get("/health")
