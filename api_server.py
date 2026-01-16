@@ -5,7 +5,7 @@ Usa FastAPI para una API moderna con documentación automática.
 from fastapi import FastAPI, Query, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from typing import Optional, List, Dict, Any
-from datetime import datetime
+from datetime import datetime, timedelta
 from database import Database
 import logging
 
@@ -235,11 +235,13 @@ async def get_alarms_catalog():
 
 @app.get("/api/signals/analog/history")
 async def get_analog_history(
-    limit: int = Query(100, ge=1, le=5000, description="Número máximo de registros a retornar"),
+    limit: Optional[int] = Query(None, ge=1, le=5000, description="Número máximo de registros a retornar"),
     offset: int = Query(0, ge=0, description="Offset para paginación"),
     signal_id: Optional[str] = Query(None, description="ID de señal específica (o lista separada por comas)"),
     start_date: Optional[str] = Query(None, description="Fecha de inicio (ISO format)"),
-    end_date: Optional[str] = Query(None, description="Fecha de fin (ISO format)")
+    end_date: Optional[str] = Query(None, description="Fecha de fin (ISO format)"),
+    range_hours: Optional[int] = Query(None, ge=1, description="Rango hacia atrás en horas"),
+    range_days: Optional[int] = Query(None, ge=1, description="Rango hacia atrás en días")
 ):
     """
     Obtiene el histórico de señales analógicas.
@@ -263,6 +265,14 @@ async def get_analog_history(
             except ValueError:
                 raise HTTPException(status_code=400, detail="Formato de fecha de fin inválido")
 
+        sample_minutes = None
+        if range_days is not None:
+            start_dt = datetime.utcnow() - timedelta(days=range_days)
+            sample_minutes = 45
+        elif range_hours is not None:
+            start_dt = datetime.utcnow() - timedelta(hours=range_hours)
+            sample_minutes = 15
+
         signal_ids = None
         if signal_id:
             if "," in signal_id:
@@ -270,12 +280,26 @@ async def get_analog_history(
             else:
                 signal_ids = signal_id.strip()
 
+        if limit is None:
+            if sample_minutes is not None:
+                signal_count = len(signal_ids) if isinstance(signal_ids, list) else (1 if signal_ids else 1)
+                if range_days is not None:
+                    buckets = int((range_days * 24 * 60) / sample_minutes) + 1
+                elif range_hours is not None:
+                    buckets = int((range_hours * 60) / sample_minutes) + 1
+                else:
+                    buckets = 100
+                limit = min(5000, max(100, buckets * signal_count))
+            else:
+                limit = 100
+
         history = db.get_analog_history(
             signal_id=signal_ids,
             limit=limit,
             offset=offset,
             start_date=start_dt,
-            end_date=end_dt
+            end_date=end_dt,
+            sample_minutes=sample_minutes
         )
 
         return {

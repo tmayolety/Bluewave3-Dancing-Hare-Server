@@ -242,7 +242,7 @@ class Database:
 
     def get_analog_history(self, signal_id: Optional[Any] = None, limit: int = 100,
                            offset: int = 0, start_date: datetime = None,
-                           end_date: datetime = None) -> List[Dict[str, Any]]:
+                           end_date: datetime = None, sample_minutes: Optional[int] = None) -> List[Dict[str, Any]]:
         """
         Obtiene el histórico de valores analógicos.
         """
@@ -250,42 +250,81 @@ class Database:
             with self._get_connection() as conn:
                 cursor = conn.cursor()
 
-                query = """
-                    SELECT
-                        h.id,
-                        h.signal_id,
-                        c.signal_name,
-                        c.description,
-                        c.group_name,
-                        c.unit,
-                        h.value,
-                        h.raw_value,
-                        h.timestamp
-                    FROM analog_history h
-                    LEFT JOIN signals_catalog c ON h.signal_id = c.signal_id
-                    WHERE 1=1
-                """
+                query = ""
                 params = []
 
+                filters = []
                 if signal_id:
                     if isinstance(signal_id, (list, tuple)):
                         placeholders = ",".join(["?"] * len(signal_id))
-                        query += f" AND h.signal_id IN ({placeholders})"
+                        filters.append(f"h.signal_id IN ({placeholders})")
                         params.extend(signal_id)
                     else:
-                        query += " AND h.signal_id = ?"
+                        filters.append("h.signal_id = ?")
                         params.append(signal_id)
 
                 if start_date:
-                    query += " AND h.timestamp >= ?"
+                    filters.append("h.timestamp >= ?")
                     params.append(start_date.isoformat())
 
                 if end_date:
-                    query += " AND h.timestamp <= ?"
+                    filters.append("h.timestamp <= ?")
                     params.append(end_date.isoformat())
 
-                query += " ORDER BY h.timestamp DESC LIMIT ? OFFSET ?"
-                params.extend([limit, offset])
+                where_clause = " AND ".join(filters)
+                if where_clause:
+                    where_clause = f"WHERE {where_clause}"
+
+                if sample_minutes:
+                    sample_seconds = int(sample_minutes * 60)
+                    query = f"""
+                        WITH bucketed AS (
+                            SELECT
+                                h.signal_id,
+                                CAST(strftime('%s', h.timestamp) / ? AS INTEGER) AS bucket,
+                                MAX(h.timestamp) AS max_ts
+                            FROM analog_history h
+                            {where_clause}
+                            GROUP BY h.signal_id, bucket
+                        )
+                        SELECT
+                            h.id,
+                            h.signal_id,
+                            c.signal_name,
+                            c.description,
+                            c.group_name,
+                            c.unit,
+                            h.value,
+                            h.raw_value,
+                            h.timestamp
+                        FROM analog_history h
+                        JOIN bucketed b
+                          ON h.signal_id = b.signal_id
+                         AND h.timestamp = b.max_ts
+                        LEFT JOIN signals_catalog c ON h.signal_id = c.signal_id
+                        ORDER BY h.timestamp DESC
+                        LIMIT ? OFFSET ?
+                    """
+                    params = [sample_seconds] + params + [limit, offset]
+                else:
+                    query = f"""
+                        SELECT
+                            h.id,
+                            h.signal_id,
+                            c.signal_name,
+                            c.description,
+                            c.group_name,
+                            c.unit,
+                            h.value,
+                            h.raw_value,
+                            h.timestamp
+                        FROM analog_history h
+                        LEFT JOIN signals_catalog c ON h.signal_id = c.signal_id
+                        {where_clause}
+                        ORDER BY h.timestamp DESC
+                        LIMIT ? OFFSET ?
+                    """
+                    params.extend([limit, offset])
 
                 cursor.execute(query, params)
                 rows = cursor.fetchall()
