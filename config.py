@@ -12,6 +12,12 @@ PLC_IP: str = os.getenv("PLC_IP", "192.168.11.11")
 PLC_PORT: int = int(os.getenv("PLC_PORT", "4840"))
 PLC_USERNAME: str = os.getenv("PLC_USERNAME", "admin")
 PLC_PASSWORD: str = os.getenv("PLC_PASSWORD", "wago")
+OPCUA_NAMESPACE: int = int(os.getenv("OPCUA_NAMESPACE", "4"))
+OPCUA_ALARMS_BASE_PATH: str = os.getenv(
+    "OPCUA_ALARMS_BASE_PATH",
+    "|var|WAGO 750-8210 PFC200 G2 4ETH.Application.GlobalAlarms"
+)
+OPCUA_ALARM_ARRAY_NAME: str = os.getenv("OPCUA_ALARM_ARRAY_NAME", "arrAlarmsBwStates")
 
 # Configuración de lectura
 POLL_INTERVAL: float = float(os.getenv("POLL_INTERVAL", "0.5"))  # Intervalo de lectura en segundos

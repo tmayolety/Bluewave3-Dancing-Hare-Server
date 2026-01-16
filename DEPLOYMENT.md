@@ -156,6 +156,43 @@ El monitor se conecta directamente al PLC vía OPC UA. Verifica:
 - **Puerto OPC UA:** `telnet 192.168.11.11 4840` (debe estar abierto)
 - **Credenciales OPC UA:** Deben coincidir con las del PLC
 
+### 2.1 Ver la base de datos desde la terminal
+
+La base de datos es un archivo SQLite en:
+`/opt/alarms-history/alarms_history.db`
+
+**Instalar sqlite3 (si no está instalado):**
+```bash
+sudo apt-get install -y sqlite3
+```
+
+**Abrir en modo solo lectura (recomendado, evita bloqueo):**
+```bash
+sqlite3 "file:/opt/alarms-history/alarms_history.db?mode=ro"
+```
+
+Dentro de sqlite:
+```sql
+.tables
+.timeout 5000
+SELECT * FROM alarms_history ORDER BY timestamp DESC LIMIT 10;
+SELECT * FROM alarms_catalog LIMIT 5;
+```
+
+**Si aparece "database is locked":**
+- El servicio está escribiendo. Usa modo solo lectura o detén el servicio:
+```bash
+sudo systemctl stop alarms-history
+sqlite3 /opt/alarms-history/alarms_history.db
+# consultas...
+sudo systemctl start alarms-history
+```
+
+**Alternativa (sin tocar la BD):** usar la API
+```bash
+curl http://localhost:8000/api/alarms/history?limit=10
+```
+
 ### 3. Configuración de Inicio Automático
 
 #### Windows (PC Industrial)

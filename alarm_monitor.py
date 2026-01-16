@@ -8,7 +8,18 @@ import time
 from typing import Dict, Optional
 from opcua import Client, ua
 from database import Database
-from config import PLC_IP, PLC_PORT, PLC_USERNAME, PLC_PASSWORD, RECONNECT_DELAY, DATABASE_PATH as DB_PATH, POLL_INTERVAL
+from config import (
+    PLC_IP,
+    PLC_PORT,
+    PLC_USERNAME,
+    PLC_PASSWORD,
+    RECONNECT_DELAY,
+    DATABASE_PATH as DB_PATH,
+    POLL_INTERVAL,
+    OPCUA_NAMESPACE,
+    OPCUA_ALARMS_BASE_PATH,
+    OPCUA_ALARM_ARRAY_NAME,
+)
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -17,10 +28,8 @@ logger = logging.getLogger(__name__)
 logging.getLogger('opcua').setLevel(logging.WARNING)
 logging.getLogger('opcua.client').setLevel(logging.WARNING)
 
-# Configuración OPC UA
-OPCUA_NAMESPACE = 4
-OPCUA_DIGITAL_BASE_PATH = "|var|WAGO 750-8210 PFC200 G2 4ETH.Application.GVL_OPC"
-ARR_ALARM_STATE_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_DIGITAL_BASE_PATH}.arrAlarmState"
+# Configuración OPC UA para alarmas (GlobalAlarms)
+ARR_ALARM_STATE_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_ALARMS_BASE_PATH}.{OPCUA_ALARM_ARRAY_NAME}"
 
 class AlarmMonitor:
     def __init__(self, plc_ip: str = None, plc_port: int = None, 

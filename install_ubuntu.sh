@@ -54,7 +54,6 @@ fi
 
 # Copiar archivos necesarios
 cp *.py "$INSTALL_DIR/"
-cp *.sh "$INSTALL_DIR/" 2>/dev/null || true
 cp requirements.txt "$INSTALL_DIR/"
 cp alarms.json "$INSTALL_DIR/" 2>/dev/null || echo -e "${YELLOW}⚠️  alarms.json no encontrado (se puede copiar después)${NC}"
 
