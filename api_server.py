@@ -237,7 +237,7 @@ async def get_alarms_catalog():
 async def get_analog_history(
     limit: int = Query(100, ge=1, le=5000, description="Número máximo de registros a retornar"),
     offset: int = Query(0, ge=0, description="Offset para paginación"),
-    signal_id: Optional[str] = Query(None, description="ID de señal específica"),
+    signal_id: Optional[str] = Query(None, description="ID de señal específica (o lista separada por comas)"),
     start_date: Optional[str] = Query(None, description="Fecha de inicio (ISO format)"),
     end_date: Optional[str] = Query(None, description="Fecha de fin (ISO format)")
 ):
@@ -263,8 +263,15 @@ async def get_analog_history(
             except ValueError:
                 raise HTTPException(status_code=400, detail="Formato de fecha de fin inválido")
 
+        signal_ids = None
+        if signal_id:
+            if "," in signal_id:
+                signal_ids = [item.strip() for item in signal_id.split(",") if item.strip()]
+            else:
+                signal_ids = signal_id.strip()
+
         history = db.get_analog_history(
-            signal_id=signal_id,
+            signal_id=signal_ids,
             limit=limit,
             offset=offset,
             start_date=start_dt,

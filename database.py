@@ -240,7 +240,7 @@ class Database:
             logger.error(f"❌ Error insertando histórico analógico {signal_id}: {e}")
             return False
 
-    def get_analog_history(self, signal_id: Optional[str] = None, limit: int = 100,
+    def get_analog_history(self, signal_id: Optional[Any] = None, limit: int = 100,
                            offset: int = 0, start_date: datetime = None,
                            end_date: datetime = None) -> List[Dict[str, Any]]:
         """
@@ -268,8 +268,13 @@ class Database:
                 params = []
 
                 if signal_id:
-                    query += " AND h.signal_id = ?"
-                    params.append(signal_id)
+                    if isinstance(signal_id, (list, tuple)):
+                        placeholders = ",".join(["?"] * len(signal_id))
+                        query += f" AND h.signal_id IN ({placeholders})"
+                        params.extend(signal_id)
+                    else:
+                        query += " AND h.signal_id = ?"
+                        params.append(signal_id)
 
                 if start_date:
                     query += " AND h.timestamp >= ?"
