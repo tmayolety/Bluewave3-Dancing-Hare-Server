@@ -6,7 +6,7 @@
     "signalId": "41",
     "operator": "==",
     "condition": "1",
-    "delay": "77771",
+    "delay": "1200",
     "inhibit": "1"
   },
   "42": {

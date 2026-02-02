@@ -341,7 +341,7 @@ async def get_analog_catalog():
                     l,
                     ll
                 FROM signals_catalog
-                WHERE UPPER(signal_type) = 'ANALOG'
+                WHERE UPPER(signal_type) IN ('ANALOG', 'WORD')
                 ORDER BY signal_id
             """)
             rows = cursor.fetchall()

@@ -1,0 +1,652 @@
+{
+  "1": {
+    "description": "Hydrophone Pump 1 Running",
+    "group": "MSB Starters",
+    "signalId": "1",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "1"
+  },
+  "2": {
+    "description": "Hydrophone Pump 1 Local switch enabled",
+    "group": "MSB Starters",
+    "signalId": "2",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "2"
+  },
+  "3": {
+    "description": "Hydrophone Pump 2  Running",
+    "group": "MSB Starters",
+    "signalId": "3",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "3"
+  },
+  "4": {
+    "description": "Hydrophone Pump 2 Local switch enabled",
+    "group": "MSB Starters",
+    "signalId": "4",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "4"
+  },
+  "5": {
+    "description": "Sanitary Pump 1  Running",
+    "group": "MSB Starters",
+    "signalId": "5",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "5"
+  },
+  "6": {
+    "description": "Sanitary Pump 1 Local switch enabled",
+    "group": "MSB Starters",
+    "signalId": "6",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "6"
+  },
+  "7": {
+    "description": "Sanitary Pump 2  Running",
+    "group": "MSB Starters",
+    "signalId": "7",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "7"
+  },
+  "8": {
+    "description": "Sanitary Pump 2 Local switch enabled",
+    "group": "MSB Starters",
+    "signalId": "8",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "8"
+  },
+  "9": {
+    "description": "Calorifier 1  Running",
+    "group": "MSB Starters",
+    "signalId": "9",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "9"
+  },
+  "10": {
+    "description": "Calorifier 2  Running",
+    "group": "MSB Starters",
+    "signalId": "11",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "10"
+  },
+  "11": {
+    "description": "Calorifier 3  Running",
+    "group": "MSB Starters",
+    "signalId": "13",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "11"
+  },
+  "12": {
+    "description": "Calorifier 4  Running",
+    "group": "MSB Starters",
+    "signalId": "15",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "12"
+  },
+  "13": {
+    "description": "Bilge Pump  Running",
+    "group": "MSB Starters",
+    "signalId": "17",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "13"
+  },
+  "14": {
+    "description": "Bilge Pump Manual/Auto feedback",
+    "group": "MSB Starters",
+    "signalId": "18",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "14"
+  },
+  "15": {
+    "description": "Fire Pump  Running",
+    "group": "MSB Starters",
+    "signalId": "19",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "15"
+  },
+  "16": {
+    "description": "Fire Pump Manual/Auto feedback",
+    "group": "MSB Starters",
+    "signalId": "20",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "16"
+  },
+  "17": {
+    "description": "Grey Water 1  Running",
+    "group": "MSB Starters",
+    "signalId": "21",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "17"
+  },
+  "18": {
+    "description": "Grey Water Manual/Auto feedback",
+    "group": "MSB Starters",
+    "signalId": "22",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "18"
+  },
+  "19": {
+    "description": "Grey Water 2  Running",
+    "group": "MSB Starters",
+    "signalId": "23",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "19"
+  },
+  "20": {
+    "description": "Grey Water 2 Manual/Auto feedback",
+    "group": "MSB Starters",
+    "signalId": "24",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "20"
+  },
+  "21": {
+    "description": "Air Compressor ER  Running",
+    "group": "MSB Starters",
+    "signalId": "25",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "21"
+  },
+  "22": {
+    "description": "Air Compressor ER Manual/Auto feedback",
+    "group": "MSB Starters",
+    "signalId": "26",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "22"
+  },
+  "23": {
+    "description": "Black Water OB Discharge  Running",
+    "group": "MSB Starters",
+    "signalId": "27",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "23"
+  },
+  "24": {
+    "description": "Black Water OB Discharge Manual/Auto feedback",
+    "group": "MSB Starters",
+    "signalId": "28",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "24"
+  },
+  "25": {
+    "description": "Fuel transfer Pump  Running",
+    "group": "MSB Starters",
+    "signalId": "31",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "25"
+  },
+  "26": {
+    "description": "Fuel transfer Pump Manual/Auto feedback",
+    "group": "MSB Starters",
+    "signalId": "32",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "26"
+  },
+  "27": {
+    "description": "Hot Water Circ. Pump 1  Running",
+    "group": "MSB Starters",
+    "signalId": "33",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "27"
+  },
+  "28": {
+    "description": "Hot Water Circ. Pump 1 Manual/Auto feedback",
+    "group": "MSB Starters",
+    "signalId": "34",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "28"
+  },
+  "29": {
+    "description": "Hot Water Circ. Pump 2  Running",
+    "group": "MSB Starters",
+    "signalId": "35",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "29"
+  },
+  "30": {
+    "description": "Hot Water Circ. Pump 2 Manual/Auto feedback",
+    "group": "MSB Starters",
+    "signalId": "36",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "30"
+  },
+  "31": {
+    "description": "Clean Oil Pump  Running",
+    "group": "MSB Starters",
+    "signalId": "37",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "31"
+  },
+  "32": {
+    "description": "Clean Oil Pump Manual/Auto feedback",
+    "group": "MSB Starters",
+    "signalId": "38",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "32"
+  },
+  "33": {
+    "description": "Dirty Oil Pump  Running",
+    "group": "MSB Starters",
+    "signalId": "39",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "33"
+  },
+  "34": {
+    "description": "Dirty Oil Pump Manual/Auto feedback",
+    "group": "MSB Starters",
+    "signalId": "40",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "34"
+  },
+  "35": {
+    "description": "ER Fwd Water Tight Door",
+    "group": "Doors",
+    "signalId": "47",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "35"
+  },
+  "36": {
+    "description": "Oily Water Separator In Service",
+    "group": "ERM",
+    "signalId": "49",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "36"
+  },
+  "37": {
+    "description": "Hamman Sewage Main Switch On",
+    "group": "Machinery",
+    "signalId": "51",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "37"
+  },
+  "38": {
+    "description": "Hamman Sewage Release Transfer",
+    "group": "Machinery",
+    "signalId": "54",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "38"
+  },
+  "39": {
+    "description": "Door Engine Room Deck Entrance",
+    "group": "Doors",
+    "signalId": "59",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "39"
+  },
+  "40": {
+    "description": "Engine Room Aft Water Tight Door",
+    "group": "Doors",
+    "signalId": "195",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "40"
+  },
+  "41": {
+    "description": "Steering Gear 1 Pump Running Feedback",
+    "group": "Machinery",
+    "signalId": "230",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "41"
+  },
+  "42": {
+    "description": "Steering Gear 2 Pump Running Feedback",
+    "group": "Machinery",
+    "signalId": "236",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "42"
+  },
+  "43": {
+    "description": "Water Tight Doors Aft Deck Hatch",
+    "group": "Doors",
+    "signalId": "242",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "43"
+  },
+  "44": {
+    "description": "Water Tight Door Laz Port Door",
+    "group": "Doors",
+    "signalId": "243",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "44"
+  },
+  "45": {
+    "description": "Water Tight Door Laz STBD Door",
+    "group": "Doors",
+    "signalId": "244",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "45"
+  },
+  "46": {
+    "description": "Water Tight Doors Passarelle Hatch",
+    "group": "Doors",
+    "signalId": "245",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "46"
+  },
+  "47": {
+    "description": "AFT Sliding Doors",
+    "group": "Doors",
+    "signalId": "277",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "47"
+  },
+  "48": {
+    "description": "Water Tight Door Crew Area",
+    "group": "Doors",
+    "signalId": "420",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "48"
+  },
+  "49": {
+    "description": "Alarm Ack Panel (Crew Mess)",
+    "group": "Electric",
+    "signalId": "421",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "49"
+  },
+  "50": {
+    "description": "Alarm Ack Panel (Chief Engineers Cabin)",
+    "group": "Electric",
+    "signalId": "422",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "50"
+  },
+  "51": {
+    "description": "Water Tight Doors Crew FWD Escape",
+    "group": "Doors",
+    "signalId": "474",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "51"
+  },
+  "52": {
+    "description": "Door Crew Entrance",
+    "group": "Doors",
+    "signalId": "501",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "52"
+  },
+  "53": {
+    "description": "Master Cabin Escape Hatch",
+    "group": "Doors",
+    "signalId": "502",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "53"
+  },
+  "54": {
+    "description": "Door Port Bridge Entrance",
+    "group": "Doors",
+    "signalId": "503",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "54"
+  },
+  "55": {
+    "description": "Door STBD Bridge Entrance",
+    "group": "Doors",
+    "signalId": "504",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "55"
+  },
+  "56": {
+    "description": "Door STBD Main Deck Door",
+    "group": "Doors",
+    "signalId": "512",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "56"
+  },
+  "57": {
+    "description": "Alarm Ack Panel (Bridge)",
+    "group": "Electric",
+    "signalId": "511",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "57"
+  },
+  "58": {
+    "description": "Sky Lounge Doors",
+    "group": "Doors",
+    "signalId": "558",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "58"
+  },
+  "59": {
+    "description": "Chain Locker Water Tight Hatch",
+    "group": "Doors",
+    "signalId": "475",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "59"
+  },
+  "60": {
+    "description": "Door SB Main Deck Guest Corridor",
+    "group": "Doors",
+    "signalId": "505",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "60"
+  },
+  "61": {
+    "description": "Alarm ACK Pushbutton Watch Room",
+    "group": "AMS",
+    "signalId": "98",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "61"
+  },
+  "62": {
+    "description": "Alarm ACK Pushbutton Engine Control Room",
+    "group": "AMS",
+    "signalId": "99",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "62"
+  },
+  "63": {
+    "description": "Alarm Ack Panel (Crew Mess)",
+    "group": "AMS",
+    "signalId": "421",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "63"
+  },
+  "64": {
+    "description": "Alarm Ack Panel (Chief Engineers Cabin)",
+    "group": "AMS",
+    "signalId": "422",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "64"
+  },
+  "65": {
+    "description": "Alarm Ack Panel (Bridge)",
+    "group": "AMS",
+    "signalId": "511",
+    "operator": "==",
+    "condition": "1",
+    "delay": "0",
+    "numberArray": "1",
+    "position": "65"
+  }
+}

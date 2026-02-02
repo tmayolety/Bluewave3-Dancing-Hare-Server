@@ -24,6 +24,7 @@ from config import (
     OPCUA_ALARMS_BASE_PATH,
     OPCUA_ALARM_ARRAY_NAME,
     OPCUA_ANALOG_ARRAY_NAME,
+    USE_SIGNAL_ID_AS_INDEX,
 )
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -42,37 +43,100 @@ ARR_ANALOG_VALUES_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{
 # Archivo de señales (catálogo)
 SIGNALS_FILE = os.path.join(os.path.dirname(__file__), "signals.json")
 
+# Arrays de terceros (mixtos digital/analógico)
+THIRD_PARTY_ARRAYS = [
+    {
+        "key": "consilium",
+        "file": "consilium.json",
+        "node_name": "arrCONSILIUM",
+        "prefer_position": True
+    },
+    {
+        "key": "navigation",
+        "file": "navigation.json",
+        "node_name": "arrNMEA",
+        "prefer_position": True
+    },
+    {
+        "key": "asea",
+        "file": "asea.json",
+        "node_name": "arrASEA",
+        "prefer_position": True,
+        "use_sequential_when_no_position": True
+    },
+    {
+        "key": "aventics",
+        "file": "aventics.json",
+        "node_name": "arrME",
+        "prefer_position": True,
+        "use_sequential_when_no_position": True
+    }
+]
+
 
 def load_signals_config(path: str) -> dict:
-    """Carga la configuración de señales desde signals.json"""
+    """Carga la configuración de señales desde un json"""
     try:
         with open(path, "r", encoding="utf-8") as f:
             return json.load(f)
     except Exception as e:
-        logger.warning(f"⚠️ No se pudo cargar signals.json: {e}")
+        logger.warning(f"⚠️ No se pudo cargar {os.path.basename(path)}: {e}")
         return {}
 
+def _coerce_float(value):
+    if value is None:
+        return None
+    try:
+        return float(value)
+    except (ValueError, TypeError):
+        return None
 
-def build_analog_index_map(signals_config: dict) -> Dict[int, dict]:
+def _normalize_signal_type(value: Optional[str]) -> Optional[str]:
+    signal_type = str(value or "").lower()
+    if signal_type in ("digital", "bool", "boolean"):
+        return "digital"
+    if signal_type in ("analog", "analogue", "float", "real"):
+        return "analog"
+    if signal_type in ("word",):
+        return "word"
+    return None
+
+def _normalize_word_type(value: Optional[str]) -> Optional[str]:
+    word_type = str(value or "").lower()
+    if word_type in ("bool", "boolean"):
+        return "bool"
+    if word_type in ("int", "integer"):
+        return "int"
+    return None
+
+def build_array_index_map(signals_config: dict, number_array: int) -> Dict[int, dict]:
     """
-    Construye un mapa indexado por posición (0-based) para señales analógicas (numberArray=2).
+    Construye un mapa indexado por índice (0-based) para señales en arrays de GlobalVars.
+    number_array = 1 (digitales), 2 (analógicas)
     """
     index_map: Dict[int, dict] = {}
     for signal_id, cfg in signals_config.items():
-        try:
-            if int(cfg.get("numberArray", 0)) != 2:
+        cfg = cfg or {}
+
+        signal_type = _normalize_signal_type(cfg.get("type"))
+        if number_array == 1 and signal_type != "digital":
+            continue
+        if number_array == 2 and signal_type != "analog":
+            continue
+
+        if USE_SIGNAL_ID_AS_INDEX:
+            try:
+                index = int(signal_id)
+            except (ValueError, TypeError):
                 continue
-        except (ValueError, TypeError):
-            continue
-
-        if str(cfg.get("type", "")).upper() != "ANALOG":
-            continue
-
-        position = cfg.get("position")
-        try:
-            index = int(position) - 1  # PLC usa índice 1-based
-        except (ValueError, TypeError):
-            continue
+        else:
+            position = cfg.get("position")
+            if position is None:
+                continue
+            try:
+                index = int(position) - 1
+            except (ValueError, TypeError):
+                continue
 
         if index < 0:
             continue
@@ -80,22 +144,134 @@ def build_analog_index_map(signals_config: dict) -> Dict[int, dict]:
         index_map[index] = {
             "id": str(signal_id),
             "signal_name": cfg.get("SignalName"),
-            "description": cfg.get("description"),
+            "description": cfg.get("description") or cfg.get("SignalName"),
             "group": cfg.get("group"),
             "unit": cfg.get("unit"),
             "direction": cfg.get("direction"),
             "type": cfg.get("type"),
-            "number_array": cfg.get("numberArray"),
+            "number_array": cfg.get("numberArray") or number_array,
             "position": cfg.get("position"),
-            "min": cfg.get("min"),
-            "max": cfg.get("max"),
-            "hh": cfg.get("HH"),
-            "h": cfg.get("H"),
-            "l": cfg.get("L"),
-            "ll": cfg.get("LL"),
+            "min": _coerce_float(cfg.get("min")),
+            "max": _coerce_float(cfg.get("max")),
+            "hh": _coerce_float(cfg.get("HH")),
+            "h": _coerce_float(cfg.get("H")),
+            "l": _coerce_float(cfg.get("L")),
+            "ll": _coerce_float(cfg.get("LL")),
         }
 
     return index_map
+
+def build_mixed_array_index_map(
+    signals_config: dict,
+    prefer_position: bool = True,
+    use_sequential_when_no_position: bool = False
+) -> Dict[int, dict]:
+    """
+    Construye un mapa indexado por índice (0-based) para arrays mixtos (digital + analog).
+    """
+    sequential_index_map = {}
+    if use_sequential_when_no_position:
+        try:
+            ordered_ids = sorted(
+                signals_config.keys(),
+                key=lambda value: int(value)
+            )
+        except Exception:
+            ordered_ids = list(signals_config.keys())
+        for seq_index, signal_id in enumerate(ordered_ids):
+            sequential_index_map[str(signal_id)] = seq_index
+
+    index_map: Dict[int, dict] = {}
+    for signal_id, cfg in signals_config.items():
+        cfg = cfg or {}
+        signal_type = _normalize_signal_type(cfg.get("type"))
+        if not signal_type:
+            continue
+        word_type = _normalize_word_type(cfg.get("wordType"))
+
+        index = None
+        position = cfg.get("position")
+
+        if prefer_position and position is not None:
+            try:
+                index = int(position) - 1
+            except (ValueError, TypeError):
+                index = None
+
+        if index is None and use_sequential_when_no_position:
+            index = sequential_index_map.get(str(signal_id))
+
+        if index is None:
+            if USE_SIGNAL_ID_AS_INDEX:
+                try:
+                    index = int(signal_id)
+                except (ValueError, TypeError):
+                    continue
+            else:
+                if position is None:
+                    continue
+                try:
+                    index = int(position) - 1
+                except (ValueError, TypeError):
+                    continue
+
+        if index < 0:
+            continue
+
+        index_map[index] = {
+            "id": str(signal_id),
+            "signal_name": cfg.get("SignalName"),
+            "description": cfg.get("description") or cfg.get("SignalName"),
+            "group": cfg.get("group"),
+            "unit": cfg.get("unit"),
+            "direction": cfg.get("direction"),
+            "type": signal_type,
+            "word_type": word_type,
+            "number_array": cfg.get("numberArray"),
+            "position": cfg.get("position"),
+            "min": _coerce_float(cfg.get("min")),
+            "max": _coerce_float(cfg.get("max")),
+            "hh": _coerce_float(cfg.get("HH")),
+            "h": _coerce_float(cfg.get("H")),
+            "l": _coerce_float(cfg.get("L")),
+            "ll": _coerce_float(cfg.get("LL")),
+        }
+
+    return index_map
+
+def _decode_third_party_entry(entry: dict, array_values: list, index: int):
+    if index >= len(array_values):
+        return None
+    value = array_values[index]
+    if value is None:
+        return None
+    signal_type = entry.get("type")
+    if signal_type == "digital":
+        try:
+            digital_value = 1 if isinstance(value, bool) and value else int(value)
+        except (ValueError, TypeError):
+            return None
+        return digital_value, "digital"
+    if signal_type == "analog":
+        try:
+            float_value = float(value)
+        except (ValueError, TypeError):
+            return None
+        return float_value, "analog"
+    if signal_type == "word":
+        word_type = entry.get("word_type")
+        if word_type == "bool":
+            try:
+                int_value = int(value)
+            except (ValueError, TypeError):
+                return None
+            return 1 if int_value != 0 else 0, "word"
+        try:
+            float_value = float(value)
+        except (ValueError, TypeError):
+            return None
+        return float_value, "word"
+    return None
 
 class AlarmMonitor:
     def __init__(self, plc_ip: str = None, plc_port: int = None,
@@ -129,7 +305,32 @@ class AlarmMonitor:
 
         # Cargar señales analógicas desde signals.json
         self.signals_config = load_signals_config(SIGNALS_FILE)
-        self.analog_index_map = build_analog_index_map(self.signals_config)
+        self.analog_index_map = build_array_index_map(self.signals_config, 2)
+
+        # Cargar arrays de terceros (mixtos)
+        self.third_party_arrays = {}
+        for array_cfg in THIRD_PARTY_ARRAYS:
+            file_path = os.path.join(os.path.dirname(__file__), array_cfg["file"])
+            config = load_signals_config(file_path)
+            index_map = build_mixed_array_index_map(
+                config,
+                prefer_position=bool(array_cfg.get("prefer_position", True)),
+                use_sequential_when_no_position=bool(
+                    array_cfg.get("use_sequential_when_no_position", False)
+                )
+            )
+            node_name = array_cfg["node_name"]
+            node_id = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{node_name}"
+            key = array_cfg["key"]
+            self.third_party_arrays[key] = {
+                "key": key,
+                "label": array_cfg.get("label", key),
+                "file_path": file_path,
+                "config": config,
+                "index_map": index_map,
+                "node_name": node_name,
+                "node_id": node_id,
+            }
     
     def _create_client(self) -> bool:
         """Crea y conecta el cliente OPC UA"""
@@ -226,7 +427,7 @@ class AlarmMonitor:
 
     async def _read_analog_array(self) -> Dict[str, float]:
         """
-        Lee el array completo de analógicas (arrAnalogRealValues) del PLC.
+        Lee el array completo de analógicas (arrRealValues) del PLC.
 
         Returns:
             Diccionario { "signal_id": value }
@@ -269,10 +470,63 @@ class AlarmMonitor:
 
         return analog_values
 
+    async def _read_third_party_arrays(self) -> Dict[str, float]:
+        """
+        Lee arrays mixtos de terceros y devuelve solo valores numéricos (analog/word).
+        """
+        third_party_values: Dict[str, float] = {}
+
+        if not self.third_party_arrays:
+            return third_party_values
+        if not self.connection_status or not self.client:
+            return third_party_values
+
+        loop = asyncio.get_event_loop()
+
+        for array_def in self.third_party_arrays.values():
+            try:
+                node_id = array_def.get("node_id")
+                if not node_id:
+                    continue
+
+                def read_array():
+                    try:
+                        array_node = self.client.get_node(node_id)
+                        return array_node.get_value()
+                    except Exception as e:
+                        logger.debug(f"⚠️ Error leyendo array {node_id}: {e}")
+                        return None
+
+                array_values = await loop.run_in_executor(None, read_array)
+                if array_values is None:
+                    continue
+
+                if isinstance(array_values, (list, tuple)):
+                    index_map = array_def.get("index_map", {})
+                    for index, entry in index_map.items():
+                        decoded = _decode_third_party_entry(entry, array_values, index)
+                        if not decoded:
+                            continue
+                        value, signal_type = decoded
+                        if signal_type not in ("analog", "word"):
+                            continue
+                        try:
+                            third_party_values[entry["id"]] = float(value)
+                        except (ValueError, TypeError):
+                            continue
+                else:
+                    logger.warning(
+                        f"⚠️ El array {array_def.get('node_name')} no es lista/tupla: {type(array_values)}"
+                    )
+            except Exception as e:
+                logger.error(f"❌ Error leyendo array tercero {array_def.get('node_name')}: {e}")
+
+        return third_party_values
+
     def _import_signals_catalog(self):
         """Importa señales analógicas del signals.json al catálogo (si existe)."""
-        if not self.analog_index_map:
-            logger.warning("⚠️ No hay señales analógicas en signals.json")
+        if not self.analog_index_map and not self.third_party_arrays:
+            logger.warning("⚠️ No hay señales analógicas configuradas")
             return
 
         imported = 0
@@ -297,6 +551,34 @@ class AlarmMonitor:
             )
             if success:
                 imported += 1
+
+        for array_def in self.third_party_arrays.values():
+            config = array_def.get("config", {})
+            index_map = array_def.get("index_map", {})
+            for entry in index_map.values():
+                if entry.get("type") not in ("analog", "word"):
+                    continue
+                signal_id = entry["id"]
+                cfg = config.get(signal_id, {})
+                success = self.db.insert_signal_catalog(
+                    signal_id=signal_id,
+                    signal_name=entry.get("signal_name"),
+                    description=entry.get("description"),
+                    group_name=entry.get("group") or cfg.get("group"),
+                    unit=entry.get("unit") or cfg.get("unit"),
+                    direction=entry.get("direction") or cfg.get("direction"),
+                    signal_type=str(entry.get("type") or cfg.get("type") or "").upper(),
+                    number_array=entry.get("number_array"),
+                    position=entry.get("position"),
+                    min_value=entry.get("min"),
+                    max_value=entry.get("max"),
+                    hh=entry.get("hh"),
+                    h=entry.get("h"),
+                    l=entry.get("l"),
+                    ll=entry.get("ll"),
+                )
+                if success:
+                    imported += 1
 
         logger.info(f"✅ Catálogo de señales analógicas cargado: {imported} señales")
     
@@ -388,11 +670,21 @@ class AlarmMonitor:
 
                 # Leer analógicas cada intervalo configurado
                 now_ts = time.time()
-                if self.analog_index_map and (now_ts - self.last_analog_read_ts) >= self.analog_poll_interval:
+                if (self.analog_index_map or self.third_party_arrays) and (now_ts - self.last_analog_read_ts) >= self.analog_poll_interval:
                     analog_values = await self._read_analog_array()
+                    third_party_values = await self._read_third_party_arrays()
+                    combined_values: Dict[str, float] = {}
                     if analog_values:
+                        combined_values.update(analog_values)
+                    if third_party_values:
+                        for signal_id, value in third_party_values.items():
+                            if signal_id in combined_values:
+                                logger.debug(f"⚠️ SignalId duplicado en arrays: {signal_id}")
+                            combined_values[signal_id] = value
+
+                    if combined_values:
                         inserted = 0
-                        for signal_id, value in analog_values.items():
+                        for signal_id, value in combined_values.items():
                             if self.db.insert_analog_history(signal_id, value):
                                 inserted += 1
                         logger.info(f"📈 Analógicas guardadas: {inserted} señales")
