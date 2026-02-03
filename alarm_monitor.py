@@ -309,6 +309,33 @@ def _normalize_event_condition(value):
         return float_value
     return str(value)
 
+def _normalize_event_operator(value):
+    op = str(value or "==").strip()
+    return op or "=="
+
+def _is_number(value):
+    return isinstance(value, (int, float))
+
+def _event_matches(operator: str, current_value, condition_value) -> bool:
+    op = _normalize_event_operator(operator)
+
+    if op in ("==", "="):
+        return current_value == condition_value
+    if op == "!=":
+        return current_value != condition_value
+
+    if _is_number(current_value) and _is_number(condition_value):
+        if op == ">":
+            return current_value > condition_value
+        if op == ">=":
+            return current_value >= condition_value
+        if op == "<":
+            return current_value < condition_value
+        if op == "<=":
+            return current_value <= condition_value
+
+    return False
+
 def _decode_third_party_entry(entry: dict, array_values: list, index: int):
     if index >= len(array_values):
         return None
@@ -831,11 +858,15 @@ class AlarmMonitor:
         for event_id, new_value in events.items():
             try:
                 previous_value = self.last_event_states.get(event_id)
-                condition_value = _normalize_event_condition(
-                    self.events_config.get(event_id, {}).get("condition")
+                event_cfg = self.events_config.get(event_id, {})
+                condition_value = _normalize_event_condition(event_cfg.get("condition"))
+                operator_value = event_cfg.get("operator")
+                is_active = _event_matches(operator_value, new_value, condition_value)
+                was_active = (
+                    _event_matches(operator_value, previous_value, condition_value)
+                    if previous_value is not None
+                    else False
                 )
-                is_active = new_value == condition_value
-                was_active = previous_value == condition_value if previous_value is not None else False
 
                 if previous_value is None:
                     if is_active:
