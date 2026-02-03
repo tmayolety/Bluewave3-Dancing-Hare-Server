@@ -19,12 +19,12 @@ OPCUA_GLOBALVARS_BASE_PATH: str = os.getenv(
 )
 OPCUA_ALARMS_BASE_PATH: str = os.getenv(
     "OPCUA_ALARMS_BASE_PATH",
-    "|var|WAGO 750-8210 PFC200 G2 4ETH.Application.GlobalAlarms"
+    "|var|WAGO 750-8213 PFC200 G2 2ETH CAN.Application.GlobalOPC"
 )
-OPCUA_ALARM_ARRAY_NAME: str = os.getenv("OPCUA_ALARM_ARRAY_NAME", "arrAlarmsBwStates")
+OPCUA_ALARM_ARRAY_NAME: str = os.getenv("OPCUA_ALARM_ARRAY_NAME", "arrAlarmsStates")
 OPCUA_EVENTS_BASE_PATH: str = os.getenv(
     "OPCUA_EVENTS_BASE_PATH",
-    OPCUA_ALARMS_BASE_PATH
+    "|var|WAGO 750-8213 PFC200 G2 2ETH CAN.Application.GlobalOPC"
 )
 OPCUA_EVENTS_ARRAY_NAME: str = os.getenv("OPCUA_EVENTS_ARRAY_NAME", "arrEvents")
 OPCUA_ANALOG_ARRAY_NAME: str = os.getenv("OPCUA_ANALOG_ARRAY_NAME", "arrRealValues")

@@ -166,8 +166,14 @@ class Database:
     @contextmanager
     def _get_connection(self):
         """Context manager para obtener conexiones a la base de datos"""
-        conn = sqlite3.connect(self.db_path)
+        conn = sqlite3.connect(self.db_path, timeout=5.0)
         conn.row_factory = sqlite3.Row  # Permite acceso por nombre de columna
+        try:
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA synchronous=NORMAL")
+            conn.execute("PRAGMA busy_timeout=5000")
+        except Exception:
+            pass
         try:
             yield conn
         finally:
