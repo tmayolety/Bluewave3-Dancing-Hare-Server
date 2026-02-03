@@ -145,7 +145,7 @@ def build_array_index_map(signals_config: dict, number_array: int) -> Dict[int, 
 
         if USE_SIGNAL_ID_AS_INDEX:
             try:
-                index = int(signal_id)
+                index = int(signal_id) - 1
             except (ValueError, TypeError):
                 continue
         else:
@@ -223,7 +223,7 @@ def build_mixed_array_index_map(
         if index is None:
             if USE_SIGNAL_ID_AS_INDEX:
                 try:
-                    index = int(signal_id)
+                    index = int(signal_id) - 1
                 except (ValueError, TypeError):
                     continue
             else:
@@ -275,7 +275,7 @@ def build_events_index_map(events_config: dict) -> Dict[int, dict]:
 
         if index is None and USE_SIGNAL_ID_AS_INDEX:
             try:
-                index = int(event_id)
+                index = int(event_id) - 1
             except (ValueError, TypeError):
                 continue
 
