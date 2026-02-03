@@ -44,6 +44,7 @@ async def root():
             "history": "/api/alarms/history",
             "alarm_history": "/api/alarms/{alarm_id}/history",
             "statistics": "/api/alarms/statistics",
+            "events_history": "/api/events",
             "analog_history": "/api/signals/analog/history",
             "analog_catalog": "/api/signals/analog/catalog",
             "docs": "/docs"
@@ -231,6 +232,49 @@ async def get_alarms_catalog():
     
     except Exception as e:
         logger.error(f"❌ Error obteniendo catálogo: {e}")
+        raise HTTPException(status_code=500, detail=f"Error interno del servidor: {str(e)}")
+
+@app.get("/api/events")
+async def get_events_history(
+    limit: int = Query(100, ge=1, le=5000, description="Número máximo de registros a retornar"),
+    offset: int = Query(0, ge=0, description="Offset para paginación"),
+    event_id: Optional[str] = Query(None, description="ID de evento específico para filtrar"),
+    start_date: Optional[str] = Query(None, description="Fecha de inicio (ISO format: YYYY-MM-DDTHH:MM:SS)"),
+    end_date: Optional[str] = Query(None, description="Fecha de fin (ISO format: YYYY-MM-DDTHH:MM:SS)")
+):
+    """
+    Obtiene el histórico de eventos.
+    """
+    try:
+        start_dt = None
+        end_dt = None
+
+        if start_date:
+            try:
+                start_dt = datetime.fromisoformat(start_date.replace('Z', '+00:00'))
+            except ValueError:
+                raise HTTPException(status_code=400, detail="Formato de fecha de inicio inválido. Use ISO format: YYYY-MM-DDTHH:MM:SS")
+
+        if end_date:
+            try:
+                end_dt = datetime.fromisoformat(end_date.replace('Z', '+00:00'))
+            except ValueError:
+                raise HTTPException(status_code=400, detail="Formato de fecha de fin inválido. Use ISO format: YYYY-MM-DDTHH:MM:SS")
+
+        history = db.get_event_history(
+            event_id=event_id,
+            limit=limit,
+            offset=offset,
+            start_date=start_dt,
+            end_date=end_dt
+        )
+
+        # Mantener formato simple para el frontend existente
+        return history
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"❌ Error obteniendo histórico de eventos: {e}")
         raise HTTPException(status_code=500, detail=f"Error interno del servidor: {str(e)}")
 
 @app.get("/api/signals/analog/history")

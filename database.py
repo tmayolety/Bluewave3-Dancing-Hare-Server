@@ -76,6 +76,44 @@ class Database:
                 ON alarms_history(state)
             """)
 
+            # Tabla de eventos (catálogo de eventos)
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS events_catalog (
+                    event_id TEXT PRIMARY KEY,
+                    description TEXT NOT NULL,
+                    group_name TEXT,
+                    signal_id TEXT,
+                    operator TEXT,
+                    condition_value TEXT,
+                    delay TEXT,
+                    number_array TEXT,
+                    position TEXT,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+
+            # Tabla de histórico de eventos
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS events_history (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    event_id TEXT NOT NULL,
+                    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (event_id) REFERENCES events_catalog(event_id)
+                )
+            """)
+
+            # Índices para eventos
+            cursor.execute("""
+                CREATE INDEX IF NOT EXISTS idx_events_history_event_id
+                ON events_history(event_id)
+            """)
+
+            cursor.execute("""
+                CREATE INDEX IF NOT EXISTS idx_events_history_timestamp
+                ON events_history(timestamp DESC)
+            """)
+
             # Tabla de señales (catálogo de señales)
             cursor.execute("""
                 CREATE TABLE IF NOT EXISTS signals_catalog (
@@ -158,6 +196,31 @@ class Database:
         except Exception as e:
             logger.error(f"❌ Error insertando alarma en catálogo {alarm_id}: {e}")
             return False
+
+    def insert_event_catalog(self, event_id: str, description: str,
+                             group_name: str = None, signal_id: str = None,
+                             operator: str = None, condition_value: str = None,
+                             delay: str = None, number_array: str = None,
+                             position: str = None) -> bool:
+        """
+        Inserta o actualiza un evento en el catálogo.
+        """
+        try:
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute("""
+                    INSERT OR REPLACE INTO events_catalog
+                    (event_id, description, group_name, signal_id, operator, condition_value, delay, number_array, position, updated_at)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+                """, (
+                    event_id, description, group_name, signal_id, operator,
+                    condition_value, delay, number_array, position
+                ))
+                conn.commit()
+                return True
+        except Exception as e:
+            logger.error(f"❌ Error insertando evento en catálogo {event_id}: {e}")
+            return False
     
     def get_alarm_last_state(self, alarm_id: str) -> Optional[int]:
         """
@@ -238,6 +301,23 @@ class Database:
                 return True
         except Exception as e:
             logger.error(f"❌ Error insertando histórico analógico {signal_id}: {e}")
+            return False
+
+    def insert_event_occurrence(self, event_id: str) -> bool:
+        """
+        Inserta una ocurrencia de evento en el histórico.
+        """
+        try:
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute("""
+                    INSERT INTO events_history (event_id, timestamp)
+                    VALUES (?, CURRENT_TIMESTAMP)
+                """, (event_id,))
+                conn.commit()
+                return True
+        except Exception as e:
+            logger.error(f"❌ Error insertando evento {event_id}: {e}")
             return False
 
     def get_analog_history(self, signal_id: Optional[Any] = None, limit: int = 100,
@@ -351,6 +431,60 @@ class Database:
                 return result
         except Exception as e:
             logger.error(f"❌ Error obteniendo histórico analógico: {e}")
+            return []
+
+    def get_event_history(self, event_id: Optional[str] = None, limit: int = 100,
+                          offset: int = 0, start_date: datetime = None,
+                          end_date: datetime = None) -> List[Dict[str, Any]]:
+        """
+        Obtiene el histórico de eventos.
+        """
+        try:
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+                query = """
+                    SELECT
+                        h.id,
+                        h.event_id,
+                        c.description,
+                        c.group_name,
+                        h.timestamp
+                    FROM events_history h
+                    LEFT JOIN events_catalog c ON h.event_id = c.event_id
+                    WHERE 1=1
+                """
+                params = []
+
+                if event_id:
+                    query += " AND h.event_id = ?"
+                    params.append(event_id)
+
+                if start_date:
+                    query += " AND h.timestamp >= ?"
+                    params.append(start_date.isoformat())
+
+                if end_date:
+                    query += " AND h.timestamp <= ?"
+                    params.append(end_date.isoformat())
+
+                query += " ORDER BY h.timestamp DESC LIMIT ? OFFSET ?"
+                params.extend([limit, offset])
+
+                cursor.execute(query, params)
+                rows = cursor.fetchall()
+
+                result = []
+                for row in rows:
+                    result.append({
+                        "id": row["id"],
+                        "event_id": row["event_id"],
+                        "description": row["description"],
+                        "group": row["group_name"],
+                        "timestamp": row["timestamp"]
+                    })
+                return result
+        except Exception as e:
+            logger.error(f"❌ Error obteniendo histórico de eventos: {e}")
             return []
     
     def insert_alarm_state_change(self, alarm_id: str, state: int, 

@@ -23,6 +23,8 @@ from config import (
     OPCUA_GLOBALVARS_BASE_PATH,
     OPCUA_ALARMS_BASE_PATH,
     OPCUA_ALARM_ARRAY_NAME,
+    OPCUA_EVENTS_BASE_PATH,
+    OPCUA_EVENTS_ARRAY_NAME,
     OPCUA_ANALOG_ARRAY_NAME,
     USE_SIGNAL_ID_AS_INDEX,
 )
@@ -37,11 +39,20 @@ logging.getLogger('opcua.client').setLevel(logging.WARNING)
 # Configuración OPC UA para alarmas (GlobalAlarms)
 ARR_ALARM_STATE_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_ALARMS_BASE_PATH}.{OPCUA_ALARM_ARRAY_NAME}"
 
+# Configuración OPC UA para eventos (GlobalAlarms)
+ARR_EVENTS_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_EVENTS_BASE_PATH}.{OPCUA_EVENTS_ARRAY_NAME}"
+
 # Configuración OPC UA para analógicas (GlobalVars)
 ARR_ANALOG_VALUES_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{OPCUA_ANALOG_ARRAY_NAME}"
 
 # Archivo de señales (catálogo)
 SIGNALS_FILE = os.path.join(os.path.dirname(__file__), "signals.json")
+
+# Archivo de alarmas (catálogo)
+ALARMS_FILE = os.path.join(os.path.dirname(__file__), "alarms.json")
+
+# Archivo de eventos (catálogo)
+EVENTS_FILE = os.path.join(os.path.dirname(__file__), "events.json")
 
 # Arrays de terceros (mixtos digital/analógico)
 THIRD_PARTY_ARRAYS = [
@@ -239,6 +250,44 @@ def build_mixed_array_index_map(
 
     return index_map
 
+def build_events_index_map(events_config: dict) -> Dict[int, dict]:
+    """
+    Construye un mapa indexado por índice (0-based) para el array arrEvents.
+    """
+    index_map: Dict[int, dict] = {}
+    for event_id, cfg in events_config.items():
+        cfg = cfg or {}
+        index = None
+        position = cfg.get("position")
+        if position is not None:
+            try:
+                index = int(position) - 1
+            except (ValueError, TypeError):
+                index = None
+
+        if index is None and USE_SIGNAL_ID_AS_INDEX:
+            try:
+                index = int(event_id)
+            except (ValueError, TypeError):
+                continue
+
+        if index is None or index < 0:
+            continue
+
+        index_map[index] = {
+            "id": str(event_id),
+            "description": cfg.get("description"),
+            "group": cfg.get("group"),
+            "signal_id": cfg.get("signalId"),
+            "operator": cfg.get("operator"),
+            "condition": cfg.get("condition"),
+            "delay": cfg.get("delay"),
+            "number_array": cfg.get("numberArray"),
+            "position": cfg.get("position"),
+        }
+
+    return index_map
+
 def _decode_third_party_entry(entry: dict, array_values: list, index: int):
     if index >= len(array_values):
         return None
@@ -296,6 +345,7 @@ class AlarmMonitor:
         self.endpoint = f"opc.tcp://{self.plc_ip}:{self.plc_port}"
         self.db = Database(db_path or DB_PATH)
         self.last_alarm_states: Dict[str, int] = {}  # Cache del último estado conocido
+        self.last_event_states: Dict[str, int] = {}  # Cache del último evento conocido
         self.last_analog_read_ts: float = 0.0
         self.running = False
         self.client: Optional[Client] = None
@@ -306,6 +356,13 @@ class AlarmMonitor:
         # Cargar señales analógicas desde signals.json
         self.signals_config = load_signals_config(SIGNALS_FILE)
         self.analog_index_map = build_array_index_map(self.signals_config, 2)
+
+        # Cargar alarmas desde alarms.json
+        self.alarms_config = load_signals_config(ALARMS_FILE)
+
+        # Cargar eventos desde events.json
+        self.events_config = load_signals_config(EVENTS_FILE)
+        self.events_index_map = build_events_index_map(self.events_config)
 
         # Cargar arrays de terceros (mixtos)
         self.third_party_arrays = {}
@@ -470,6 +527,54 @@ class AlarmMonitor:
 
         return analog_values
 
+    async def _read_events_array(self) -> Dict[str, int]:
+        """
+        Lee el array completo arrEvents del PLC.
+
+        Returns:
+            Diccionario con formato { "event_id": value }
+        """
+        events = {}
+
+        if not self.connection_status or not self.client:
+            return events
+
+        if not self.events_index_map:
+            return events
+
+        try:
+            def read_array():
+                try:
+                    array_node = self.client.get_node(ARR_EVENTS_NODE)
+                    return array_node.get_value()
+                except Exception as e:
+                    logger.debug(f"⚠️ Error leyendo array arrEvents: {e}")
+                    return None
+
+            loop = asyncio.get_event_loop()
+            array_values = await loop.run_in_executor(None, read_array)
+
+            if array_values is None:
+                return events
+
+            if isinstance(array_values, (list, tuple)):
+                for index, entry in self.events_index_map.items():
+                    if index >= len(array_values):
+                        continue
+                    value = array_values[index]
+                    if value is None:
+                        continue
+                    try:
+                        events[entry["id"]] = 1 if bool(value) else 0
+                    except (ValueError, TypeError):
+                        continue
+            else:
+                logger.warning(f"⚠️ El array arrEvents no es lista/tupla: {type(array_values)}")
+        except Exception as e:
+            logger.error(f"❌ Error leyendo eventos del PLC: {e}")
+
+        return events
+
     async def _read_third_party_arrays(self) -> Dict[str, float]:
         """
         Lee arrays mixtos de terceros y devuelve solo valores numéricos (analog/word).
@@ -581,6 +686,54 @@ class AlarmMonitor:
                     imported += 1
 
         logger.info(f"✅ Catálogo de señales analógicas cargado: {imported} señales")
+
+    def _import_alarms_catalog(self):
+        """Importa alarmas del alarms.json al catálogo (si existe)."""
+        if not self.alarms_config:
+            logger.warning("⚠️ No hay alarmas configuradas")
+            return
+
+        imported = 0
+        for alarm_id, cfg in self.alarms_config.items():
+            cfg = cfg or {}
+            success = self.db.insert_alarm_catalog(
+                alarm_id=str(alarm_id),
+                description=cfg.get("description") or f"Alarm {alarm_id}",
+                group_name=cfg.get("group"),
+                type=cfg.get("type"),
+                signal_id=cfg.get("signalId"),
+                operator=cfg.get("operator"),
+                condition_value=cfg.get("condition"),
+            )
+            if success:
+                imported += 1
+
+        logger.info(f"✅ Catálogo de alarmas cargado: {imported} alarmas")
+
+    def _import_events_catalog(self):
+        """Importa eventos del events.json al catálogo (si existe)."""
+        if not self.events_index_map:
+            logger.warning("⚠️ No hay eventos configurados")
+            return
+
+        imported = 0
+        for entry in self.events_index_map.values():
+            event_id = entry["id"]
+            success = self.db.insert_event_catalog(
+                event_id=event_id,
+                description=entry.get("description") or f"Event {event_id}",
+                group_name=entry.get("group"),
+                signal_id=entry.get("signal_id"),
+                operator=entry.get("operator"),
+                condition_value=entry.get("condition"),
+                delay=entry.get("delay"),
+                number_array=entry.get("number_array"),
+                position=entry.get("position"),
+            )
+            if success:
+                imported += 1
+
+        logger.info(f"✅ Catálogo de eventos cargado: {imported} eventos")
     
     async def process_alarm_update(self, alarms: Dict[str, int]):
         """
@@ -634,6 +787,32 @@ class AlarmMonitor:
         
         if changes_count > 0:
             logger.info(f"✅ Registrados {changes_count} cambios de estado de alarmas")
+
+    async def process_event_update(self, events: Dict[str, int]):
+        """
+        Procesa una actualización de eventos desde el PLC.
+        """
+        events_count = 0
+
+        for event_id, new_value in events.items():
+            try:
+                previous_value = self.last_event_states.get(event_id)
+
+                if previous_value is None:
+                    self.last_event_states[event_id] = new_value
+                    continue
+
+                if previous_value == 0 and new_value == 1:
+                    if self.db.insert_event_occurrence(event_id):
+                        events_count += 1
+                        logger.info(f"📌 Evento {event_id} registrado")
+
+                self.last_event_states[event_id] = new_value
+            except Exception as e:
+                logger.error(f"❌ Error procesando evento {event_id}: {e}")
+
+        if events_count > 0:
+            logger.info(f"✅ Registrados {events_count} eventos")
     
     async def monitor_loop(self):
         """Loop principal de monitoreo que lee el PLC periódicamente"""
@@ -667,6 +846,13 @@ class AlarmMonitor:
                     await self.process_alarm_update(alarms)
                 else:
                     logger.debug("⚠️ No se pudieron leer alarmas del PLC")
+
+                # Leer eventos del PLC
+                events = await self._read_events_array()
+                if events:
+                    await self.process_event_update(events)
+                else:
+                    logger.debug("⚠️ No se pudieron leer eventos del PLC")
 
                 # Leer analógicas cada intervalo configurado
                 now_ts = time.time()
@@ -718,6 +904,12 @@ class AlarmMonitor:
 
         # Importar catálogo de señales analógicas (desde signals.json)
         self._import_signals_catalog()
+
+        # Importar catálogo de alarmas (desde alarms.json)
+        self._import_alarms_catalog()
+
+        # Importar catálogo de eventos (desde events.json)
+        self._import_events_catalog()
         
         # Conectar al PLC
         connected = await asyncio.get_event_loop().run_in_executor(

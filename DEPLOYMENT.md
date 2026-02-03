@@ -97,6 +97,8 @@ git push
 
 2. **Ejecutar script de instalación:**
    ```bash
+   # Si el script no tiene permisos de ejecución:
+   sudo chmod +x install_ubuntu.sh
    sudo ./install_ubuntu.sh
    ```
 
@@ -105,6 +107,10 @@ git push
 > Nota: el script copia todo a `/opt/alarms-history` y crea el servicio
 > `alarms-history`. El repo clonado queda en `/home/<usuario>/Bluewave3-Mirage-Server`
 > (solo para referencia). El servicio SIEMPRE apunta a `/opt/alarms-history`.
+>
+> Importante: ejecuta `install_ubuntu.sh` desde el repo en `/home/<usuario>/Bluewave3-Mirage-Server`.
+> Si lo ejecutas dentro de `/opt/alarms-history`, los `cp` detectan "mismo fichero"
+> y el script se corta antes de crear el servicio.
 
 3. **Configurar conexión al PLC:**
    **Opción rápida (recomendada):**
