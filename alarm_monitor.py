@@ -102,6 +102,14 @@ def _coerce_float(value):
     except (ValueError, TypeError):
         return None
 
+def _coerce_int(value):
+    if value is None:
+        return None
+    try:
+        return int(value)
+    except (ValueError, TypeError):
+        return None
+
 def _normalize_signal_type(value: Optional[str]) -> Optional[str]:
     signal_type = str(value or "").lower()
     if signal_type in ("digital", "bool", "boolean"):
@@ -287,6 +295,19 @@ def build_events_index_map(events_config: dict) -> Dict[int, dict]:
         }
 
     return index_map
+
+def _normalize_event_condition(value):
+    if value is None:
+        return 1
+    if isinstance(value, bool):
+        return 1 if value else 0
+    int_value = _coerce_int(value)
+    if int_value is not None:
+        return int_value
+    float_value = _coerce_float(value)
+    if float_value is not None:
+        return float_value
+    return str(value)
 
 def _decode_third_party_entry(entry: dict, array_values: list, index: int):
     if index >= len(array_values):
@@ -565,7 +586,20 @@ class AlarmMonitor:
                     if value is None:
                         continue
                     try:
-                        events[entry["id"]] = 1 if bool(value) else 0
+                        if isinstance(value, bool):
+                            events[entry["id"]] = 1 if value else 0
+                        elif isinstance(value, (int, float)):
+                            events[entry["id"]] = value
+                        else:
+                            int_value = _coerce_int(value)
+                            if int_value is not None:
+                                events[entry["id"]] = int_value
+                            else:
+                                float_value = _coerce_float(value)
+                                if float_value is not None:
+                                    events[entry["id"]] = float_value
+                                else:
+                                    continue
                     except (ValueError, TypeError):
                         continue
             else:
@@ -797,12 +831,21 @@ class AlarmMonitor:
         for event_id, new_value in events.items():
             try:
                 previous_value = self.last_event_states.get(event_id)
+                condition_value = _normalize_event_condition(
+                    self.events_config.get(event_id, {}).get("condition")
+                )
+                is_active = new_value == condition_value
+                was_active = previous_value == condition_value if previous_value is not None else False
 
                 if previous_value is None:
+                    if is_active:
+                        if self.db.insert_event_occurrence(event_id):
+                            events_count += 1
+                            logger.info(f"📌 Evento {event_id} registrado")
                     self.last_event_states[event_id] = new_value
                     continue
 
-                if previous_value == 0 and new_value == 1:
+                if not was_active and is_active:
                     if self.db.insert_event_occurrence(event_id):
                         events_count += 1
                         logger.info(f"📌 Evento {event_id} registrado")
