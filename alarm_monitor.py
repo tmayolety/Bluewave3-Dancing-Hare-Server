@@ -862,8 +862,18 @@ class AlarmMonitor:
                     if previous_state is not None:
                         self.last_alarm_states[alarm_id] = previous_state
                 
-                # Solo registrar si el estado cambió
-                if previous_state != new_state:
+                # Reglas de guardado:
+                # - Primera lectura: guardar solo estados 1 (ACTIVE) y 3 (RESET)
+                # - Luego: guardar cambios de estado excepto a 0 o None
+                should_insert = False
+                if previous_state is None:
+                    if new_state in (1, 3):
+                        should_insert = True
+                else:
+                    if previous_state != new_state and new_state not in (0, None):
+                        should_insert = True
+
+                if should_insert:
                     success = self.db.insert_alarm_state_change(
                         alarm_id=alarm_id,
                         state=new_state,
@@ -883,11 +893,8 @@ class AlarmMonitor:
                         new_name = state_names.get(new_state, str(new_state))
                         logger.info(f"📝 Alarma {alarm_id}: {prev_name}({previous_state}) → {new_name}({new_state})")
                     
-                    # Actualizar cache
-                    self.last_alarm_states[alarm_id] = new_state
-                else:
-                    # Actualizar cache aunque no haya cambio (para mantener sincronizado)
-                    self.last_alarm_states[alarm_id] = new_state
+                # Actualizar cache aunque no se inserte (para mantener sincronizado)
+                self.last_alarm_states[alarm_id] = new_state
             
             except Exception as e:
                 logger.error(f"❌ Error procesando alarma {alarm_id}: {e}")
