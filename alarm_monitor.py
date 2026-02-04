@@ -7,6 +7,7 @@ import json
 import logging
 import os
 import time
+import struct
 from typing import Dict, Optional
 from opcua import Client, ua
 from database import Database
@@ -36,8 +37,8 @@ logger = logging.getLogger(__name__)
 logging.getLogger('opcua').setLevel(logging.WARNING)
 logging.getLogger('opcua.client').setLevel(logging.WARNING)
 
-# Configuración OPC UA para alarmas (GlobalAlarms)
-ARR_ALARM_STATE_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_ALARMS_BASE_PATH}.{OPCUA_ALARM_ARRAY_NAME}"
+# Configuración OPC UA para alarmas (GlobalVars)
+ARR_ALARM_STATE_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{OPCUA_ALARM_ARRAY_NAME}"
 
 # Configuración OPC UA para eventos (GlobalAlarms)
 ARR_EVENTS_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_EVENTS_BASE_PATH}.{OPCUA_EVENTS_ARRAY_NAME}"
@@ -255,8 +256,27 @@ def build_mixed_array_index_map(
             "l": _coerce_float(cfg.get("L")),
             "ll": _coerce_float(cfg.get("LL")),
         }
+        scale = _coerce_float(cfg.get("scale"))
+        if scale is not None:
+            index_map[index]["scale"] = scale
 
     return index_map
+
+def _is_float32_msw_entry(entry: dict) -> bool:
+    description = str(entry.get("description") or "").lower()
+    return "float32" in description and "msw" in description
+
+def _decode_float32_from_words(msw, lsw):
+    try:
+        word0 = int(msw) & 0xFFFF
+        word1 = int(lsw) & 0xFFFF
+    except (ValueError, TypeError):
+        return None
+    raw = (word0 << 16) | word1
+    try:
+        return struct.unpack(">f", struct.pack(">I", raw))[0]
+    except struct.error:
+        return None
 
 def build_events_index_map(events_config: dict) -> Dict[int, dict]:
     """
@@ -348,26 +368,43 @@ def _decode_third_party_entry(entry: dict, array_values: list, index: int):
             digital_value = 1 if isinstance(value, bool) and value else int(value)
         except (ValueError, TypeError):
             return None
-        return digital_value, "digital"
+        return digital_value, "digital", 1
     if signal_type == "analog":
         try:
             float_value = float(value)
         except (ValueError, TypeError):
             return None
-        return float_value, "analog"
+        scale = entry.get("scale")
+        if scale not in (None, 0, 1):
+            float_value = float_value / scale
+        return float_value, "analog", 1
     if signal_type == "word":
+        if _is_float32_msw_entry(entry):
+            if index + 1 < len(array_values):
+                float_value = _decode_float32_from_words(
+                    array_values[index],
+                    array_values[index + 1]
+                )
+                if float_value is not None:
+                    scale = entry.get("scale")
+                    if scale not in (None, 0, 1):
+                        float_value = float_value / scale
+                    return float_value, "analog", 2
         word_type = entry.get("word_type")
         if word_type == "bool":
             try:
                 int_value = int(value)
             except (ValueError, TypeError):
                 return None
-            return 1 if int_value != 0 else 0, "word"
+            return 1 if int_value != 0 else 0, "digital", 1
         try:
             float_value = float(value)
         except (ValueError, TypeError):
             return None
-        return float_value, "word"
+        scale = entry.get("scale")
+        if scale not in (None, 0, 1):
+            float_value = float_value / scale
+        return float_value, "analog", 1
     return None
 
 class AlarmMonitor:
@@ -515,10 +552,10 @@ class AlarmMonitor:
                 return alarms
             
             # El array contiene números que representan el estado de cada alarma
-            # arrAlarmState[0] = estado de la alarma con ID "0"
+            # arrAlarmState[0] = estado de la alarma con ID "1"
             if isinstance(array_values, (list, tuple)):
                 for index, value in enumerate(array_values):
-                    alarm_id = str(index)
+                    alarm_id = str(index + 1)
                     try:
                         alarm_state = int(value) if value is not None else 0
                         alarms[alarm_id] = alarm_state
@@ -669,12 +706,21 @@ class AlarmMonitor:
 
                 if isinstance(array_values, (list, tuple)):
                     index_map = array_def.get("index_map", {})
-                    for index, entry in index_map.items():
+                    sorted_indices = sorted(index_map.keys())
+                    skip_indices = set()
+                    for index in sorted_indices:
+                        if index in skip_indices:
+                            continue
+                        entry = index_map.get(index)
+                        if not entry:
+                            continue
                         decoded = _decode_third_party_entry(entry, array_values, index)
                         if not decoded:
                             continue
-                        value, signal_type = decoded
-                        if signal_type not in ("analog", "word"):
+                        value, signal_type, consumed = decoded
+                        if consumed == 2:
+                            skip_indices.add(index + 1)
+                        if signal_type != "analog":
                             continue
                         try:
                             third_party_values[entry["id"]] = float(value)
