@@ -588,15 +588,25 @@ class Database:
                 cursor.execute(query, params)
                 rows = cursor.fetchall()
                 
+                state_names = {
+                    0: "NO_ACTIVE",
+                    1: "ACTIVE",
+                    2: "ACKNOWLEDGED",
+                    3: "RESET",
+                    4: "ACKNOWLEDGED_RESET",
+                }
+
                 # Convertir a lista de diccionarios
                 result = []
                 for row in rows:
+                    state_value = row["state"]
                     result.append({
                         "id": row["id"],
                         "alarm_id": row["alarm_id"],
                         "description": row["description"],
                         "group": row["group_name"],
-                        "state": row["state"],
+                        "state": state_value,
+                        "state_name": state_names.get(state_value),
                         "previous_state": row["previous_state"],
                         "timestamp": row["timestamp"]
                     })
