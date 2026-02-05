@@ -595,18 +595,26 @@ class Database:
                     3: "UNTRIGGERED - NOT ACKNOWLEDGE",
                     4: "UNTRIGGERED - ACKNOWLEDGE",
                 }
+                connection_alarm_ids = {"PLC_CONNECTION", "EATON_PLC_CONNECTION"}
 
                 # Convertir a lista de diccionarios
                 result = []
                 for row in rows:
                     state_value = row["state"]
+                    alarm_id_value = row["alarm_id"]
+                    state_name = state_names.get(state_value)
+                    if alarm_id_value in connection_alarm_ids:
+                        if state_value == 0:
+                            state_name = "CONNECTED"
+                        elif state_value == 1:
+                            state_name = "DISCONNECTED"
                     result.append({
                         "id": row["id"],
-                        "alarm_id": row["alarm_id"],
+                        "alarm_id": alarm_id_value,
                         "description": row["description"],
                         "group": row["group_name"],
                         "state": state_value,
-                        "state_name": state_names.get(state_value),
+                        "state_name": state_name,
                         "previous_state": row["previous_state"],
                         "timestamp": row["timestamp"]
                     })
