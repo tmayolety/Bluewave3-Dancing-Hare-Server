@@ -864,13 +864,13 @@ class AlarmMonitor:
                 
                 # Reglas de guardado:
                 # - Primera lectura: guardar solo estados 1 (ACTIVE) y 3 (RESET)
-                # - Luego: guardar cambios de estado excepto a 0 o None
+                # - Luego: guardar cualquier cambio de estado excepto a None
                 should_insert = False
                 if previous_state is None:
                     if new_state in (1, 3):
                         should_insert = True
                 else:
-                    if previous_state != new_state and new_state not in (0, None):
+                    if previous_state != new_state and new_state is not None:
                         should_insert = True
 
                 if should_insert:
