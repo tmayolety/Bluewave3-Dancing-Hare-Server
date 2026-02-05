@@ -130,6 +130,17 @@ git push
    sudo systemctl enable alarms-history
    ```
 
+#### Actualizar el servidor con cambios nuevos (Git)
+
+Cuando ya existe el repositorio en el PC industrial:
+
+```bash
+cd /home/mirage/Bluewave3-Mirage-Server
+git pull
+./install_ubuntu.sh
+sudo systemctl restart alarms-history
+```
+
 ## Configuración en el PC Industrial
 
 ### 1. Ajustar Configuración del PLC
