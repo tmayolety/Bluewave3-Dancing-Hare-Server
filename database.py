@@ -589,11 +589,11 @@ class Database:
                 rows = cursor.fetchall()
                 
                 state_names = {
-                    0: "NO_ACTIVE",
-                    1: "ACTIVE",
-                    2: "ACKNOWLEDGED",
-                    3: "RESET",
-                    4: "ACKNOWLEDGED_RESET",
+                    0: "NO ACTIVE",
+                    1: "TRIGGERED - NOT ACKNOWLEDGE",
+                    2: "TRIGGERED - ACKNOWLEDGE",
+                    3: "UNTRIGGERED - NOT ACKNOWLEDGE",
+                    4: "UNTRIGGERED - ACKNOWLEDGE",
                 }
 
                 # Convertir a lista de diccionarios
