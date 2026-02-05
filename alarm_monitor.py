@@ -85,6 +85,17 @@ THIRD_PARTY_ARRAYS = [
     }
 ]
 
+# Alarma interna para estado de conexión PLC
+PLC_CONNECTION_ALARM_ID = "PLC_CONNECTION"
+PLC_CONNECTION_ALARM_DESCRIPTION = "PLC Connection Status"
+
+# Estado de PLC Eaton (variable GlobalOPC)
+EATON_STATE_SIGNAL = "iPlcEatonState"
+EATON_CONNECTED_VALUE = 2
+EATON_READ_INTERVAL_CYCLES = 1
+EATON_CONNECTION_ALARM_ID = "EATON_PLC_CONNECTION"
+EATON_CONNECTION_ALARM_DESCRIPTION = "Eaton PLC Connection Status"
+
 
 def load_signals_config(path: str) -> dict:
     """Carga la configuración de señales desde un json"""
@@ -435,6 +446,10 @@ class AlarmMonitor:
         self.running = False
         self.client: Optional[Client] = None
         self.connection_status = False
+        self.plc_connection_state: Optional[int] = None
+        self.last_eaton_state: Optional[int] = None
+        self.last_plc_error: Optional[str] = None
+        self.initial_alarm_snapshot_done = False
         self.poll_interval = poll_interval or POLL_INTERVAL
         self.analog_poll_interval = analog_poll_interval or ANALOG_POLL_INTERVAL_SEC
 
@@ -495,11 +510,14 @@ class AlarmMonitor:
             
             self.client.connect()
             self.connection_status = True
+            self.last_plc_error = None
             logger.info(f"✅ Conectado al PLC OPC UA: {self.endpoint}")
+            self._update_plc_connection_state(True, "connect")
             return True
         
         except Exception as e:
             error_msg = str(e)
+            self.last_plc_error = error_msg
             if "TooManySessions" in error_msg:
                 logger.error(f"❌ Error: El PLC tiene demasiadas sesiones abiertas")
                 logger.error(f"   Espera unos minutos o reinicia el PLC")
@@ -507,6 +525,7 @@ class AlarmMonitor:
                 logger.error(f"❌ Error conectando al PLC: {e}")
             self.connection_status = False
             self.client = None
+            self._update_plc_connection_state(False, f"connect_error: {error_msg}")
             return False
     
     def _close_client(self):
@@ -520,6 +539,7 @@ class AlarmMonitor:
             finally:
                 self.client = None
                 self.connection_status = False
+                self._update_plc_connection_state(False, "close")
     
     async def _read_alarm_array(self) -> Dict[str, int]:
         """
@@ -566,6 +586,52 @@ class AlarmMonitor:
             logger.error(f"❌ Error leyendo alarmas del PLC: {e}")
         
         return alarms
+
+    async def _read_globalvar_value(self, signal_name: str) -> Optional[int]:
+        """Lee una señal suelta desde GlobalOPC."""
+        if not signal_name:
+            return None
+        if not self.connection_status or not self.client:
+            return None
+
+        def read_value():
+            node_id = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{signal_name}"
+            try:
+                node = self.client.get_node(node_id)
+                return node.get_value()
+            except Exception as e:
+                logger.debug(f"⚠️ Error leyendo {node_id}: {e}")
+                return None
+
+        loop = asyncio.get_event_loop()
+        value = await loop.run_in_executor(None, read_value)
+        if value is None:
+            return None
+        try:
+            return int(value)
+        except (ValueError, TypeError):
+            return None
+
+    def _log_eaton_state(self, value: Optional[int]):
+        """Registra cambios de estado del PLC Eaton en logs y en histórico."""
+        if value is None:
+            return
+        if self.last_eaton_state == value:
+            return
+        previous_state_value = self.last_eaton_state
+        self.last_eaton_state = value
+        is_connected = value == EATON_CONNECTED_VALUE
+        if is_connected:
+            logger.info("✅ PLC Eaton conectado (iPlcEatonState=2)")
+        else:
+            logger.warning(f"⚠️ PLC Eaton desconectado (iPlcEatonState={value})")
+
+        self._ensure_eaton_connection_alarm_catalog()
+        self.db.insert_alarm_state_change(
+            alarm_id=EATON_CONNECTION_ALARM_ID,
+            state=0 if is_connected else 1,
+            previous_state=None if previous_state_value is None else (0 if previous_state_value == EATON_CONNECTED_VALUE else 1),
+        )
 
     async def _read_analog_array(self) -> Dict[str, float]:
         """
@@ -817,6 +883,51 @@ class AlarmMonitor:
 
         logger.info(f"✅ Catálogo de alarmas cargado: {imported} alarmas")
 
+    def _ensure_plc_connection_alarm_catalog(self):
+        """Asegura que la alarma de conexión PLC exista en el catálogo."""
+        self.db.insert_alarm_catalog(
+            alarm_id=PLC_CONNECTION_ALARM_ID,
+            description=PLC_CONNECTION_ALARM_DESCRIPTION,
+            group_name="System",
+            type="SYSTEM",
+            signal_id=None,
+            operator=None,
+            condition_value=None,
+        )
+
+    def _update_plc_connection_state(self, connected: bool, reason: str = ""):
+        """Registra cambios de conexión del PLC en logs y en histórico de alarmas."""
+        new_state = 0 if connected else 1
+        if self.plc_connection_state == new_state:
+            return
+
+        previous_state = self.plc_connection_state
+        self.plc_connection_state = new_state
+
+        if connected:
+            logger.info(f"✅ PLC conectado{f' ({reason})' if reason else ''}")
+        else:
+            logger.warning(f"⚠️ PLC desconectado{f' ({reason})' if reason else ''}")
+
+        self._ensure_plc_connection_alarm_catalog()
+        self.db.insert_alarm_state_change(
+            alarm_id=PLC_CONNECTION_ALARM_ID,
+            state=new_state,
+            previous_state=previous_state,
+        )
+
+    def _ensure_eaton_connection_alarm_catalog(self):
+        """Asegura que la alarma de conexión PLC Eaton exista en el catálogo."""
+        self.db.insert_alarm_catalog(
+            alarm_id=EATON_CONNECTION_ALARM_ID,
+            description=EATON_CONNECTION_ALARM_DESCRIPTION,
+            group_name="System",
+            type="SYSTEM",
+            signal_id=None,
+            operator=None,
+            condition_value=None,
+        )
+
     def _import_events_catalog(self):
         """Importa eventos del events.json al catálogo (si existe)."""
         if not self.events_index_map:
@@ -863,11 +974,11 @@ class AlarmMonitor:
                         self.last_alarm_states[alarm_id] = previous_state
                 
                 # Reglas de guardado:
-                # - Primera lectura: guardar solo estados 1 (ACTIVE) y 3 (RESET)
+                # - Solo en el primer snapshot global (arranque): guardar estados 1 (ACTIVE) y 3 (RESET)
                 # - Luego: guardar cualquier cambio de estado excepto a None
                 should_insert = False
                 if previous_state is None:
-                    if new_state in (1, 3):
+                    if (not self.initial_alarm_snapshot_done) and new_state in (1, 3):
                         should_insert = True
                 else:
                     if previous_state != new_state and new_state is not None:
@@ -901,6 +1012,9 @@ class AlarmMonitor:
         
         if changes_count > 0:
             logger.info(f"✅ Registrados {changes_count} cambios de estado de alarmas")
+
+        if alarms and not self.initial_alarm_snapshot_done:
+            self.initial_alarm_snapshot_done = True
 
     async def process_event_update(self, events: Dict[str, int]):
         """
@@ -946,8 +1060,10 @@ class AlarmMonitor:
         consecutive_errors = 0
         max_consecutive_errors = 3
         
+        cycle_count = 0
         while self.running:
             try:
+                cycle_count += 1
                 # Reconectar si es necesario
                 if not self.connection_status:
                     logger.warning("⚠️ Desconectado del PLC, intentando reconectar...")
@@ -981,6 +1097,11 @@ class AlarmMonitor:
                 else:
                     logger.debug("⚠️ No se pudieron leer eventos del PLC")
 
+                # Leer estado del PLC Eaton (GlobalOPC)
+                if cycle_count % EATON_READ_INTERVAL_CYCLES == 0:
+                    eaton_state = await self._read_globalvar_value(EATON_STATE_SIGNAL)
+                    self._log_eaton_state(eaton_state)
+
                 # Leer analógicas cada intervalo configurado
                 now_ts = time.time()
                 if (self.analog_index_map or self.third_party_arrays) and (now_ts - self.last_analog_read_ts) >= self.analog_poll_interval:
@@ -1012,9 +1133,12 @@ class AlarmMonitor:
             
             except Exception as e:
                 consecutive_errors += 1
+                self.last_plc_error = str(e)
                 logger.error(f"❌ Error en loop de monitoreo: {e}")
                 if consecutive_errors >= max_consecutive_errors:
                     self.connection_status = False
+                    reason = f"read_errors: {self.last_plc_error}" if self.last_plc_error else "read_errors"
+                    self._update_plc_connection_state(False, reason)
                     await asyncio.sleep(RECONNECT_DELAY)
                 else:
                     await asyncio.sleep(self.poll_interval)
@@ -1034,6 +1158,7 @@ class AlarmMonitor:
 
         # Importar catálogo de alarmas (desde alarms.json)
         self._import_alarms_catalog()
+        self._ensure_plc_connection_alarm_catalog()
 
         # Importar catálogo de eventos (desde events.json)
         self._import_events_catalog()

@@ -141,6 +141,32 @@ git pull
 sudo systemctl restart alarms-history
 ```
 
+#### Verificar por SSH (logs y estado del PLC)
+
+Conéctate por SSH al PC industrial y revisa el servicio y los logs:
+
+```bash
+ssh mirage@<IP_DEL_PC>
+sudo systemctl status alarms-history
+sudo journalctl -u alarms-history -n 100 --no-pager
+sudo journalctl -u alarms-history -f
+```
+
+Para ver el motivo de desconexión, busca mensajes con:
+
+```
+PLC desconectado (connect_error: ...)
+PLC desconectado (read_errors: ...)
+```
+
+Si quieres comprobar el estado de conexión PLC en el histórico:
+
+```bash
+sqlite3 "file:/opt/alarms-history/alarms_history.db?mode=ro" \
+  "SELECT alarm_id, state, previous_state, timestamp FROM alarms_history \
+   WHERE alarm_id='PLC_CONNECTION' ORDER BY timestamp DESC LIMIT 10;"
+```
+
 ## Configuración en el PC Industrial
 
 ### 1. Ajustar Configuración del PLC
