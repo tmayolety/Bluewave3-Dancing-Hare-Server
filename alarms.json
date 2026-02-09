@@ -2,7 +2,7 @@
   "1": {
     "description": "House Battery Insulation Fault",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "41",
     "operator": "==",
     "condition": "1",
@@ -12,7 +12,7 @@
   "2": {
     "description": "Earth Fault Warning",
     "group": "Electric",
-    "type": "",
+    "type": "Warning",
     "signalId": "42",
     "operator": "==",
     "condition": "1",
@@ -22,7 +22,7 @@
   "3": {
     "description": "Earth Fault Alarm",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "43",
     "operator": "==",
     "condition": "1",
@@ -32,7 +32,7 @@
   "4": {
     "description": "DEIF PS Gen Alarm",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "44",
     "operator": "==",
     "condition": "1",
@@ -42,7 +42,7 @@
   "5": {
     "description": "DEIF SB Gen Alarm",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "45",
     "operator": "==",
     "condition": "1",
@@ -52,7 +52,7 @@
   "6": {
     "description": "Fridge & Freezer General Alarm",
     "group": "MSB Starters",
-    "type": "",
+    "type": "Alarm",
     "signalId": "46",
     "operator": "==",
     "condition": "0",
@@ -60,9 +60,9 @@
     "inhibit": "1"
   },
   "7": {
-    "description": "ER Fwd Water Tight Door Opened & COG > 3Knots",
+    "description": "ER Fwd Water Tight Door Opened & SOG > 3 Kn",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "47",
     "operator": "==",
     "condition": "0",
@@ -72,7 +72,7 @@
   "8": {
     "description": "Oily Water Separator Collective Alarm",
     "group": "ERM",
-    "type": "",
+    "type": "Alarm",
     "signalId": "50",
     "operator": "==",
     "condition": "0",
@@ -82,27 +82,27 @@
   "9": {
     "description": "Hamman Sewage Common Alarm",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "52",
     "operator": "==",
-    "condition": "0",
+    "condition": "1",
     "delay": "500",
     "inhibit": "1"
   },
   "10": {
     "description": "Hamman Sewage Warning",
     "group": "Machinery",
-    "type": "",
+    "type": "Warning",
     "signalId": "53",
     "operator": "==",
-    "condition": "0",
+    "condition": "1",
     "delay": "500",
     "inhibit": "1"
   },
   "11": {
     "description": "Vacuum Sewage System Pump Fault Trip",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "55",
     "operator": "==",
     "condition": "1",
@@ -112,7 +112,7 @@
   "12": {
     "description": "Vacuum Sewage System Continuous Running Of Pumps",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "56",
     "operator": "==",
     "condition": "1",
@@ -120,9 +120,9 @@
     "inhibit": "1"
   },
   "13": {
-    "description": "Door Engine Room Deck Entrance & COG > 3 knots",
+    "description": "Door Engine Room Deck Entrance & SOG > 3 Kn",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "59",
     "operator": "==",
     "condition": "0",
@@ -132,7 +132,7 @@
   "14": {
     "description": "FUSE A1+ Blown DAU A",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "60",
     "operator": "==",
     "condition": "0",
@@ -142,7 +142,7 @@
   "15": {
     "description": "Sea Water PS Generator Flow Switch",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "319",
     "operator": "==",
     "condition": "1",
@@ -152,7 +152,7 @@
   "16": {
     "description": "PS Generator Oil Level  Switch",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "62",
     "operator": "==",
     "condition": "1",
@@ -162,7 +162,7 @@
   "17": {
     "description": "Sea Water SB Generator Flow Switch",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "371",
     "operator": "==",
     "condition": "1",
@@ -172,7 +172,7 @@
   "18": {
     "description": "SB Generator Oil Level Switch",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "64",
     "operator": "==",
     "condition": "1",
@@ -182,7 +182,7 @@
   "19": {
     "description": "Stabiliser Low Oil Alarm",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "68",
     "operator": "==",
     "condition": "0",
@@ -192,7 +192,7 @@
   "20": {
     "description": "Stabiliser High Temperature Alarm",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "69",
     "operator": "==",
     "condition": "0",
@@ -202,7 +202,7 @@
   "21": {
     "description": "Air Conditioning Compressor Fault 1",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "78",
     "operator": "==",
     "condition": "0",
@@ -212,7 +212,7 @@
   "22": {
     "description": "Air Conditioning Compressor Fault 2",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "79",
     "operator": "==",
     "condition": "0",
@@ -222,7 +222,7 @@
   "23": {
     "description": "Air Conditioning Compressor Fault 3",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "80",
     "operator": "==",
     "condition": "0",
@@ -232,7 +232,7 @@
   "24": {
     "description": "Air Conditioning Compressor Fault 4",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "81",
     "operator": "==",
     "condition": "0",
@@ -242,7 +242,7 @@
   "25": {
     "description": "Sea Water Flow Low",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "82",
     "operator": "==",
     "condition": "0",
@@ -252,7 +252,7 @@
   "26": {
     "description": "Chilled Water Flow Low",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "84",
     "operator": "==",
     "condition": "0",
@@ -262,7 +262,7 @@
   "27": {
     "description": "PS Generator High Engine Temperature",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "85",
     "operator": "==",
     "condition": "1",
@@ -272,7 +272,7 @@
   "28": {
     "description": "PS Generator Oil Pressure Alarm",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "86",
     "operator": "==",
     "condition": "1",
@@ -282,7 +282,7 @@
   "29": {
     "description": "PS Generator Fuel Line Leak",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "87",
     "operator": "==",
     "condition": "1",
@@ -292,7 +292,7 @@
   "30": {
     "description": "PS Generator Coolant Pressure",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "88",
     "operator": "==",
     "condition": "1",
@@ -302,7 +302,7 @@
   "31": {
     "description": "PS Generator High Oil Temperature",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "89",
     "operator": "==",
     "condition": "1",
@@ -312,7 +312,7 @@
   "32": {
     "description": "PS Generator Coolant Level Low",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "90",
     "operator": "==",
     "condition": "1",
@@ -322,7 +322,7 @@
   "33": {
     "description": "SB Generator High Engine Temperature",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "91",
     "operator": "==",
     "condition": "1",
@@ -332,7 +332,7 @@
   "34": {
     "description": "SB Generator Oil Pressure Alarm",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "92",
     "operator": "==",
     "condition": "1",
@@ -342,7 +342,7 @@
   "35": {
     "description": "SB Generator Fuel Line Leak",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "93",
     "operator": "==",
     "condition": "1",
@@ -352,7 +352,7 @@
   "36": {
     "description": "SB Generator Coolant Pressure",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "94",
     "operator": "==",
     "condition": "1",
@@ -362,7 +362,7 @@
   "37": {
     "description": "SB Generator High Oil Temperature",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "95",
     "operator": "==",
     "condition": "1",
@@ -372,7 +372,7 @@
   "38": {
     "description": "SB Generator Coolant Level Low",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "96",
     "operator": "==",
     "condition": "1",
@@ -382,7 +382,7 @@
   "39": {
     "description": "FUSE A2+ Blown DAU A",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "100",
     "operator": "==",
     "condition": "0",
@@ -392,7 +392,7 @@
   "40": {
     "description": "DAUA Main Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "118",
     "operator": "==",
     "condition": "0",
@@ -402,7 +402,7 @@
   "41": {
     "description": "DAUA Emergency Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "119",
     "operator": "==",
     "condition": "0",
@@ -412,7 +412,7 @@
   "42": {
     "description": "FUSE A3+ Blown DAU A",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "120",
     "operator": "==",
     "condition": "0",
@@ -422,7 +422,7 @@
   "43": {
     "description": "House Battery Voltage High High Voltage",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "169",
     "operator": ">",
     "condition": "HH",
@@ -432,7 +432,7 @@
   "44": {
     "description": "House Battery Voltage High Voltage",
     "group": "Batteries",
-    "type": "",
+    "type": "Warning",
     "signalId": "169",
     "operator": ">",
     "condition": "H",
@@ -442,7 +442,7 @@
   "45": {
     "description": "House Battery Voltage Low Voltage",
     "group": "Batteries",
-    "type": "",
+    "type": "Warning",
     "signalId": "169",
     "operator": "<",
     "condition": "L",
@@ -452,7 +452,7 @@
   "46": {
     "description": "House Battery Voltage Low Low Voltage",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "169",
     "operator": "<",
     "condition": "LL",
@@ -462,7 +462,7 @@
   "47": {
     "description": "Temperature PLC Cabinet High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "177",
     "operator": ">",
     "condition": "HH",
@@ -472,7 +472,7 @@
   "48": {
     "description": "Temperature PLC Cabinet High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "177",
     "operator": ">",
     "condition": "H",
@@ -482,7 +482,7 @@
   "49": {
     "description": "Temperature Central Cabinet High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "178",
     "operator": ">",
     "condition": "HH",
@@ -492,7 +492,7 @@
   "50": {
     "description": "Temperature Central Cabinet High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "178",
     "operator": ">",
     "condition": "H",
@@ -502,7 +502,7 @@
   "51": {
     "description": "Temperature AC Cabinet High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "179",
     "operator": ">",
     "condition": "HH",
@@ -512,7 +512,7 @@
   "52": {
     "description": "Temperature AC Cabinet High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "179",
     "operator": ">",
     "condition": "H",
@@ -522,7 +522,7 @@
   "53": {
     "description": "PS Shaft Oil Level",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Alarm",
     "signalId": "181",
     "operator": "==",
     "condition": "0",
@@ -532,7 +532,7 @@
   "54": {
     "description": "PS Shaft Flow Alarm",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Alarm",
     "signalId": "182",
     "operator": "==",
     "condition": "0",
@@ -542,7 +542,7 @@
   "55": {
     "description": "SB Shaft Oil Level",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Alarm",
     "signalId": "183",
     "operator": "==",
     "condition": "0",
@@ -552,7 +552,7 @@
   "56": {
     "description": "SB Shaft Flow Alarm",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Alarm",
     "signalId": "184",
     "operator": "==",
     "condition": "0",
@@ -562,7 +562,7 @@
   "57": {
     "description": "Purifier Tripped",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "185",
     "operator": "==",
     "condition": "1",
@@ -572,7 +572,7 @@
   "58": {
     "description": "Water Maker Pre Alarm",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "187",
     "operator": "==",
     "condition": "0",
@@ -582,7 +582,7 @@
   "59": {
     "description": "Water Maker General Shut Down Alarm",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "188",
     "operator": "==",
     "condition": "0",
@@ -592,7 +592,7 @@
   "60": {
     "description": "ME PS Batteries Insulation Fault Feedback",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "191",
     "operator": "==",
     "condition": "1",
@@ -602,7 +602,7 @@
   "61": {
     "description": "ME SB Batteries Insulation Fault Feedback",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "192",
     "operator": "==",
     "condition": "1",
@@ -612,7 +612,7 @@
   "62": {
     "description": "Bilge Engine Room",
     "group": "Bilges",
-    "type": "",
+    "type": "Alarm",
     "signalId": "193",
     "operator": "==",
     "condition": "0",
@@ -622,7 +622,7 @@
   "63": {
     "description": "Bilge Engine Room High High",
     "group": "Bilges",
-    "type": "",
+    "type": "Alarm",
     "signalId": "194",
     "operator": "==",
     "condition": "0",
@@ -630,9 +630,9 @@
     "inhibit": "1"
   },
   "64": {
-    "description": "Engine Room Aft Water Tight Door and NMEA_SOG >3Knots",
+    "description": "Engine Room Aft Water Tight Door and NMEA_SOG > 3 Kn",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "195",
     "operator": "==",
     "condition": "0",
@@ -642,7 +642,7 @@
   "65": {
     "description": "Engine Room Aft Water Tight Door",
     "group": "Doors",
-    "type": "",
+    "type": "Warning",
     "signalId": "195",
     "operator": "==",
     "condition": "0",
@@ -652,7 +652,7 @@
   "66": {
     "description": "PS Generator Batteries Insulation Feedback",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "196",
     "operator": "==",
     "condition": "1",
@@ -662,7 +662,7 @@
   "67": {
     "description": "SB Generator Batteries Insulation Feedback",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "197",
     "operator": "==",
     "condition": "1",
@@ -672,7 +672,7 @@
   "68": {
     "description": "DAU3 Main Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "198",
     "operator": "==",
     "condition": "0",
@@ -682,7 +682,7 @@
   "69": {
     "description": "DAU3 Emergency Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "199",
     "operator": "==",
     "condition": "0",
@@ -692,7 +692,7 @@
   "70": {
     "description": "FUSE A1+ Blown DAU 3",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "200",
     "operator": "==",
     "condition": "0",
@@ -702,7 +702,7 @@
   "71": {
     "description": "ME PS Batteries Voltage High High",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "201",
     "operator": ">",
     "condition": "HH",
@@ -712,7 +712,7 @@
   "72": {
     "description": "ME PS Batteries Voltage High",
     "group": "Batteries",
-    "type": "",
+    "type": "Warning",
     "signalId": "201",
     "operator": ">",
     "condition": "H",
@@ -722,7 +722,7 @@
   "73": {
     "description": "ME PS Batteries Voltage Low",
     "group": "Batteries",
-    "type": "",
+    "type": "Warning",
     "signalId": "201",
     "operator": "<",
     "condition": "L",
@@ -732,7 +732,7 @@
   "74": {
     "description": "ME PS Batteries Voltage Low Low",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "201",
     "operator": "<",
     "condition": "LL",
@@ -742,7 +742,7 @@
   "75": {
     "description": "ME SB Batteries Voltage High High",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "202",
     "operator": ">",
     "condition": "HH",
@@ -752,7 +752,7 @@
   "76": {
     "description": "ME SB Batteries Voltage High",
     "group": "Batteries",
-    "type": "",
+    "type": "Warning",
     "signalId": "202",
     "operator": ">",
     "condition": "H",
@@ -762,7 +762,7 @@
   "77": {
     "description": "ME SB Batteries Voltage Low",
     "group": "Batteries",
-    "type": "",
+    "type": "Warning",
     "signalId": "202",
     "operator": "<",
     "condition": "L",
@@ -772,7 +772,7 @@
   "78": {
     "description": "ME SB Batteries Voltage Low Low",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "202",
     "operator": "<",
     "condition": "LL",
@@ -782,7 +782,7 @@
   "79": {
     "description": "PS Generator Batteries Voltage High High",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "203",
     "operator": ">",
     "condition": "HH",
@@ -792,7 +792,7 @@
   "80": {
     "description": "PS Generator Batteries Voltage High",
     "group": "Batteries",
-    "type": "",
+    "type": "Warning",
     "signalId": "203",
     "operator": ">",
     "condition": "H",
@@ -802,7 +802,7 @@
   "81": {
     "description": "PS Generator Batteries Voltage Low",
     "group": "Batteries",
-    "type": "",
+    "type": "Warning",
     "signalId": "203",
     "operator": "<",
     "condition": "L",
@@ -812,7 +812,7 @@
   "82": {
     "description": "PS Generator Batteries Voltage Low Low",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "203",
     "operator": "<",
     "condition": "LL",
@@ -822,7 +822,7 @@
   "83": {
     "description": "SB Generator Batteries Voltage High High",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "204",
     "operator": ">",
     "condition": "HH",
@@ -832,7 +832,7 @@
   "84": {
     "description": "SB Generator Batteries Voltage High",
     "group": "Batteries",
-    "type": "",
+    "type": "Warning",
     "signalId": "204",
     "operator": ">",
     "condition": "H",
@@ -842,7 +842,7 @@
   "85": {
     "description": "SB Generator Batteries Voltage Low",
     "group": "Batteries",
-    "type": "",
+    "type": "Warning",
     "signalId": "204",
     "operator": "<",
     "condition": "L",
@@ -852,7 +852,7 @@
   "86": {
     "description": "SB Generator Batteries Voltage Low Low",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "204",
     "operator": "<",
     "condition": "LL",
@@ -862,7 +862,7 @@
   "87": {
     "description": "Tank Fuel #8 High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "205",
     "operator": ">",
     "condition": "HH",
@@ -872,7 +872,7 @@
   "88": {
     "description": "Tank Fuel #8 High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "205",
     "operator": ">",
     "condition": "H",
@@ -882,7 +882,7 @@
   "89": {
     "description": "Tank PS Day High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "206",
     "operator": ">",
     "condition": "HH",
@@ -892,7 +892,7 @@
   "90": {
     "description": "Tank PS Day High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "206",
     "operator": ">",
     "condition": "H",
@@ -902,7 +902,7 @@
   "91": {
     "description": "Tank PS Day Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "206",
     "operator": "<",
     "condition": "L",
@@ -910,9 +910,9 @@
     "inhibit": "1"
   },
   "92": {
-    "description": "Tank PS Day  Low Low",
+    "description": "Tank PS Day Low Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "206",
     "operator": "<",
     "condition": "LL",
@@ -922,7 +922,7 @@
   "93": {
     "description": "Tank SB Day High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "207",
     "operator": ">",
     "condition": "HH",
@@ -932,7 +932,7 @@
   "94": {
     "description": "Tank SB Day High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "207",
     "operator": ">",
     "condition": "H",
@@ -942,7 +942,7 @@
   "95": {
     "description": "Tank SB Day Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "207",
     "operator": "<",
     "condition": "L",
@@ -952,7 +952,7 @@
   "96": {
     "description": "Tank SB Day Low Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "207",
     "operator": "<",
     "condition": "LL",
@@ -962,7 +962,7 @@
   "97": {
     "description": "Tank Black Water High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "458",
     "operator": ">",
     "condition": "HH",
@@ -972,7 +972,7 @@
   "98": {
     "description": "Tank Black Water High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "458",
     "operator": ">",
     "condition": "H",
@@ -980,29 +980,29 @@
     "inhibit": "1"
   },
   "99": {
-    "description": "Tank Black Water Low",
-    "group": "Tanks",
+    "description": "Spare",
+    "group": "Reserve",
     "type": "",
-    "signalId": "458",
-    "operator": "<",
-    "condition": "L",
-    "delay": "500",
+    "signalId": "",
+    "operator": "",
+    "condition": "",
+    "delay": "",
     "inhibit": "1"
   },
   "100": {
-    "description": "Tank Black Water Low Low",
-    "group": "Tanks",
+    "description": "Spare",
+    "group": "Reserve",
     "type": "",
-    "signalId": "458",
-    "operator": "<",
-    "condition": "LL",
-    "delay": "500",
+    "signalId": "",
+    "operator": "",
+    "condition": "",
+    "delay": "",
     "inhibit": "1"
   },
   "101": {
     "description": "Tank Dirty Oil High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "209",
     "operator": ">",
     "condition": "HH",
@@ -1012,7 +1012,7 @@
   "102": {
     "description": "Tank Dirty Oil High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "209",
     "operator": ">",
     "condition": "H",
@@ -1020,29 +1020,29 @@
     "inhibit": "1"
   },
   "103": {
-    "description": "Tank Dirty Oil Low",
-    "group": "Tanks",
+    "description": "Spare",
+    "group": "Reserve",
     "type": "",
-    "signalId": "209",
-    "operator": "<",
-    "condition": "L",
-    "delay": "500",
+    "signalId": "",
+    "operator": "",
+    "condition": "",
+    "delay": "",
     "inhibit": "1"
   },
   "104": {
-    "description": "Tank Dirty Oil Low Low",
-    "group": "Tanks",
+    "description": "Spare",
+    "group": "Reserve",
     "type": "",
-    "signalId": "209",
-    "operator": "<",
-    "condition": "LL",
-    "delay": "500",
+    "signalId": "",
+    "operator": "",
+    "condition": "",
+    "delay": "",
     "inhibit": "1"
   },
   "105": {
     "description": "Tank Clean Oil High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "210",
     "operator": ">",
     "condition": "HH",
@@ -1052,7 +1052,7 @@
   "106": {
     "description": "Tank Clean Oil High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "210",
     "operator": ">",
     "condition": "H",
@@ -1062,7 +1062,7 @@
   "107": {
     "description": "Tank Clean Oil Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "210",
     "operator": "<",
     "condition": "L",
@@ -1072,7 +1072,7 @@
   "108": {
     "description": "Tank Clean Oil Low Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "210",
     "operator": "<",
     "condition": "LL",
@@ -1082,7 +1082,7 @@
   "109": {
     "description": "Engineer Room Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "180",
     "operator": ">",
     "condition": "HH",
@@ -1092,7 +1092,7 @@
   "110": {
     "description": "Engineer Room Temperature High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "180",
     "operator": ">",
     "condition": "H",
@@ -1102,7 +1102,7 @@
   "111": {
     "description": "PS Fwd Shaft Oil Temperature High High",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Alarm",
     "signalId": "213",
     "operator": ">",
     "condition": "HH",
@@ -1112,7 +1112,7 @@
   "112": {
     "description": "PS Fwd Shaft Oil Temperature High",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Warning",
     "signalId": "213",
     "operator": ">",
     "condition": "H",
@@ -1122,7 +1122,7 @@
   "113": {
     "description": "SB Fwd Shaft Oil Temperature High High",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Alarm",
     "signalId": "214",
     "operator": ">",
     "condition": "HH",
@@ -1132,7 +1132,7 @@
   "114": {
     "description": "SB Fwd Shaft Oil Temperature High",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Warning",
     "signalId": "214",
     "operator": ">",
     "condition": "H",
@@ -1142,7 +1142,7 @@
   "115": {
     "description": "Calorifiers Temperature #1 High High",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "215",
     "operator": ">",
     "condition": "HH",
@@ -1152,7 +1152,7 @@
   "116": {
     "description": "Calorifiers Temperature #1 High",
     "group": "Machinery",
-    "type": "",
+    "type": "Warning",
     "signalId": "215",
     "operator": ">",
     "condition": "H",
@@ -1162,7 +1162,7 @@
   "117": {
     "description": "Calorifiers Temperature #1 Low",
     "group": "Machinery",
-    "type": "",
+    "type": "Warning",
     "signalId": "215",
     "operator": "<",
     "condition": "L",
@@ -1172,7 +1172,7 @@
   "118": {
     "description": "Calorifiers Temperature #1 Low Low",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "215",
     "operator": "<",
     "condition": "LL",
@@ -1182,7 +1182,7 @@
   "119": {
     "description": "Calorifiers Temperature #2 High High",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "216",
     "operator": ">",
     "condition": "HH",
@@ -1192,7 +1192,7 @@
   "120": {
     "description": "Calorifiers Temperature #2 High",
     "group": "Machinery",
-    "type": "",
+    "type": "Warning",
     "signalId": "216",
     "operator": ">",
     "condition": "H",
@@ -1202,7 +1202,7 @@
   "121": {
     "description": "Calorifiers Temperature #2 Low",
     "group": "Machinery",
-    "type": "",
+    "type": "Warning",
     "signalId": "216",
     "operator": "<",
     "condition": "L",
@@ -1212,7 +1212,7 @@
   "122": {
     "description": "Calorifiers Temperature #2 Low Low",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "216",
     "operator": "<",
     "condition": "LL",
@@ -1222,7 +1222,7 @@
   "123": {
     "description": "Calorifiers Temperature #3 High High",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "217",
     "operator": ">",
     "condition": "HH",
@@ -1232,7 +1232,7 @@
   "124": {
     "description": "Calorifiers Temperature #3 High",
     "group": "Machinery",
-    "type": "",
+    "type": "Warning",
     "signalId": "217",
     "operator": ">",
     "condition": "H",
@@ -1242,7 +1242,7 @@
   "125": {
     "description": "Calorifiers Temperature #3 Low",
     "group": "Machinery",
-    "type": "",
+    "type": "Warning",
     "signalId": "217",
     "operator": "<",
     "condition": "L",
@@ -1252,7 +1252,7 @@
   "126": {
     "description": "Calorifiers Temperature #3 Low Low",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "217",
     "operator": "<",
     "condition": "LL",
@@ -1262,7 +1262,7 @@
   "127": {
     "description": "Calorifiers Temperature #4 High High",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "218",
     "operator": ">",
     "condition": "HH",
@@ -1272,7 +1272,7 @@
   "128": {
     "description": "Calorifiers Temperature #4 High",
     "group": "Machinery",
-    "type": "",
+    "type": "Warning",
     "signalId": "218",
     "operator": ">",
     "condition": "H",
@@ -1282,7 +1282,7 @@
   "129": {
     "description": "Calorifiers Temperature #4 Low",
     "group": "Machinery",
-    "type": "",
+    "type": "Warning",
     "signalId": "218",
     "operator": "<",
     "condition": "L",
@@ -1292,7 +1292,7 @@
   "130": {
     "description": "Calorifiers Temperature #4 Low Low",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "218",
     "operator": "<",
     "condition": "LL",
@@ -1302,7 +1302,7 @@
   "131": {
     "description": "Steering Gear 1 Low Oil Level",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "225",
     "operator": "==",
     "condition": "1",
@@ -1312,7 +1312,7 @@
   "132": {
     "description": "Steering Gear 1 High Filter DP",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "227",
     "operator": "==",
     "condition": "1",
@@ -1322,7 +1322,7 @@
   "133": {
     "description": "Steering Gear 1 Fault On Power Pack",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "229",
     "operator": "==",
     "condition": "1",
@@ -1332,7 +1332,7 @@
   "134": {
     "description": "Steering Gear 2 Low Oil Level",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "231",
     "operator": "==",
     "condition": "1",
@@ -1342,7 +1342,7 @@
   "135": {
     "description": "Steering Gear 2 High Filter DP",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "233",
     "operator": "==",
     "condition": "1",
@@ -1352,7 +1352,7 @@
   "136": {
     "description": "Steering Gear 2 Fault On Power Pack",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "235",
     "operator": "==",
     "condition": "1",
@@ -1362,7 +1362,7 @@
   "137": {
     "description": "Steering Oil Reservoir Tank",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "237",
     "operator": "==",
     "condition": "1",
@@ -1372,7 +1372,7 @@
   "138": {
     "description": "Passarelle Low Oil Level",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "239",
     "operator": "==",
     "condition": "1",
@@ -1382,7 +1382,7 @@
   "139": {
     "description": "Passarelle High Oil Temperature",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "240",
     "operator": "==",
     "condition": "1",
@@ -1392,7 +1392,7 @@
   "140": {
     "description": "Bilge Lazarette",
     "group": "Bilges",
-    "type": "",
+    "type": "Alarm",
     "signalId": "241",
     "operator": "==",
     "condition": "0",
@@ -1400,9 +1400,9 @@
     "inhibit": "1"
   },
   "141": {
-    "description": "Water Tight Doors Aft Deck Hatch&SOG > 3Knots",
+    "description": "Water Tight Doors Aft Deck Hatch & SOG > 3 Kn",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "242",
     "operator": "==",
     "condition": "0",
@@ -1410,9 +1410,9 @@
     "inhibit": "1"
   },
   "142": {
-    "description": "Water Tight Door Laz PS Door&SOG > 3Knots",
+    "description": "Water Tight Door Laz PS Door & SOG > 3 Kn",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "243",
     "operator": "==",
     "condition": "0",
@@ -1420,9 +1420,9 @@
     "inhibit": "1"
   },
   "143": {
-    "description": "Water Tight Door Laz SB Door&SOG > 3Knots",
+    "description": "Water Tight Door Laz SB Door & SOG > 3 Kn",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "244",
     "operator": "==",
     "condition": "0",
@@ -1430,9 +1430,9 @@
     "inhibit": "1"
   },
   "144": {
-    "description": "Water Tight Doors Passarelle Hatch&SOG > 3Knots",
+    "description": "Water Tight Doors Passarelle Hatch & SOG > 3 Kn",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "245",
     "operator": "==",
     "condition": "0",
@@ -1442,7 +1442,7 @@
   "145": {
     "description": "Capstan PS Aft Deck High Oil Temperature",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "247",
     "operator": "==",
     "condition": "1",
@@ -1452,7 +1452,7 @@
   "146": {
     "description": "Capstan SB Aft Deck High Oil Temperature",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "249",
     "operator": "==",
     "condition": "1",
@@ -1462,7 +1462,7 @@
   "147": {
     "description": "DAU7 Main Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "262",
     "operator": "==",
     "condition": "0",
@@ -1472,7 +1472,7 @@
   "148": {
     "description": "DAU7 Emergency Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "263",
     "operator": "==",
     "condition": "0",
@@ -1482,7 +1482,7 @@
   "149": {
     "description": "FUSE A1+ Blown DAU 7",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "264",
     "operator": "==",
     "condition": "0",
@@ -1492,7 +1492,7 @@
   "150": {
     "description": "Steering Gear 1 Oil Temperature High High",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "265",
     "operator": ">",
     "condition": "HH",
@@ -1502,7 +1502,7 @@
   "151": {
     "description": "Steering Gear 1 Oil Temperature High",
     "group": "Machinery",
-    "type": "",
+    "type": "Warning",
     "signalId": "265",
     "operator": ">",
     "condition": "H",
@@ -1512,7 +1512,7 @@
   "152": {
     "description": "Steering Gear 2 Oil Temperature High High",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "266",
     "operator": ">",
     "condition": "HH",
@@ -1522,7 +1522,7 @@
   "153": {
     "description": "Steering Gear 2 Oil Temperature High",
     "group": "Machinery",
-    "type": "",
+    "type": "Warning",
     "signalId": "266",
     "operator": ">",
     "condition": "H",
@@ -1532,7 +1532,7 @@
   "154": {
     "description": "Temperature Lazarette High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "273",
     "operator": ">",
     "condition": "HH",
@@ -1542,7 +1542,7 @@
   "155": {
     "description": "Temperature Lazarette High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "273",
     "operator": ">",
     "condition": "H",
@@ -1550,9 +1550,9 @@
     "inhibit": "1"
   },
   "156": {
-    "description": "AFT Sliding Doors&NMEA_SOG > 3Knots",
+    "description": "AFT Sliding Doors&NMEA_SOG > 3 Knots",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "277",
     "operator": "==",
     "condition": "0",
@@ -1562,7 +1562,7 @@
   "157": {
     "description": "Bilge Guest Area",
     "group": "Bilges",
-    "type": "",
+    "type": "Alarm",
     "signalId": "278",
     "operator": "==",
     "condition": "0",
@@ -1572,7 +1572,7 @@
   "158": {
     "description": "DAU6 Main Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "294",
     "operator": "==",
     "condition": "0",
@@ -1582,7 +1582,7 @@
   "159": {
     "description": "DAU6 Emergency Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "295",
     "operator": "==",
     "condition": "0",
@@ -1592,7 +1592,7 @@
   "160": {
     "description": "FUSE A1+ Blown DAU 6",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "296",
     "operator": "==",
     "condition": "0",
@@ -1602,7 +1602,7 @@
   "161": {
     "description": "Tank No 9 Center Fuel Tank High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "297",
     "operator": ">",
     "condition": "HH",
@@ -1612,7 +1612,7 @@
   "162": {
     "description": "Tank No 9 Center Fuel Tank High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "297",
     "operator": ">",
     "condition": "H",
@@ -1622,7 +1622,7 @@
   "163": {
     "description": "Tank No 9 Center Fuel Tank Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "297",
     "operator": "<",
     "condition": "L",
@@ -1632,7 +1632,7 @@
   "164": {
     "description": "Tank No 9 Center Fuel Tank Low Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "297",
     "operator": "<",
     "condition": "LL",
@@ -1642,7 +1642,7 @@
   "165": {
     "description": "Tank No 9 PS Fuel Tank  High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "298",
     "operator": ">",
     "condition": "HH",
@@ -1652,7 +1652,7 @@
   "166": {
     "description": "Tank No 9 PS Fuel Tank  High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "298",
     "operator": ">",
     "condition": "H",
@@ -1662,7 +1662,7 @@
   "167": {
     "description": "Tank No 9 PS Fuel Tank Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "298",
     "operator": "<",
     "condition": "L",
@@ -1672,7 +1672,7 @@
   "168": {
     "description": "Tank No 9 PS Fuel Tank Low Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "298",
     "operator": "<",
     "condition": "LL",
@@ -1682,7 +1682,7 @@
   "169": {
     "description": "Tank No 9 SB Fuel Tank High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "299",
     "operator": ">",
     "condition": "HH",
@@ -1692,7 +1692,7 @@
   "170": {
     "description": "Tank No 9 SB Fuel Tank  High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "299",
     "operator": ">",
     "condition": "H",
@@ -1702,7 +1702,7 @@
   "171": {
     "description": "Tank No 9 SB Fuel Tank Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "299",
     "operator": "<",
     "condition": "L",
@@ -1712,7 +1712,7 @@
   "172": {
     "description": "Tank No 9 SB Fuel Tank  Low Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "299",
     "operator": "<",
     "condition": "LL",
@@ -1722,7 +1722,7 @@
   "173": {
     "description": "Tank No 11 PS  Fuel Tank High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "300",
     "operator": ">",
     "condition": "HH",
@@ -1732,7 +1732,7 @@
   "174": {
     "description": "Tank No 11 PS  Fuel Tank  High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "300",
     "operator": ">",
     "condition": "H",
@@ -1742,7 +1742,7 @@
   "175": {
     "description": "Tank No 11 PS  Fuel Tank Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "300",
     "operator": "<",
     "condition": "L",
@@ -1752,7 +1752,7 @@
   "176": {
     "description": "Tank No 11 PS  Fuel Tank  Low Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "300",
     "operator": "<",
     "condition": "LL",
@@ -1762,7 +1762,7 @@
   "177": {
     "description": "Tank No 11 SB  Fuel Tank High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "301",
     "operator": ">",
     "condition": "HH",
@@ -1772,7 +1772,7 @@
   "178": {
     "description": "Tank No 11 SB  Fuel Tank  High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "301",
     "operator": ">",
     "condition": "H",
@@ -1782,7 +1782,7 @@
   "179": {
     "description": "Tank No 11 SB  Fuel Tank Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "301",
     "operator": "<",
     "condition": "L",
@@ -1792,7 +1792,7 @@
   "180": {
     "description": "Tank No 11 SB  Fuel Tank  Low Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "301",
     "operator": "<",
     "condition": "LL",
@@ -1802,7 +1802,7 @@
   "181": {
     "description": "Tank Grey Aft High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "302",
     "operator": ">",
     "condition": "HH",
@@ -1812,7 +1812,7 @@
   "182": {
     "description": "Tank Grey Aft  High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "302",
     "operator": ">",
     "condition": "H",
@@ -1820,29 +1820,29 @@
     "inhibit": "1"
   },
   "183": {
-    "description": "Tank Grey Aft  Low",
-    "group": "Tanks",
+    "description": "Spare",
+    "group": "Reserve",
     "type": "",
-    "signalId": "302",
-    "operator": "<",
-    "condition": "L",
-    "delay": "500",
+    "signalId": "",
+    "operator": "",
+    "condition": "",
+    "delay": "",
     "inhibit": "1"
   },
   "184": {
-    "description": "Tank Grey Aft  Low Low",
-    "group": "Tanks",
+    "description": "Spare",
+    "group": "Reserve",
     "type": "",
-    "signalId": "302",
-    "operator": "<",
-    "condition": "LL",
-    "delay": "500",
+    "signalId": "",
+    "operator": "",
+    "condition": "",
+    "delay": "",
     "inhibit": "1"
   },
   "185": {
     "description": "PS Shaft Oil Temperature Aft High High",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Alarm",
     "signalId": "303",
     "operator": ">",
     "condition": "HH",
@@ -1852,7 +1852,7 @@
   "186": {
     "description": "PS Shaft Oil Temperature Aft  High",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Warning",
     "signalId": "303",
     "operator": ">",
     "condition": "H",
@@ -1862,7 +1862,7 @@
   "187": {
     "description": "PS Shaft Oil Temperature Aft Low",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Warning",
     "signalId": "303",
     "operator": "<",
     "condition": "L",
@@ -1872,7 +1872,7 @@
   "188": {
     "description": "PS Shaft Oil Temperature Aft  Low Low",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Alarm",
     "signalId": "303",
     "operator": "<",
     "condition": "LL",
@@ -1882,7 +1882,7 @@
   "189": {
     "description": "SB Shaft Oil Temperature Aft  High High",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Alarm",
     "signalId": "304",
     "operator": ">",
     "condition": "HH",
@@ -1892,7 +1892,7 @@
   "190": {
     "description": "SB Shaft Oil Temperature Aft  High",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Warning",
     "signalId": "304",
     "operator": ">",
     "condition": "H",
@@ -1902,7 +1902,7 @@
   "191": {
     "description": "SB Shaft Oil Temperature Aft  Low",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Warning",
     "signalId": "304",
     "operator": "<",
     "condition": "L",
@@ -1912,7 +1912,7 @@
   "192": {
     "description": "SB Shaft Oil Temperature Aft  Low Low",
     "group": "Eng. And Prop.",
-    "type": "",
+    "type": "Alarm",
     "signalId": "304",
     "operator": "<",
     "condition": "LL",
@@ -1922,7 +1922,7 @@
   "193": {
     "description": "Aft PS Guest Cabin Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "305",
     "operator": ">",
     "condition": "HH",
@@ -1932,7 +1932,7 @@
   "194": {
     "description": "Aft PS Guest Cabin Temperature  High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "305",
     "operator": ">",
     "condition": "H",
@@ -1942,7 +1942,7 @@
   "195": {
     "description": "Aft SB Guest Cabin Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "306",
     "operator": "<",
     "condition": "L",
@@ -1952,7 +1952,7 @@
   "196": {
     "description": "Aft SB Guest Cabin Temperature  High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "306",
     "operator": "<",
     "condition": "LL",
@@ -1962,7 +1962,7 @@
   "197": {
     "description": "PS Mid Guest Cabin Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "307",
     "operator": ">",
     "condition": "HH",
@@ -1972,7 +1972,7 @@
   "198": {
     "description": "PS Mid Guest Cabin Temperature  High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "307",
     "operator": ">",
     "condition": "H",
@@ -1982,7 +1982,7 @@
   "199": {
     "description": "SB Mid Guest Cabin Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "308",
     "operator": ">",
     "condition": "HH",
@@ -1992,7 +1992,7 @@
   "200": {
     "description": "SB Mid Guest Cabin Temperature  High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "308",
     "operator": ">",
     "condition": "H",
@@ -2002,7 +2002,7 @@
   "201": {
     "description": "PS FWD Guest Cabin Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "309",
     "operator": ">",
     "condition": "HH",
@@ -2012,7 +2012,7 @@
   "202": {
     "description": "PS FWD Guest Cabin Temperature  High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "309",
     "operator": ">",
     "condition": "H",
@@ -2022,7 +2022,7 @@
   "203": {
     "description": "Fwd Store Cupboard Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "310",
     "operator": ">",
     "condition": "HH",
@@ -2032,7 +2032,7 @@
   "204": {
     "description": "Fwd Store Cupboard Temperature High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "310",
     "operator": ">",
     "condition": "H",
@@ -2042,7 +2042,7 @@
   "205": {
     "description": "SB Fwd Guest Cabin Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "311",
     "operator": ">",
     "condition": "HH",
@@ -2052,7 +2052,7 @@
   "206": {
     "description": "SB Fwd Guest Cabin Temperature High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "311",
     "operator": ">",
     "condition": "H",
@@ -2062,7 +2062,7 @@
   "207": {
     "description": "ME PS Fuel Leak",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "313",
     "operator": "==",
     "condition": "1",
@@ -2072,7 +2072,7 @@
   "208": {
     "description": "ME PS Cooling Water Level",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "316",
     "operator": "==",
     "condition": "1",
@@ -2082,7 +2082,7 @@
   "209": {
     "description": "ME PS Water in Fuel",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "317",
     "operator": "==",
     "condition": "1",
@@ -2092,7 +2092,7 @@
   "210": {
     "description": "Generator PS Water in Fuel",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "318",
     "operator": "==",
     "condition": "1",
@@ -2102,7 +2102,7 @@
   "211": {
     "description": "DAU1 Main Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "330",
     "operator": "==",
     "condition": "0",
@@ -2112,7 +2112,7 @@
   "212": {
     "description": "DAU1 Emergency Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "331",
     "operator": "==",
     "condition": "0",
@@ -2122,7 +2122,7 @@
   "213": {
     "description": "FUSE A1+ Blown DAU 1",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "332",
     "operator": "==",
     "condition": "0",
@@ -2132,7 +2132,7 @@
   "214": {
     "description": "ME PS Oil Pressure High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "333",
     "operator": ">",
     "condition": "HH",
@@ -2142,7 +2142,7 @@
   "215": {
     "description": "ME PS Oil Pressure High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "333",
     "operator": ">",
     "condition": "H",
@@ -2152,7 +2152,7 @@
   "216": {
     "description": "ME PS Oil Pressure Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "333",
     "operator": "<",
     "condition": "L",
@@ -2162,7 +2162,7 @@
   "217": {
     "description": "ME PS Oil Pressure Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "333",
     "operator": "<",
     "condition": "LL",
@@ -2172,7 +2172,7 @@
   "218": {
     "description": "ME PS Coolant Temperature High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "334",
     "operator": ">",
     "condition": "HH",
@@ -2182,7 +2182,7 @@
   "219": {
     "description": "ME PS Coolant Temperature High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "334",
     "operator": ">",
     "condition": "H",
@@ -2192,7 +2192,7 @@
   "220": {
     "description": "ME PS Coolant Temperature Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "334",
     "operator": "<",
     "condition": "L",
@@ -2202,7 +2202,7 @@
   "221": {
     "description": "ME PS Coolant Temperature Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "334",
     "operator": "<",
     "condition": "LL",
@@ -2212,7 +2212,7 @@
   "222": {
     "description": "ME PS Inlet Air Temperature Right High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "335",
     "operator": ">",
     "condition": "HH",
@@ -2222,7 +2222,7 @@
   "223": {
     "description": "ME PS Inlet Air Temperature Right High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "335",
     "operator": ">",
     "condition": "H",
@@ -2232,7 +2232,7 @@
   "224": {
     "description": "ME PS Inlet Air Temperature Right Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "335",
     "operator": "<",
     "condition": "L",
@@ -2242,7 +2242,7 @@
   "225": {
     "description": "ME PS Inlet Air Temperature Right Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "335",
     "operator": "<",
     "condition": "LL",
@@ -2252,7 +2252,7 @@
   "226": {
     "description": "Me PS Inlet Air Temperature Left High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "336",
     "operator": ">",
     "condition": "HH",
@@ -2262,7 +2262,7 @@
   "227": {
     "description": "Me PS Inlet Air Temperature Left High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "336",
     "operator": ">",
     "condition": "H",
@@ -2272,7 +2272,7 @@
   "228": {
     "description": "Me PS Inlet Air Temperature Left Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "336",
     "operator": "<",
     "condition": "L",
@@ -2282,7 +2282,7 @@
   "229": {
     "description": "Me PS Inlet Air Temperature Left Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "336",
     "operator": "<",
     "condition": "LL",
@@ -2292,7 +2292,7 @@
   "230": {
     "description": "ME PS Fuel Pressure High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "337",
     "operator": ">",
     "condition": "HH",
@@ -2302,7 +2302,7 @@
   "231": {
     "description": "ME PS Fuel Pressure High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "337",
     "operator": ">",
     "condition": "H",
@@ -2312,7 +2312,7 @@
   "232": {
     "description": "ME PS Fuel Pressure Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "337",
     "operator": "<",
     "condition": "L",
@@ -2322,7 +2322,7 @@
   "233": {
     "description": "ME PS Fuel Pressure Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "337",
     "operator": "<",
     "condition": "LL",
@@ -2332,7 +2332,7 @@
   "234": {
     "description": "ME PS Gearbox Oil Pressure High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "338",
     "operator": ">",
     "condition": "HH",
@@ -2342,7 +2342,7 @@
   "235": {
     "description": "ME PS Gearbox Oil Pressure High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "338",
     "operator": ">",
     "condition": "H",
@@ -2352,7 +2352,7 @@
   "236": {
     "description": "ME PS Gearbox Oil Pressure Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "338",
     "operator": "<",
     "condition": "L",
@@ -2362,7 +2362,7 @@
   "237": {
     "description": "ME PS Gearbox Oil Pressure Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "338",
     "operator": "<",
     "condition": "LL",
@@ -2372,7 +2372,7 @@
   "238": {
     "description": "ME PS Gearbox Oil Temperature High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "339",
     "operator": ">",
     "condition": "HH",
@@ -2382,7 +2382,7 @@
   "239": {
     "description": "ME PS Gearbox Oil Temperature High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "339",
     "operator": ">",
     "condition": "H",
@@ -2392,7 +2392,7 @@
   "240": {
     "description": "ME PS Gearbox Oil Temperature Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "339",
     "operator": "<",
     "condition": "L",
@@ -2402,7 +2402,7 @@
   "241": {
     "description": "ME PS Gearbox Oil Temperature Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "339",
     "operator": "<",
     "condition": "LL",
@@ -2412,7 +2412,7 @@
   "242": {
     "description": "ME PS Oil Temperature High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "340",
     "operator": ">",
     "condition": "HH",
@@ -2422,7 +2422,7 @@
   "243": {
     "description": "ME PS Oil Temperature High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "340",
     "operator": ">",
     "condition": "H",
@@ -2432,7 +2432,7 @@
   "244": {
     "description": "ME PS Oil Temperature Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "340",
     "operator": "<",
     "condition": "L",
@@ -2442,7 +2442,7 @@
   "245": {
     "description": "ME PS Oil Temperature Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "340",
     "operator": "<",
     "condition": "LL",
@@ -2452,7 +2452,7 @@
   "246": {
     "description": "ME PS Exhaust Temperature Cylinder 1 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "341",
     "operator": ">",
     "condition": "HH",
@@ -2462,7 +2462,7 @@
   "247": {
     "description": "ME PS Exhaust Temperature Cylinder 1 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "341",
     "operator": ">",
     "condition": "H",
@@ -2472,7 +2472,7 @@
   "248": {
     "description": "ME PS Exhaust Temperature Cylinder 1 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "341",
     "operator": "<",
     "condition": "L",
@@ -2482,7 +2482,7 @@
   "249": {
     "description": "ME PS Exhaust Temperature Cylinder 1 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "341",
     "operator": "<",
     "condition": "LL",
@@ -2492,7 +2492,7 @@
   "250": {
     "description": "ME PS Exhaust Temperature Cylinder 2 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "342",
     "operator": ">",
     "condition": "HH",
@@ -2502,7 +2502,7 @@
   "251": {
     "description": "ME PS Exhaust Temperature Cylinder 2 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "342",
     "operator": ">",
     "condition": "H",
@@ -2512,7 +2512,7 @@
   "252": {
     "description": "ME PS Exhaust Temperature Cylinder 2 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "342",
     "operator": "<",
     "condition": "L",
@@ -2522,7 +2522,7 @@
   "253": {
     "description": "ME PS Exhaust Temperature Cylinder 2 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "342",
     "operator": "<",
     "condition": "LL",
@@ -2532,7 +2532,7 @@
   "254": {
     "description": "ME PS Exhaust Temperature Cylinder 3 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "343",
     "operator": ">",
     "condition": "HH",
@@ -2542,7 +2542,7 @@
   "255": {
     "description": "ME PS Exhaust Temperature Cylinder 3 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "343",
     "operator": ">",
     "condition": "H",
@@ -2552,7 +2552,7 @@
   "256": {
     "description": "ME PS Exhaust Temperature Cylinder 3 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "343",
     "operator": "<",
     "condition": "L",
@@ -2562,7 +2562,7 @@
   "257": {
     "description": "ME PS Exhaust Temperature Cylinder 3 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "343",
     "operator": "<",
     "condition": "LL",
@@ -2572,7 +2572,7 @@
   "258": {
     "description": "ME PS Exhaust Temperature Cylinder 4 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "344",
     "operator": ">",
     "condition": "HH",
@@ -2582,7 +2582,7 @@
   "259": {
     "description": "ME PS Exhaust Temperature Cylinder 4 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "344",
     "operator": ">",
     "condition": "H",
@@ -2592,7 +2592,7 @@
   "260": {
     "description": "ME PS Exhaust Temperature Cylinder 4 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "344",
     "operator": "<",
     "condition": "L",
@@ -2602,7 +2602,7 @@
   "261": {
     "description": "ME PS Exhaust Temperature Cylinder 4 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "344",
     "operator": "<",
     "condition": "LL",
@@ -2612,7 +2612,7 @@
   "262": {
     "description": "ME PS Exhaust Temperature Cylinder 5 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "345",
     "operator": ">",
     "condition": "HH",
@@ -2622,7 +2622,7 @@
   "263": {
     "description": "ME PS Exhaust Temperature Cylinder 5 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "345",
     "operator": ">",
     "condition": "H",
@@ -2632,7 +2632,7 @@
   "264": {
     "description": "ME PS Exhaust Temperature Cylinder 5 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "345",
     "operator": "<",
     "condition": "L",
@@ -2642,7 +2642,7 @@
   "265": {
     "description": "ME PS Exhaust Temperature Cylinder 5 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "345",
     "operator": "<",
     "condition": "LL",
@@ -2652,7 +2652,7 @@
   "266": {
     "description": "ME PS Exhaust Temperature Cylinder 6 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "346",
     "operator": ">",
     "condition": "HH",
@@ -2662,7 +2662,7 @@
   "267": {
     "description": "ME PS Exhaust Temperature Cylinder 6 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "346",
     "operator": ">",
     "condition": "H",
@@ -2672,7 +2672,7 @@
   "268": {
     "description": "ME PS Exhaust Temperature Cylinder 6 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "346",
     "operator": "<",
     "condition": "L",
@@ -2682,7 +2682,7 @@
   "269": {
     "description": "ME PS Exhaust Temperature Cylinder 6 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "346",
     "operator": "<",
     "condition": "LL",
@@ -2692,7 +2692,7 @@
   "270": {
     "description": "ME PS Exhaust Temperature Cylinder 7 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "347",
     "operator": ">",
     "condition": "HH",
@@ -2702,7 +2702,7 @@
   "271": {
     "description": "ME PS Exhaust Temperature Cylinder 7 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "347",
     "operator": ">",
     "condition": "H",
@@ -2712,7 +2712,7 @@
   "272": {
     "description": "ME PS Exhaust Temperature Cylinder 7 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "347",
     "operator": "<",
     "condition": "L",
@@ -2722,7 +2722,7 @@
   "273": {
     "description": "ME PS Exhaust Temperature Cylinder 7 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "347",
     "operator": "<",
     "condition": "LL",
@@ -2732,7 +2732,7 @@
   "274": {
     "description": "ME PS Exhaust Temperature Cylinder 8 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "348",
     "operator": ">",
     "condition": "HH",
@@ -2742,7 +2742,7 @@
   "275": {
     "description": "ME PS Exhaust Temperature Cylinder 8 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "348",
     "operator": ">",
     "condition": "H",
@@ -2752,7 +2752,7 @@
   "276": {
     "description": "ME PS Exhaust Temperature Cylinder 8 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "348",
     "operator": "<",
     "condition": "L",
@@ -2762,7 +2762,7 @@
   "277": {
     "description": "ME PS Exhaust Temperature Cylinder 8 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "348",
     "operator": "<",
     "condition": "LL",
@@ -2772,7 +2772,7 @@
   "278": {
     "description": "ME PS Exhaust Temperature Cylinder 9 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "349",
     "operator": ">",
     "condition": "HH",
@@ -2782,7 +2782,7 @@
   "279": {
     "description": "ME PS Exhaust Temperature Cylinder 9 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "349",
     "operator": ">",
     "condition": "H",
@@ -2792,7 +2792,7 @@
   "280": {
     "description": "ME PS Exhaust Temperature Cylinder 9 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "349",
     "operator": "<",
     "condition": "L",
@@ -2802,7 +2802,7 @@
   "281": {
     "description": "ME PS Exhaust Temperature Cylinder 9 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "349",
     "operator": "<",
     "condition": "LL",
@@ -2812,7 +2812,7 @@
   "282": {
     "description": "ME PS Exhaust Temperature Cylinder 10 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "350",
     "operator": ">",
     "condition": "HH",
@@ -2822,7 +2822,7 @@
   "283": {
     "description": "ME PS Exhaust Temperature Cylinder 10 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "350",
     "operator": ">",
     "condition": "H",
@@ -2832,7 +2832,7 @@
   "284": {
     "description": "ME PS Exhaust Temperature Cylinder 10 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "350",
     "operator": "<",
     "condition": "L",
@@ -2842,7 +2842,7 @@
   "285": {
     "description": "ME PS Exhaust Temperature Cylinder 10 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "350",
     "operator": "<",
     "condition": "LL",
@@ -2852,7 +2852,7 @@
   "286": {
     "description": "ME PS Exhaust Temperature Cylinder 11 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "351",
     "operator": ">",
     "condition": "HH",
@@ -2862,7 +2862,7 @@
   "287": {
     "description": "ME PS Exhaust Temperature Cylinder 11 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "351",
     "operator": ">",
     "condition": "H",
@@ -2872,7 +2872,7 @@
   "288": {
     "description": "ME PS Exhaust Temperature Cylinder 11 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "351",
     "operator": "<",
     "condition": "L",
@@ -2882,7 +2882,7 @@
   "289": {
     "description": "ME PS Exhaust Temperature Cylinder 11 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "351",
     "operator": "<",
     "condition": "LL",
@@ -2892,7 +2892,7 @@
   "290": {
     "description": "ME PS Exhaust Temperature Cylinder 12 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "352",
     "operator": ">",
     "condition": "HH",
@@ -2902,7 +2902,7 @@
   "291": {
     "description": "ME PS Exhaust Temperature Cylinder 12 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "352",
     "operator": ">",
     "condition": "H",
@@ -2912,7 +2912,7 @@
   "292": {
     "description": "ME PS Exhaust Temperature Cylinder 12 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "352",
     "operator": "<",
     "condition": "L",
@@ -2922,7 +2922,7 @@
   "293": {
     "description": "ME PS Exhaust Temperature Cylinder 12 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "352",
     "operator": "<",
     "condition": "LL",
@@ -2932,7 +2932,7 @@
   "294": {
     "description": "ME PS Exhaust Temperature Cylinder 13 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "353",
     "operator": ">",
     "condition": "HH",
@@ -2942,7 +2942,7 @@
   "295": {
     "description": "ME PS Exhaust Temperature Cylinder 13 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "353",
     "operator": ">",
     "condition": "H",
@@ -2952,7 +2952,7 @@
   "296": {
     "description": "ME PS Exhaust Temperature Cylinder 13 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "353",
     "operator": "<",
     "condition": "L",
@@ -2962,7 +2962,7 @@
   "297": {
     "description": "ME PS Exhaust Temperature Cylinder 13 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "353",
     "operator": "<",
     "condition": "LL",
@@ -2972,7 +2972,7 @@
   "298": {
     "description": "ME PS Exhaust Temperature Cylinder 14 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "354",
     "operator": ">",
     "condition": "HH",
@@ -2982,7 +2982,7 @@
   "299": {
     "description": "ME PS Exhaust Temperature Cylinder 14 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "354",
     "operator": ">",
     "condition": "H",
@@ -2992,7 +2992,7 @@
   "300": {
     "description": "ME PS Exhaust Temperature Cylinder 14 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "354",
     "operator": "<",
     "condition": "L",
@@ -3002,7 +3002,7 @@
   "301": {
     "description": "ME PS Exhaust Temperature Cylinder 14 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "354",
     "operator": "<",
     "condition": "LL",
@@ -3012,7 +3012,7 @@
   "302": {
     "description": "ME PS Exhaust Temperature Cylinder 15 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "355",
     "operator": ">",
     "condition": "HH",
@@ -3022,7 +3022,7 @@
   "303": {
     "description": "ME PS Exhaust Temperature Cylinder 15 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "355",
     "operator": ">",
     "condition": "H",
@@ -3032,7 +3032,7 @@
   "304": {
     "description": "ME PS Exhaust Temperature Cylinder 15 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "355",
     "operator": "<",
     "condition": "L",
@@ -3042,7 +3042,7 @@
   "305": {
     "description": "ME PS Exhaust Temperature Cylinder 15 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "355",
     "operator": "<",
     "condition": "LL",
@@ -3052,7 +3052,7 @@
   "306": {
     "description": "ME PS Exhaust Temperature Cylinder 16 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "356",
     "operator": ">",
     "condition": "HH",
@@ -3062,7 +3062,7 @@
   "307": {
     "description": "ME PS Exhaust Temperature Cylinder 16 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "356",
     "operator": ">",
     "condition": "H",
@@ -3072,7 +3072,7 @@
   "308": {
     "description": "ME PS Exhaust Temperature Cylinder 16 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "356",
     "operator": "<",
     "condition": "L",
@@ -3082,7 +3082,7 @@
   "309": {
     "description": "ME PS Exhaust Temperature Cylinder 16 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "356",
     "operator": "<",
     "condition": "LL",
@@ -3092,7 +3092,7 @@
   "310": {
     "description": "ME PS Exhaust Turbo Temperature High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "357",
     "operator": ">",
     "condition": "HH",
@@ -3102,7 +3102,7 @@
   "311": {
     "description": "ME PS Exhaust Turbo Temperature High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "357",
     "operator": ">",
     "condition": "H",
@@ -3112,7 +3112,7 @@
   "312": {
     "description": "ME SB Fuel Leak",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "365",
     "operator": "==",
     "condition": "1",
@@ -3122,7 +3122,7 @@
   "313": {
     "description": "ME SB Cooling Water Level",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "368",
     "operator": "==",
     "condition": "0",
@@ -3132,7 +3132,7 @@
   "314": {
     "description": "ME SB Water in Fuel",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "369",
     "operator": "==",
     "condition": "1",
@@ -3142,7 +3142,7 @@
   "315": {
     "description": "Generator SB Water in Fuel",
     "group": "Generators",
-    "type": "",
+    "type": "Alarm",
     "signalId": "370",
     "operator": "==",
     "condition": "1",
@@ -3152,7 +3152,7 @@
   "316": {
     "description": "DAU2 Main Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "382",
     "operator": "==",
     "condition": "0",
@@ -3162,7 +3162,7 @@
   "317": {
     "description": "DAU2 Emergency Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "383",
     "operator": "==",
     "condition": "0",
@@ -3172,7 +3172,7 @@
   "318": {
     "description": "FUSE A1+ Blown DAU 2",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "384",
     "operator": "==",
     "condition": "0",
@@ -3182,7 +3182,7 @@
   "319": {
     "description": "ME SB Oil Pressure High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "385",
     "operator": ">",
     "condition": "HH",
@@ -3192,7 +3192,7 @@
   "320": {
     "description": "ME SB Oil Pressure High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "385",
     "operator": ">",
     "condition": "H",
@@ -3202,7 +3202,7 @@
   "321": {
     "description": "ME SB Oil Pressure Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "385",
     "operator": "<",
     "condition": "L",
@@ -3212,7 +3212,7 @@
   "322": {
     "description": "ME SB Oil Pressure Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "385",
     "operator": "<",
     "condition": "LL",
@@ -3222,7 +3222,7 @@
   "323": {
     "description": "ME SB Coolant Temperature High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "386",
     "operator": ">",
     "condition": "HH",
@@ -3232,7 +3232,7 @@
   "324": {
     "description": "ME SB Coolant Temperature High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "386",
     "operator": ">",
     "condition": "H",
@@ -3242,7 +3242,7 @@
   "325": {
     "description": "ME SB Coolant Temperature High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "386",
     "operator": "<",
     "condition": "L",
@@ -3252,7 +3252,7 @@
   "326": {
     "description": "ME SB Coolant Temperature High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "386",
     "operator": "<",
     "condition": "LL",
@@ -3262,7 +3262,7 @@
   "327": {
     "description": "ME SB Inlet Air Temperature Right High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "387",
     "operator": ">",
     "condition": "HH",
@@ -3272,7 +3272,7 @@
   "328": {
     "description": "ME SB Inlet Air Temperature Right High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "387",
     "operator": ">",
     "condition": "H",
@@ -3282,7 +3282,7 @@
   "329": {
     "description": "ME SB Inlet Air Temperature Right Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "387",
     "operator": "<",
     "condition": "L",
@@ -3292,7 +3292,7 @@
   "330": {
     "description": "ME SB Inlet Air Temperature Right Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "387",
     "operator": "<",
     "condition": "LL",
@@ -3302,7 +3302,7 @@
   "331": {
     "description": "Me SB Inlet Air Temperature Left High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "388",
     "operator": ">",
     "condition": "HH",
@@ -3312,7 +3312,7 @@
   "332": {
     "description": "Me SB Inlet Air Temperature Left High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "388",
     "operator": ">",
     "condition": "H",
@@ -3322,7 +3322,7 @@
   "333": {
     "description": "Me SB Inlet Air Temperature Left Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "388",
     "operator": "<",
     "condition": "L",
@@ -3332,7 +3332,7 @@
   "334": {
     "description": "Me SB Inlet Air Temperature Left Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "388",
     "operator": "<",
     "condition": "LL",
@@ -3342,7 +3342,7 @@
   "335": {
     "description": "ME SB Fuel Pressure High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "389",
     "operator": ">",
     "condition": "HH",
@@ -3352,7 +3352,7 @@
   "336": {
     "description": "ME SB Fuel Pressure High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "389",
     "operator": ">",
     "condition": "H",
@@ -3362,7 +3362,7 @@
   "337": {
     "description": "ME SB Fuel Pressure Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "389",
     "operator": "<",
     "condition": "L",
@@ -3372,7 +3372,7 @@
   "338": {
     "description": "ME SB Fuel Pressure Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "389",
     "operator": "<",
     "condition": "LL",
@@ -3382,7 +3382,7 @@
   "339": {
     "description": "ME SB Gearbox Oil Pressure High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "390",
     "operator": ">",
     "condition": "HH",
@@ -3392,7 +3392,7 @@
   "340": {
     "description": "ME SB Gearbox Oil Pressure High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "390",
     "operator": ">",
     "condition": "H",
@@ -3402,7 +3402,7 @@
   "341": {
     "description": "ME SB Gearbox Oil Pressure Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "390",
     "operator": "<",
     "condition": "L",
@@ -3412,7 +3412,7 @@
   "342": {
     "description": "ME SB Gearbox Oil Pressure Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "390",
     "operator": "<",
     "condition": "LL",
@@ -3422,7 +3422,7 @@
   "343": {
     "description": "ME SB Gearbox Oil Temperature High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "391",
     "operator": ">",
     "condition": "HH",
@@ -3432,7 +3432,7 @@
   "344": {
     "description": "ME SB Gearbox Oil Temperature High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "391",
     "operator": ">",
     "condition": "H",
@@ -3442,7 +3442,7 @@
   "345": {
     "description": "ME SB Gearbox Oil Temperature Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "391",
     "operator": "<",
     "condition": "L",
@@ -3452,7 +3452,7 @@
   "346": {
     "description": "ME SB Gearbox Oil Temperature Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "391",
     "operator": "<",
     "condition": "LL",
@@ -3462,7 +3462,7 @@
   "347": {
     "description": "ME SB Oil Temperature High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "392",
     "operator": ">",
     "condition": "HH",
@@ -3472,7 +3472,7 @@
   "348": {
     "description": "ME SB Oil Temperature High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "392",
     "operator": ">",
     "condition": "H",
@@ -3482,7 +3482,7 @@
   "349": {
     "description": "ME SB Oil Temperature Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "392",
     "operator": "<",
     "condition": "L",
@@ -3492,7 +3492,7 @@
   "350": {
     "description": "ME SB Oil Temperature Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "392",
     "operator": "<",
     "condition": "LL",
@@ -3502,7 +3502,7 @@
   "351": {
     "description": "ME SB Exhaust Temperature Cylinder 1 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "393",
     "operator": ">",
     "condition": "HH",
@@ -3512,7 +3512,7 @@
   "352": {
     "description": "ME SB Exhaust Temperature Cylinder 1 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "393",
     "operator": ">",
     "condition": "H",
@@ -3522,7 +3522,7 @@
   "353": {
     "description": "ME SB Exhaust Temperature Cylinder 1 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "393",
     "operator": "<",
     "condition": "L",
@@ -3532,7 +3532,7 @@
   "354": {
     "description": "ME SB Exhaust Temperature Cylinder 1 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "393",
     "operator": "<",
     "condition": "LL",
@@ -3542,7 +3542,7 @@
   "355": {
     "description": "ME SB Exhaust Temperature Cylinder 2 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "394",
     "operator": ">",
     "condition": "HH",
@@ -3552,7 +3552,7 @@
   "356": {
     "description": "ME SB Exhaust Temperature Cylinder 2 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "394",
     "operator": ">",
     "condition": "H",
@@ -3562,7 +3562,7 @@
   "357": {
     "description": "ME SB Exhaust Temperature Cylinder 2 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "394",
     "operator": "<",
     "condition": "L",
@@ -3572,7 +3572,7 @@
   "358": {
     "description": "ME SB Exhaust Temperature Cylinder 2 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "394",
     "operator": "<",
     "condition": "LL",
@@ -3582,7 +3582,7 @@
   "359": {
     "description": "ME SB Exhaust Temperature Cylinder 3 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "395",
     "operator": ">",
     "condition": "HH",
@@ -3592,7 +3592,7 @@
   "360": {
     "description": "ME SB Exhaust Temperature Cylinder 3 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "395",
     "operator": ">",
     "condition": "H",
@@ -3602,7 +3602,7 @@
   "361": {
     "description": "ME SB Exhaust Temperature Cylinder 3 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "395",
     "operator": "<",
     "condition": "L",
@@ -3612,7 +3612,7 @@
   "362": {
     "description": "ME SB Exhaust Temperature Cylinder 3 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "395",
     "operator": "<",
     "condition": "LL",
@@ -3622,7 +3622,7 @@
   "363": {
     "description": "ME SB Exhaust Temperature Cylinder 4 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "396",
     "operator": ">",
     "condition": "HH",
@@ -3632,7 +3632,7 @@
   "364": {
     "description": "ME SB Exhaust Temperature Cylinder 4 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "396",
     "operator": ">",
     "condition": "H",
@@ -3642,7 +3642,7 @@
   "365": {
     "description": "ME SB Exhaust Temperature Cylinder 4 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "396",
     "operator": "<",
     "condition": "L",
@@ -3652,7 +3652,7 @@
   "366": {
     "description": "ME SB Exhaust Temperature Cylinder 4 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "396",
     "operator": "<",
     "condition": "LL",
@@ -3662,7 +3662,7 @@
   "367": {
     "description": "ME SB Exhaust Temperature Cylinder 5 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "397",
     "operator": ">",
     "condition": "HH",
@@ -3672,7 +3672,7 @@
   "368": {
     "description": "ME SB Exhaust Temperature Cylinder 5 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "397",
     "operator": ">",
     "condition": "H",
@@ -3682,7 +3682,7 @@
   "369": {
     "description": "ME SB Exhaust Temperature Cylinder 5 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "397",
     "operator": "<",
     "condition": "L",
@@ -3692,7 +3692,7 @@
   "370": {
     "description": "ME SB Exhaust Temperature Cylinder 5 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "397",
     "operator": "<",
     "condition": "LL",
@@ -3702,7 +3702,7 @@
   "371": {
     "description": "ME SB Exhaust Temperature Cylinder 6 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "398",
     "operator": ">",
     "condition": "HH",
@@ -3712,7 +3712,7 @@
   "372": {
     "description": "ME SB Exhaust Temperature Cylinder 6 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "398",
     "operator": ">",
     "condition": "H",
@@ -3722,7 +3722,7 @@
   "373": {
     "description": "ME SB Exhaust Temperature Cylinder 6 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "398",
     "operator": "<",
     "condition": "L",
@@ -3732,7 +3732,7 @@
   "374": {
     "description": "ME SB Exhaust Temperature Cylinder 6 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "398",
     "operator": "<",
     "condition": "LL",
@@ -3742,7 +3742,7 @@
   "375": {
     "description": "ME SB Exhaust Temperature Cylinder 7 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "399",
     "operator": ">",
     "condition": "HH",
@@ -3752,7 +3752,7 @@
   "376": {
     "description": "ME SB Exhaust Temperature Cylinder 7 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "399",
     "operator": ">",
     "condition": "H",
@@ -3762,7 +3762,7 @@
   "377": {
     "description": "ME SB Exhaust Temperature Cylinder 7 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "399",
     "operator": "<",
     "condition": "L",
@@ -3772,7 +3772,7 @@
   "378": {
     "description": "ME SB Exhaust Temperature Cylinder 7 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "399",
     "operator": "<",
     "condition": "LL",
@@ -3782,7 +3782,7 @@
   "379": {
     "description": "ME SB Exhaust Temperature Cylinder 8 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "400",
     "operator": ">",
     "condition": "HH",
@@ -3792,7 +3792,7 @@
   "380": {
     "description": "ME SB Exhaust Temperature Cylinder 8 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "400",
     "operator": ">",
     "condition": "H",
@@ -3802,7 +3802,7 @@
   "381": {
     "description": "ME SB Exhaust Temperature Cylinder 8 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "400",
     "operator": "<",
     "condition": "L",
@@ -3812,7 +3812,7 @@
   "382": {
     "description": "ME SB Exhaust Temperature Cylinder 8 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "400",
     "operator": "<",
     "condition": "LL",
@@ -3822,7 +3822,7 @@
   "383": {
     "description": "ME SB Exhaust Temperature Cylinder 9 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "401",
     "operator": ">",
     "condition": "HH",
@@ -3832,7 +3832,7 @@
   "384": {
     "description": "ME SB Exhaust Temperature Cylinder 9 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "401",
     "operator": ">",
     "condition": "H",
@@ -3842,7 +3842,7 @@
   "385": {
     "description": "ME SB Exhaust Temperature Cylinder 9 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "401",
     "operator": "<",
     "condition": "L",
@@ -3852,7 +3852,7 @@
   "386": {
     "description": "ME SB Exhaust Temperature Cylinder 9 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "401",
     "operator": "<",
     "condition": "LL",
@@ -3862,7 +3862,7 @@
   "387": {
     "description": "ME SB Exhaust Temperature Cylinder 10 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "402",
     "operator": ">",
     "condition": "HH",
@@ -3872,7 +3872,7 @@
   "388": {
     "description": "ME SB Exhaust Temperature Cylinder 10 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "402",
     "operator": ">",
     "condition": "H",
@@ -3882,7 +3882,7 @@
   "389": {
     "description": "ME SB Exhaust Temperature Cylinder 10 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "402",
     "operator": "<",
     "condition": "L",
@@ -3892,7 +3892,7 @@
   "390": {
     "description": "ME SB Exhaust Temperature Cylinder 10 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "402",
     "operator": "<",
     "condition": "LL",
@@ -3902,7 +3902,7 @@
   "391": {
     "description": "ME SB Exhaust Temperature Cylinder 11 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "403",
     "operator": ">",
     "condition": "HH",
@@ -3912,7 +3912,7 @@
   "392": {
     "description": "ME SB Exhaust Temperature Cylinder 11 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "403",
     "operator": ">",
     "condition": "H",
@@ -3922,7 +3922,7 @@
   "393": {
     "description": "ME SB Exhaust Temperature Cylinder 11 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "403",
     "operator": "<",
     "condition": "L",
@@ -3932,7 +3932,7 @@
   "394": {
     "description": "ME SB Exhaust Temperature Cylinder 11 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "403",
     "operator": "<",
     "condition": "LL",
@@ -3942,7 +3942,7 @@
   "395": {
     "description": "ME SB Exhaust Temperature Cylinder 12 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "404",
     "operator": ">",
     "condition": "HH",
@@ -3952,7 +3952,7 @@
   "396": {
     "description": "ME SB Exhaust Temperature Cylinder 12 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "404",
     "operator": ">",
     "condition": "H",
@@ -3962,7 +3962,7 @@
   "397": {
     "description": "ME SB Exhaust Temperature Cylinder 12 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "404",
     "operator": "<",
     "condition": "L",
@@ -3972,7 +3972,7 @@
   "398": {
     "description": "ME SB Exhaust Temperature Cylinder 12 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "404",
     "operator": "<",
     "condition": "LL",
@@ -3982,7 +3982,7 @@
   "399": {
     "description": "ME SB Exhaust Temperature Cylinder 13 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "405",
     "operator": ">",
     "condition": "HH",
@@ -3992,7 +3992,7 @@
   "400": {
     "description": "ME SB Exhaust Temperature Cylinder 13 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "405",
     "operator": ">",
     "condition": "H",
@@ -4002,7 +4002,7 @@
   "401": {
     "description": "ME SB Exhaust Temperature Cylinder 13 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "405",
     "operator": "<",
     "condition": "L",
@@ -4012,7 +4012,7 @@
   "402": {
     "description": "ME SB Exhaust Temperature Cylinder 13 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "405",
     "operator": "<",
     "condition": "LL",
@@ -4022,7 +4022,7 @@
   "403": {
     "description": "ME SB Exhaust Temperature Cylinder 14 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "406",
     "operator": ">",
     "condition": "HH",
@@ -4032,7 +4032,7 @@
   "404": {
     "description": "ME SB Exhaust Temperature Cylinder 14 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "406",
     "operator": ">",
     "condition": "H",
@@ -4042,7 +4042,7 @@
   "405": {
     "description": "ME SB Exhaust Temperature Cylinder 14 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "406",
     "operator": "<",
     "condition": "L",
@@ -4052,7 +4052,7 @@
   "406": {
     "description": "ME SB Exhaust Temperature Cylinder 14 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "406",
     "operator": "<",
     "condition": "LL",
@@ -4062,7 +4062,7 @@
   "407": {
     "description": "ME SB Exhaust Temperature Cylinder 15 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "407",
     "operator": ">",
     "condition": "HH",
@@ -4072,7 +4072,7 @@
   "408": {
     "description": "ME SB Exhaust Temperature Cylinder 15 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "407",
     "operator": ">",
     "condition": "H",
@@ -4082,7 +4082,7 @@
   "409": {
     "description": "ME SB Exhaust Temperature Cylinder 15 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "407",
     "operator": "<",
     "condition": "L",
@@ -4092,7 +4092,7 @@
   "410": {
     "description": "ME SB Exhaust Temperature Cylinder 15 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "407",
     "operator": "<",
     "condition": "LL",
@@ -4102,7 +4102,7 @@
   "411": {
     "description": "ME SB Exhaust Temperature Cylinder 16 High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "408",
     "operator": ">",
     "condition": "HH",
@@ -4112,7 +4112,7 @@
   "412": {
     "description": "ME SB Exhaust Temperature Cylinder 16 High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "408",
     "operator": ">",
     "condition": "H",
@@ -4122,7 +4122,7 @@
   "413": {
     "description": "ME SB Exhaust Temperature Cylinder 16 Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "408",
     "operator": "<",
     "condition": "L",
@@ -4132,7 +4132,7 @@
   "414": {
     "description": "ME SB Exhaust Temperature Cylinder 16 Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "408",
     "operator": "<",
     "condition": "LL",
@@ -4142,7 +4142,7 @@
   "415": {
     "description": "ME SB Turbo Exhaust Temperature High High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "409",
     "operator": ">",
     "condition": "HH",
@@ -4152,7 +4152,7 @@
   "416": {
     "description": "ME SB Turbo Exhaust Temperature High",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "409",
     "operator": ">",
     "condition": "H",
@@ -4162,7 +4162,7 @@
   "417": {
     "description": "ME SB Turbo Exhaust Temperature Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Warning",
     "signalId": "409",
     "operator": "<",
     "condition": "L",
@@ -4172,7 +4172,7 @@
   "418": {
     "description": "ME SB Turbo Exhaust Temperature Low Low",
     "group": "Main Engines",
-    "type": "",
+    "type": "Alarm",
     "signalId": "409",
     "operator": "<",
     "condition": "LL",
@@ -4182,7 +4182,7 @@
   "419": {
     "description": "Freezer & Fridge Locked In",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "417",
     "operator": "==",
     "condition": "0",
@@ -4192,7 +4192,7 @@
   "420": {
     "description": "Bilge Crew Area Cofferdam",
     "group": "Bilges",
-    "type": "",
+    "type": "Alarm",
     "signalId": "418",
     "operator": "==",
     "condition": "0",
@@ -4202,7 +4202,7 @@
   "421": {
     "description": "Bilge Crew AV Rack",
     "group": "Bilges",
-    "type": "",
+    "type": "Alarm",
     "signalId": "419",
     "operator": "==",
     "condition": "0",
@@ -4210,9 +4210,9 @@
     "inhibit": "1"
   },
   "422": {
-    "description": "Water Tight Door Crew Area&NMEA_SOG >3 Knots",
+    "description": "Water Tight Door Crew Area & SOG >3 Kn",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "420",
     "operator": "==",
     "condition": "0",
@@ -4222,7 +4222,7 @@
   "423": {
     "description": "DAU5 Main Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "434",
     "operator": "==",
     "condition": "0",
@@ -4232,7 +4232,7 @@
   "424": {
     "description": "DAU5 Emergency Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "435",
     "operator": "==",
     "condition": "0",
@@ -4242,7 +4242,7 @@
   "425": {
     "description": "FUSE A1+ Blown DAU 5",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "436",
     "operator": "==",
     "condition": "0",
@@ -4252,7 +4252,7 @@
   "426": {
     "description": "Tank Fresh Water PS High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "453",
     "operator": ">",
     "condition": "HH",
@@ -4262,7 +4262,7 @@
   "427": {
     "description": "Tank Fresh Water PS High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "453",
     "operator": ">",
     "condition": "H",
@@ -4272,7 +4272,7 @@
   "428": {
     "description": "Tank Fresh Water PS Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "453",
     "operator": "<",
     "condition": "L",
@@ -4282,7 +4282,7 @@
   "429": {
     "description": "Tank Fresh Water PS Low Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "453",
     "operator": "<",
     "condition": "LL",
@@ -4292,7 +4292,7 @@
   "430": {
     "description": "Tank Fresh Water SB High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "454",
     "operator": ">",
     "condition": "HH",
@@ -4302,7 +4302,7 @@
   "431": {
     "description": "Tank Fresh Water SB High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "454",
     "operator": ">",
     "condition": "H",
@@ -4312,7 +4312,7 @@
   "432": {
     "description": "Tank Fresh Water SB Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "454",
     "operator": "<",
     "condition": "L",
@@ -4322,7 +4322,7 @@
   "433": {
     "description": "Tank Fresh Water SB (Pressure Transducer)",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "454",
     "operator": "<",
     "condition": "LL",
@@ -4332,7 +4332,7 @@
   "434": {
     "description": "Tank No 3 PS Fuel High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "455",
     "operator": ">",
     "condition": "HH",
@@ -4342,7 +4342,7 @@
   "435": {
     "description": "Tank No 3 PS Fuel High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "455",
     "operator": ">",
     "condition": "H",
@@ -4352,7 +4352,7 @@
   "436": {
     "description": "Tank No 3 PS Fuel Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "455",
     "operator": "<",
     "condition": "L",
@@ -4362,7 +4362,7 @@
   "437": {
     "description": "Tank No 3 PS Fuel Low Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "455",
     "operator": "<",
     "condition": "LL",
@@ -4372,7 +4372,7 @@
   "438": {
     "description": "Tank No 3 SB Fuel High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "456",
     "operator": ">",
     "condition": "HH",
@@ -4382,7 +4382,7 @@
   "439": {
     "description": "Tank No 3 SB Fuel High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "456",
     "operator": ">",
     "condition": "H",
@@ -4392,7 +4392,7 @@
   "440": {
     "description": "Tank No 3 SB Fuel Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "456",
     "operator": "<",
     "condition": "L",
@@ -4402,7 +4402,7 @@
   "441": {
     "description": "Tank No 3 SB Fuel Low Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "456",
     "operator": "<",
     "condition": "LL",
@@ -4412,7 +4412,7 @@
   "442": {
     "description": "Tank Sludge High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "208",
     "operator": ">",
     "condition": "HH",
@@ -4422,7 +4422,7 @@
   "443": {
     "description": "Tank Sludge High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "208",
     "operator": ">",
     "condition": "H",
@@ -4430,29 +4430,29 @@
     "inhibit": "1"
   },
   "444": {
-    "description": "Tank Sludge Low",
-    "group": "Tanks",
+    "description": "Spare",
+    "group": "Reserve",
     "type": "",
-    "signalId": "208",
-    "operator": "<",
-    "condition": "L",
-    "delay": "500",
+    "signalId": "",
+    "operator": "",
+    "condition": "",
+    "delay": "",
     "inhibit": "1"
   },
   "445": {
-    "description": "Tank Sludge Low Low",
-    "group": "Tanks",
+    "description": "Spare",
+    "group": "Reserve",
     "type": "",
-    "signalId": "208",
-    "operator": "<",
-    "condition": "LL",
-    "delay": "500",
+    "signalId": "",
+    "operator": "",
+    "condition": "",
+    "delay": "",
     "inhibit": "1"
   },
   "446": {
     "description": "Temperature Laundry High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "461",
     "operator": ">",
     "condition": "HH",
@@ -4462,7 +4462,7 @@
   "447": {
     "description": "Temperature Laundry  High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "461",
     "operator": ">",
     "condition": "H",
@@ -4472,7 +4472,7 @@
   "448": {
     "description": "Temperature Crew Mess High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "462",
     "operator": ">",
     "condition": "HH",
@@ -4482,7 +4482,7 @@
   "449": {
     "description": "Temperature Crew Mess High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "462",
     "operator": ">",
     "condition": "H",
@@ -4492,7 +4492,7 @@
   "450": {
     "description": "Temperature Engineers Cabin High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "463",
     "operator": ">",
     "condition": "HH",
@@ -4502,7 +4502,7 @@
   "451": {
     "description": "Temperature Engineers Cabin High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "463",
     "operator": ">",
     "condition": "H",
@@ -4512,7 +4512,7 @@
   "452": {
     "description": "Temperature SB Aft Crew Cabin High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "464",
     "operator": ">",
     "condition": "HH",
@@ -4522,7 +4522,7 @@
   "453": {
     "description": "Temperature SB Aft Crew Cabin High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "464",
     "operator": ">",
     "condition": "H",
@@ -4532,7 +4532,7 @@
   "454": {
     "description": "Temperature PS Aft Crew Cabin High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "465",
     "operator": ">",
     "condition": "HH",
@@ -4542,7 +4542,7 @@
   "455": {
     "description": "Temperature PS Aft Crew Cabin High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "465",
     "operator": ">",
     "condition": "H",
@@ -4552,7 +4552,7 @@
   "456": {
     "description": "Temperature SB FWD Crew Cabin High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "466",
     "operator": ">",
     "condition": "HH",
@@ -4562,7 +4562,7 @@
   "457": {
     "description": "Temperature SB FWD Crew Cabin High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "466",
     "operator": ">",
     "condition": "H",
@@ -4572,7 +4572,7 @@
   "458": {
     "description": "Temperature PS FWD Crew Cabin High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "467",
     "operator": ">",
     "condition": "HH",
@@ -4582,7 +4582,7 @@
   "459": {
     "description": "Temperature PS FWD Crew Cabin High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "467",
     "operator": ">",
     "condition": "H",
@@ -4592,7 +4592,7 @@
   "460": {
     "description": "Temperature 4 Man Crew Cabin High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "468",
     "operator": ">",
     "condition": "HH",
@@ -4602,7 +4602,7 @@
   "461": {
     "description": "Temperature 4 Man Crew Cabin High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "468",
     "operator": ">",
     "condition": "H",
@@ -4612,7 +4612,7 @@
   "462": {
     "description": "Windlass High Oil Temperature",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "472",
     "operator": "==",
     "condition": "1",
@@ -4622,7 +4622,7 @@
   "463": {
     "description": "Water Tight Doors Crew FWD Escape & SOG > 3",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "474",
     "operator": "==",
     "condition": "0",
@@ -4630,9 +4630,9 @@
     "inhibit": "1"
   },
   "464": {
-    "description": "Chain Locker Water Tight Hatch & SOG > 3",
+    "description": "Chain Locker Water Tight Hatch & SOG > 3 Kn",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "475",
     "operator": "==",
     "condition": "0",
@@ -4642,7 +4642,7 @@
   "465": {
     "description": "Bilge Fore Peak",
     "group": "Bilges",
-    "type": "",
+    "type": "Alarm",
     "signalId": "476",
     "operator": "==",
     "condition": "0",
@@ -4652,7 +4652,7 @@
   "466": {
     "description": "Bilge Spares Locker",
     "group": "Bilges",
-    "type": "",
+    "type": "Alarm",
     "signalId": "477",
     "operator": "==",
     "condition": "0",
@@ -4662,7 +4662,7 @@
   "467": {
     "description": "Cranes Fore Deck Low Oil Pressure",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "479",
     "operator": "==",
     "condition": "0",
@@ -4672,7 +4672,7 @@
   "468": {
     "description": "DAU4 Main Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "486",
     "operator": "==",
     "condition": "0",
@@ -4682,7 +4682,7 @@
   "469": {
     "description": "DAU4 Emergency Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "487",
     "operator": "==",
     "condition": "0",
@@ -4692,7 +4692,7 @@
   "470": {
     "description": "FUSE A1+ Blown DAU 4",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "488",
     "operator": "==",
     "condition": "0",
@@ -4702,7 +4702,7 @@
   "471": {
     "description": "Bow Thruster Oil Temperature Transmitter",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "489",
     "operator": ">",
     "condition": "HH",
@@ -4712,7 +4712,7 @@
   "472": {
     "description": "Bow Thruster Oil Temperature Transmitter Warning",
     "group": "Machinery",
-    "type": "",
+    "type": "Warning",
     "signalId": "489",
     "operator": ">",
     "condition": "H",
@@ -4722,7 +4722,7 @@
   "473": {
     "description": "Fuel Tank N1 High High",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "491",
     "operator": ">",
     "condition": "HH",
@@ -4732,7 +4732,7 @@
   "474": {
     "description": "Fuel Tank N1 High",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "491",
     "operator": ">",
     "condition": "H",
@@ -4742,7 +4742,7 @@
   "475": {
     "description": "Fuel Tank N1 Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Warning",
     "signalId": "491",
     "operator": "<",
     "condition": "L",
@@ -4752,7 +4752,7 @@
   "476": {
     "description": "Fuel Tank N1 Low Low",
     "group": "Tanks",
-    "type": "",
+    "type": "Alarm",
     "signalId": "491",
     "operator": "<",
     "condition": "LL",
@@ -4762,7 +4762,7 @@
   "477": {
     "description": "Spares Locker Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "497",
     "operator": ">",
     "condition": "HH",
@@ -4772,7 +4772,7 @@
   "478": {
     "description": "Spares Locker Temperature High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "497",
     "operator": ">",
     "condition": "H",
@@ -4782,7 +4782,7 @@
   "479": {
     "description": "Temperature Forepeak High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "498",
     "operator": ">",
     "condition": "HH",
@@ -4792,7 +4792,7 @@
   "480": {
     "description": "Temperature Forepeak High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "498",
     "operator": ">",
     "condition": "H",
@@ -4802,7 +4802,7 @@
   "481": {
     "description": "Bilge Area Temperature AV Rack High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "499",
     "operator": ">",
     "condition": "HH",
@@ -4812,7 +4812,7 @@
   "482": {
     "description": "Bilge Area Temperature AV Rack High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "499",
     "operator": ">",
     "condition": "H",
@@ -4820,9 +4820,9 @@
     "inhibit": "1"
   },
   "483": {
-    "description": "Door Crew Entrance &SOG>3",
+    "description": "Door Crew Entrance & SOG > 3 Kn",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "501",
     "operator": "==",
     "condition": "0",
@@ -4830,9 +4830,9 @@
     "inhibit": "1"
   },
   "484": {
-    "description": "Master Cabin Escape Hatch &SOG>3",
+    "description": "Master Cabin Escape Hatch & SOG > 3 Kn",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "502",
     "operator": "==",
     "condition": "0",
@@ -4840,9 +4840,9 @@
     "inhibit": "1"
   },
   "485": {
-    "description": "Door PS Bridge Entrance &SOG>3",
+    "description": "Door PS Bridge Entrance & SOG > 3 Kn",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "503",
     "operator": "==",
     "condition": "0",
@@ -4850,9 +4850,9 @@
     "inhibit": "1"
   },
   "486": {
-    "description": "Door SB Bridge Entrance &SOG>3",
+    "description": "Door SB Bridge Entrance & SOG > 3 Kn",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "504",
     "operator": "==",
     "condition": "0",
@@ -4860,9 +4860,9 @@
     "inhibit": "1"
   },
   "487": {
-    "description": "Door SB Boat Deck Door &SOG>3",
+    "description": "Door SB Boat Deck Door & SOG > 3 Kn",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "505",
     "operator": "==",
     "condition": "0",
@@ -4872,7 +4872,7 @@
   "488": {
     "description": "Radio Batteries Insulation Fault Feedback",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "506",
     "operator": "==",
     "condition": "1",
@@ -4882,7 +4882,7 @@
   "489": {
     "description": "GMDSS-AC Connected",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "507",
     "operator": "==",
     "condition": "1",
@@ -4892,7 +4892,7 @@
   "490": {
     "description": "GMDSS-Low/High Battery Alarm",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "508",
     "operator": "==",
     "condition": "1",
@@ -4902,7 +4902,7 @@
   "491": {
     "description": "DAU9 Main Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "518",
     "operator": "==",
     "condition": "0",
@@ -4912,7 +4912,7 @@
   "492": {
     "description": "DAU9 Emergency Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "519",
     "operator": "==",
     "condition": "0",
@@ -4922,7 +4922,7 @@
   "493": {
     "description": "FUSE A1+ Blown DAU 9",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "520",
     "operator": "==",
     "condition": "0",
@@ -4932,7 +4932,7 @@
   "494": {
     "description": "Radio Batteries Voltage High High",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "537",
     "operator": ">",
     "condition": "HH",
@@ -4942,7 +4942,7 @@
   "495": {
     "description": "Radio Batteries Voltage High",
     "group": "Batteries",
-    "type": "",
+    "type": "Warning",
     "signalId": "537",
     "operator": ">",
     "condition": "H",
@@ -4952,7 +4952,7 @@
   "496": {
     "description": "Radio Batteries Voltage Low",
     "group": "Batteries",
-    "type": "",
+    "type": "Warning",
     "signalId": "537",
     "operator": "<",
     "condition": "L",
@@ -4962,7 +4962,7 @@
   "497": {
     "description": "Radio Batteries Voltage Low Low",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "537",
     "operator": "<",
     "condition": "LL",
@@ -4972,7 +4972,7 @@
   "498": {
     "description": "Main Saloon Aft Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "545",
     "operator": ">",
     "condition": "HH",
@@ -4982,7 +4982,7 @@
   "499": {
     "description": "Main Saloon Aft Temperature High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "545",
     "operator": ">",
     "condition": "H",
@@ -4992,7 +4992,7 @@
   "500": {
     "description": "Main Saloon FWD Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "546",
     "operator": ">",
     "condition": "HH",
@@ -5002,7 +5002,7 @@
   "501": {
     "description": "Main Saloon FWD Temperature High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "546",
     "operator": ">",
     "condition": "H",
@@ -5012,7 +5012,7 @@
   "502": {
     "description": "VIP Corridor Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "547",
     "operator": ">",
     "condition": "HH",
@@ -5022,7 +5022,7 @@
   "503": {
     "description": "VIP Corridor Temperature High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "547",
     "operator": ">",
     "condition": "H",
@@ -5032,7 +5032,7 @@
   "504": {
     "description": "VIP Cabin Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "548",
     "operator": ">",
     "condition": "HH",
@@ -5042,7 +5042,7 @@
   "505": {
     "description": "VIP Cabin Temperature High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "548",
     "operator": ">",
     "condition": "H",
@@ -5052,7 +5052,7 @@
   "506": {
     "description": "Master Cabin Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "549",
     "operator": ">",
     "condition": "HH",
@@ -5062,7 +5062,7 @@
   "507": {
     "description": "Master Cabin Temperature High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "549",
     "operator": ">",
     "condition": "H",
@@ -5072,7 +5072,7 @@
   "508": {
     "description": "Bridge Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "550",
     "operator": ">",
     "condition": "HH",
@@ -5082,7 +5082,7 @@
   "509": {
     "description": "Bridge Temperature High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "550",
     "operator": ">",
     "condition": "H",
@@ -5092,7 +5092,7 @@
   "510": {
     "description": "Captains Cabin Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "551",
     "operator": ">",
     "condition": "HH",
@@ -5102,7 +5102,7 @@
   "511": {
     "description": "Captains Cabin Temperature High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "551",
     "operator": ">",
     "condition": "H",
@@ -5112,7 +5112,7 @@
   "512": {
     "description": "Galley Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "552",
     "operator": ">",
     "condition": "HH",
@@ -5122,7 +5122,7 @@
   "513": {
     "description": "Galley Temperature High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "552",
     "operator": ">",
     "condition": "H",
@@ -5132,7 +5132,7 @@
   "514": {
     "description": "Store Cupboard Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "310",
     "operator": ">",
     "condition": "HH",
@@ -5142,7 +5142,7 @@
   "515": {
     "description": "Store Cupboard Temperature High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "310",
     "operator": ">",
     "condition": "H",
@@ -5152,7 +5152,7 @@
   "516": {
     "description": "Day Head Main Deck Guest Area Temperature High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "555",
     "operator": ">",
     "condition": "HH",
@@ -5162,7 +5162,7 @@
   "517": {
     "description": "Day Head Main Deck Guest Area Temperature High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "555",
     "operator": ">",
     "condition": "H",
@@ -5172,7 +5172,7 @@
   "518": {
     "description": "Emergency Batteries Insulation Fault Feedback",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "557",
     "operator": "==",
     "condition": "1",
@@ -5180,9 +5180,9 @@
     "inhibit": "1"
   },
   "519": {
-    "description": "Sky Lounge Doors & SOG  >  3 Knots",
+    "description": "Sky Lounge Doors & SOG  >  3 Kn",
     "group": "Doors",
-    "type": "",
+    "type": "Alarm",
     "signalId": "558",
     "operator": "==",
     "condition": "0",
@@ -5192,7 +5192,7 @@
   "520": {
     "description": "Cranes Boat Deck High Oil Temperature",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "560",
     "operator": "==",
     "condition": "1",
@@ -5202,7 +5202,7 @@
   "521": {
     "description": "Cranes Batteries Insulation Fault Feedback",
     "group": "Machinery",
-    "type": "",
+    "type": "Alarm",
     "signalId": "562",
     "operator": "==",
     "condition": "1",
@@ -5212,7 +5212,7 @@
   "522": {
     "description": "DAU8 Main Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "574",
     "operator": "==",
     "condition": "0",
@@ -5222,7 +5222,7 @@
   "523": {
     "description": "DAU8 Emergency Supply Lost",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "575",
     "operator": "==",
     "condition": "0",
@@ -5232,7 +5232,7 @@
   "524": {
     "description": "FUSE A1+ Blown DAU 8",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "576",
     "operator": "==",
     "condition": "0",
@@ -5242,7 +5242,7 @@
   "525": {
     "description": "Emergency Battery Voltage High High",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "577",
     "operator": ">",
     "condition": "HH",
@@ -5252,7 +5252,7 @@
   "526": {
     "description": "Emergency Battery Voltage High",
     "group": "Batteries",
-    "type": "",
+    "type": "Warning",
     "signalId": "577",
     "operator": ">",
     "condition": "H",
@@ -5262,7 +5262,7 @@
   "527": {
     "description": "Emergency Battery Voltage Low",
     "group": "Batteries",
-    "type": "",
+    "type": "Warning",
     "signalId": "577",
     "operator": "<",
     "condition": "L",
@@ -5272,7 +5272,7 @@
   "528": {
     "description": "Emergency Battery Voltage Low Low",
     "group": "Batteries",
-    "type": "",
+    "type": "Alarm",
     "signalId": "577",
     "operator": "<",
     "condition": "LL",
@@ -5282,7 +5282,7 @@
   "529": {
     "description": "Cranes Battery Voltage High High",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "578",
     "operator": ">",
     "condition": "HH",
@@ -5292,7 +5292,7 @@
   "530": {
     "description": "Cranes Battery Voltage High",
     "group": "Electric",
-    "type": "",
+    "type": "Warning",
     "signalId": "578",
     "operator": ">",
     "condition": "H",
@@ -5302,7 +5302,7 @@
   "531": {
     "description": "Cranes Battery Voltage Low",
     "group": "Electric",
-    "type": "",
+    "type": "Warning",
     "signalId": "578",
     "operator": "<",
     "condition": "L",
@@ -5312,7 +5312,7 @@
   "532": {
     "description": "Cranes Battery Voltage Low Low",
     "group": "Electric",
-    "type": "",
+    "type": "Alarm",
     "signalId": "578",
     "operator": "<",
     "condition": "LL",
@@ -5322,7 +5322,7 @@
   "533": {
     "description": "Temperature Radio Room High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "585",
     "operator": ">",
     "condition": "HH",
@@ -5332,7 +5332,7 @@
   "534": {
     "description": "Temperature Radio Room High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "585",
     "operator": ">",
     "condition": "H",
@@ -5342,7 +5342,7 @@
   "535": {
     "description": "Temperature Sky Lounge  High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "586",
     "operator": ">",
     "condition": "HH",
@@ -5352,7 +5352,7 @@
   "536": {
     "description": "Temperature Sky Lounge High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "586",
     "operator": ">",
     "condition": "H",
@@ -5362,7 +5362,7 @@
   "537": {
     "description": "Temperature Day Head Radio Room  High High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Alarm",
     "signalId": "587",
     "operator": ">",
     "condition": "HH",
@@ -5372,7 +5372,7 @@
   "538": {
     "description": "Temperature Day Head Radio Room High",
     "group": "Room Temperatures",
-    "type": "",
+    "type": "Warning",
     "signalId": "587",
     "operator": ">",
     "condition": "H",
@@ -5382,7 +5382,7 @@
   "539": {
     "description": "Consillium Fire : Unmuted Fire Alarms",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10002",
     "operator": ">",
     "condition": "0",
@@ -5392,7 +5392,7 @@
   "540": {
     "description": "Consillium Fire : Active Fire Alarms",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10003",
     "operator": ">",
     "condition": "0",
@@ -5402,7 +5402,7 @@
   "541": {
     "description": "Consillium Fire : Active Pre- Alarms",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10004",
     "operator": ">",
     "condition": "0",
@@ -5412,7 +5412,7 @@
   "542": {
     "description": "Consillium Fire : Faults on the System",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10007",
     "operator": ">",
     "condition": "0",
@@ -5422,7 +5422,7 @@
   "543": {
     "description": "Consillium Fire : Warnings on the System",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10008",
     "operator": ">",
     "condition": "0",
@@ -5432,7 +5432,7 @@
   "544": {
     "description": "FIre Alarm: Crew messroom",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10019",
     "operator": ">",
     "condition": "0",
@@ -5442,7 +5442,7 @@
   "545": {
     "description": "Disabled/Faulty device Consillium: Crew messroom",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10020",
     "operator": ">",
     "condition": "0",
@@ -5452,7 +5452,7 @@
   "546": {
     "description": "FIre Alarm: Suitcase store forward",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10021",
     "operator": ">",
     "condition": "0",
@@ -5462,7 +5462,7 @@
   "547": {
     "description": "Disabled/Faulty device Consillium: Suitcase store forward",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10022",
     "operator": ">",
     "condition": "0",
@@ -5472,7 +5472,7 @@
   "548": {
     "description": "FIre Alarm: Guest Cabin Stbd Fwd N 2",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10023",
     "operator": ">",
     "condition": "0",
@@ -5482,7 +5482,7 @@
   "549": {
     "description": "Disabled/Faulty device Consillium: Guest Cabin Stbd Fwd N 2",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10024",
     "operator": ">",
     "condition": "0",
@@ -5492,7 +5492,7 @@
   "550": {
     "description": "FIre Alarm: Guest Corridor",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10025",
     "operator": ">",
     "condition": "0",
@@ -5502,7 +5502,7 @@
   "551": {
     "description": "Disabled/Faulty device Consillium: Guest Corridor",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10026",
     "operator": ">",
     "condition": "0",
@@ -5512,7 +5512,7 @@
   "552": {
     "description": "FIre Alarm: Guest Cabin Stbd Mid N 4",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10027",
     "operator": ">",
     "condition": "0",
@@ -5522,7 +5522,7 @@
   "553": {
     "description": "Disabled/Faulty device Consillium: Guest Cabin Stbd Mid N 4",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10028",
     "operator": ">",
     "condition": "0",
@@ -5532,7 +5532,7 @@
   "554": {
     "description": "FIre Alarm: Bathroom Store",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10029",
     "operator": ">",
     "condition": "0",
@@ -5542,7 +5542,7 @@
   "555": {
     "description": "Disabled/Faulty device Consillium: Bathroom Store",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10030",
     "operator": ">",
     "condition": "0",
@@ -5552,7 +5552,7 @@
   "556": {
     "description": "FIre Alarm: Guest Cabin Stbd Aft N 6",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10031",
     "operator": ">",
     "condition": "0",
@@ -5562,7 +5562,7 @@
   "557": {
     "description": "Disabled/Faulty device Consillium: Guest Cabin Stbd Aft N 6",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10032",
     "operator": ">",
     "condition": "0",
@@ -5572,7 +5572,7 @@
   "558": {
     "description": "FIre Alarm: Suitcase Store Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10033",
     "operator": ">",
     "condition": "0",
@@ -5582,7 +5582,7 @@
   "559": {
     "description": "Disabled/Faulty device Consillium: Suitcase Store Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10034",
     "operator": ">",
     "condition": "0",
@@ -5592,7 +5592,7 @@
   "560": {
     "description": "FIre Alarm: Steering gear compartment",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10035",
     "operator": ">",
     "condition": "0",
@@ -5602,7 +5602,7 @@
   "561": {
     "description": "Disabled/Faulty device Consillium: Steering gear compartment",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10036",
     "operator": ">",
     "condition": "0",
@@ -5612,7 +5612,7 @@
   "562": {
     "description": "FIre Alarm: Lazzarette Stbd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10037",
     "operator": ">",
     "condition": "0",
@@ -5622,7 +5622,7 @@
   "563": {
     "description": "Disabled/Faulty device Consillium: Lazzarette Stbd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10038",
     "operator": ">",
     "condition": "0",
@@ -5632,7 +5632,7 @@
   "564": {
     "description": "FIre Alarm: Lazzarette Port",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10039",
     "operator": ">",
     "condition": "0",
@@ -5642,7 +5642,7 @@
   "565": {
     "description": "Disabled/Faulty device Consillium: Lazzarette Port",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10040",
     "operator": ">",
     "condition": "0",
@@ -5652,7 +5652,7 @@
   "566": {
     "description": "FIre Alarm: Guest Cabin Port Aft N 5",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10041",
     "operator": ">",
     "condition": "0",
@@ -5662,7 +5662,7 @@
   "567": {
     "description": "Disabled/Faulty device Consillium: Guest Cabin Port Aft N 5",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10042",
     "operator": ">",
     "condition": "0",
@@ -5672,7 +5672,7 @@
   "568": {
     "description": "FIre Alarm: Guest Cabin Port Mid N 3",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10043",
     "operator": ">",
     "condition": "0",
@@ -5682,7 +5682,7 @@
   "569": {
     "description": "Disabled/Faulty device Consillium: Guest Cabin Port Mid N 3",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10044",
     "operator": ">",
     "condition": "0",
@@ -5692,7 +5692,7 @@
   "570": {
     "description": "FIre Alarm: Guest Cabin Port Fwd N 1",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10045",
     "operator": ">",
     "condition": "0",
@@ -5702,7 +5702,7 @@
   "571": {
     "description": "Disabled/Faulty device Consillium: Guest Cabin Port Fwd N 1",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10046",
     "operator": ">",
     "condition": "0",
@@ -5712,7 +5712,7 @@
   "572": {
     "description": "FIre Alarm: Laundry",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10047",
     "operator": ">",
     "condition": "0",
@@ -5722,7 +5722,7 @@
   "573": {
     "description": "Disabled/Faulty device Consillium: Laundry",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10048",
     "operator": ">",
     "condition": "0",
@@ -5732,7 +5732,7 @@
   "574": {
     "description": "FIre Alarm: Engineers Cabin",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10049",
     "operator": ">",
     "condition": "0",
@@ -5742,7 +5742,7 @@
   "575": {
     "description": "Disabled/Faulty device Consillium: Engineers Cabin",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10050",
     "operator": ">",
     "condition": "0",
@@ -5752,7 +5752,7 @@
   "576": {
     "description": "FIre Alarm: Crew Cabin Port Aft N 4",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10051",
     "operator": ">",
     "condition": "0",
@@ -5762,7 +5762,7 @@
   "577": {
     "description": "Disabled/Faulty device Consillium: Crew Cabin Port Aft N 4",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10052",
     "operator": ">",
     "condition": "0",
@@ -5772,7 +5772,7 @@
   "578": {
     "description": "FIre Alarm: Crew Cabin Port Mid N 2",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10053",
     "operator": ">",
     "condition": "0",
@@ -5782,7 +5782,7 @@
   "579": {
     "description": "Disabled/Faulty device Consillium: Crew Cabin Port Mid N 2",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10054",
     "operator": ">",
     "condition": "0",
@@ -5792,7 +5792,7 @@
   "580": {
     "description": "FIre Alarm: Forepeak",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10055",
     "operator": ">",
     "condition": "0",
@@ -5802,7 +5802,7 @@
   "581": {
     "description": "Disabled/Faulty device Consillium: Forepeak",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10056",
     "operator": ">",
     "condition": "0",
@@ -5810,9 +5810,9 @@
     "inhibit": "1"
   },
   "582": {
-    "description": "FIre Alarm: Spares Locker Fwd",
+    "description": "Fire Alarm: Spares Locker Fwd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10057",
     "operator": ">",
     "condition": "0",
@@ -5822,7 +5822,7 @@
   "583": {
     "description": "Disabled/Faulty device Consillium: Spares Locker Fwd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10058",
     "operator": ">",
     "condition": "0",
@@ -5832,7 +5832,7 @@
   "584": {
     "description": "FIre Alarm: Crew Cabin Fwd N 1",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10059",
     "operator": ">",
     "condition": "0",
@@ -5842,7 +5842,7 @@
   "585": {
     "description": "Disabled/Faulty device Consillium: Crew Cabin Fwd N 1",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10060",
     "operator": ">",
     "condition": "0",
@@ -5852,7 +5852,7 @@
   "586": {
     "description": "FIre Alarm: Crew Corridor Fwd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10061",
     "operator": ">",
     "condition": "0",
@@ -5862,7 +5862,7 @@
   "587": {
     "description": "Disabled/Faulty device Consillium: Crew Corridor Fwd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10062",
     "operator": ">",
     "condition": "0",
@@ -5872,7 +5872,7 @@
   "588": {
     "description": "FIre Alarm: Crew Cabin Stbd Mid N 3",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10063",
     "operator": ">",
     "condition": "0",
@@ -5882,7 +5882,7 @@
   "589": {
     "description": "Disabled/Faulty device Consillium: Crew Cabin Stbd Mid N 3",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10064",
     "operator": ">",
     "condition": "0",
@@ -5892,7 +5892,7 @@
   "590": {
     "description": "FIre Alarm: Crew Cabin Stbd Aft N 5",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10065",
     "operator": ">",
     "condition": "0",
@@ -5902,7 +5902,7 @@
   "591": {
     "description": "Disabled/Faulty device Consillium: Crew Cabin Stbd Aft N 5",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10066",
     "operator": ">",
     "condition": "0",
@@ -5912,7 +5912,7 @@
   "592": {
     "description": "FIre Alarm: Crew Corridor Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10067",
     "operator": ">",
     "condition": "0",
@@ -5922,7 +5922,7 @@
   "593": {
     "description": "Disabled/Faulty device Consillium: Crew Corridor Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10068",
     "operator": ">",
     "condition": "0",
@@ -5932,7 +5932,7 @@
   "594": {
     "description": "FIre Alarm: Crew Bilge Fwd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10069",
     "operator": ">",
     "condition": "0",
@@ -5942,7 +5942,7 @@
   "595": {
     "description": "Disabled/Faulty device Consillium: Crew Bilge Fwd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10070",
     "operator": ">",
     "condition": "0",
@@ -5952,7 +5952,7 @@
   "596": {
     "description": "FIre Alarm: Crew Bilge Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10071",
     "operator": ">",
     "condition": "0",
@@ -5962,7 +5962,7 @@
   "597": {
     "description": "Disabled/Faulty device Consillium: Crew Bilge Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10072",
     "operator": ">",
     "condition": "0",
@@ -5972,7 +5972,7 @@
   "598": {
     "description": "FIre Alarm: Suitcase Store Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10073",
     "operator": ">",
     "condition": "0",
@@ -5982,7 +5982,7 @@
   "599": {
     "description": "Disabled/Faulty device Consillium: Suitcase Store Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10074",
     "operator": ">",
     "condition": "0",
@@ -5992,7 +5992,7 @@
   "600": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew messroom",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10075",
     "operator": ">",
     "condition": "0",
@@ -6002,7 +6002,7 @@
   "601": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew messroom",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10076",
     "operator": ">",
     "condition": "0",
@@ -6012,7 +6012,7 @@
   "602": {
     "description": "Consillium Short Circuit Isolator NOT OK: Suitaces store forward",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10077",
     "operator": ">",
     "condition": "0",
@@ -6022,7 +6022,7 @@
   "603": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Suitaces store forward",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10078",
     "operator": ">",
     "condition": "0",
@@ -6032,7 +6032,7 @@
   "604": {
     "description": "Consillium Short Circuit Isolator NOT OK: Guest Cabin Stbd Fwd N 2",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10079",
     "operator": ">",
     "condition": "0",
@@ -6042,7 +6042,7 @@
   "605": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Guest Cabin Stbd Fwd N 2",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10080",
     "operator": ">",
     "condition": "0",
@@ -6052,7 +6052,7 @@
   "606": {
     "description": "Consillium Short Circuit Isolator NOT OK: Guest Corridor",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10081",
     "operator": ">",
     "condition": "0",
@@ -6062,7 +6062,7 @@
   "607": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Guest Corridor",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10082",
     "operator": ">",
     "condition": "0",
@@ -6072,7 +6072,7 @@
   "608": {
     "description": "Consillium Short Circuit Isolator NOT OK: Guest Cabin Stbd Mid N 4",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10083",
     "operator": ">",
     "condition": "0",
@@ -6082,7 +6082,7 @@
   "609": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Guest Cabin Stbd Mid N 4",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10084",
     "operator": ">",
     "condition": "0",
@@ -6092,7 +6092,7 @@
   "610": {
     "description": "Consillium Short Circuit Isolator NOT OK: Bathroom Store",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10085",
     "operator": ">",
     "condition": "0",
@@ -6102,7 +6102,7 @@
   "611": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Bathroom Store",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10086",
     "operator": ">",
     "condition": "0",
@@ -6112,7 +6112,7 @@
   "612": {
     "description": "Consillium Short Circuit Isolator NOT OK: Guest Cabin Stbd Aft N 6",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10087",
     "operator": ">",
     "condition": "0",
@@ -6122,7 +6122,7 @@
   "613": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Guest Cabin Stbd Aft N 6",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10088",
     "operator": ">",
     "condition": "0",
@@ -6132,7 +6132,7 @@
   "614": {
     "description": "Consillium Short Circuit Isolator NOT OK: Suitcase Store Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10089",
     "operator": ">",
     "condition": "0",
@@ -6142,7 +6142,7 @@
   "615": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Suitcase Store Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10090",
     "operator": ">",
     "condition": "0",
@@ -6152,7 +6152,7 @@
   "616": {
     "description": "Consillium Short Circuit Isolator NOT OK: Steering gear compartment",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10091",
     "operator": ">",
     "condition": "0",
@@ -6162,7 +6162,7 @@
   "617": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Steering gear compartment",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10092",
     "operator": ">",
     "condition": "0",
@@ -6172,7 +6172,7 @@
   "618": {
     "description": "Consillium Short Circuit Isolator NOT OK: Lazerette Stbd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10093",
     "operator": ">",
     "condition": "0",
@@ -6182,7 +6182,7 @@
   "619": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Lazerette Stbd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10094",
     "operator": ">",
     "condition": "0",
@@ -6192,7 +6192,7 @@
   "620": {
     "description": "Consillium Short Circuit Isolator NOT OK: Lazerette Port",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10095",
     "operator": ">",
     "condition": "0",
@@ -6202,7 +6202,7 @@
   "621": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Lazerette Port",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10096",
     "operator": ">",
     "condition": "0",
@@ -6212,7 +6212,7 @@
   "622": {
     "description": "Consillium Short Circuit Isolator NOT OK: Guest Cabin Port Aft N 5",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10097",
     "operator": ">",
     "condition": "0",
@@ -6222,7 +6222,7 @@
   "623": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Guest Cabin Port Aft N 5",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10098",
     "operator": ">",
     "condition": "0",
@@ -6232,7 +6232,7 @@
   "624": {
     "description": "Consillium Short Circuit Isolator NOT OK: Guest Cabin Port Mid N 3",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10099",
     "operator": ">",
     "condition": "0",
@@ -6242,7 +6242,7 @@
   "625": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Guest Cabin Port Mid N 3",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10100",
     "operator": ">",
     "condition": "0",
@@ -6252,7 +6252,7 @@
   "626": {
     "description": "Consillium Short Circuit Isolator NOT OK: Guest Cabin Port Fwd N 1",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10101",
     "operator": ">",
     "condition": "0",
@@ -6262,7 +6262,7 @@
   "627": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Guest Cabin Port Fwd N 1",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10102",
     "operator": ">",
     "condition": "0",
@@ -6272,7 +6272,7 @@
   "628": {
     "description": "Consillium Short Circuit Isolator NOT OK: Laundry",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10103",
     "operator": ">",
     "condition": "0",
@@ -6282,7 +6282,7 @@
   "629": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Laundry",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10104",
     "operator": ">",
     "condition": "0",
@@ -6292,7 +6292,7 @@
   "630": {
     "description": "Consillium Short Circuit Isolator NOT OK: Engineers Cabin",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10105",
     "operator": ">",
     "condition": "0",
@@ -6302,7 +6302,7 @@
   "631": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Engineers Cabin",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10106",
     "operator": ">",
     "condition": "0",
@@ -6312,7 +6312,7 @@
   "632": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Cabin Port Aft N 4",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10107",
     "operator": ">",
     "condition": "0",
@@ -6322,7 +6322,7 @@
   "633": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Cabin Port Aft N 4",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10108",
     "operator": ">",
     "condition": "0",
@@ -6332,7 +6332,7 @@
   "634": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Cabin Port Mid N 2",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10109",
     "operator": ">",
     "condition": "0",
@@ -6342,7 +6342,7 @@
   "635": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Cabin Port Mid N 2",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10110",
     "operator": ">",
     "condition": "0",
@@ -6352,7 +6352,7 @@
   "636": {
     "description": "Consillium Short Circuit Isolator NOT OK: Forepeak",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10111",
     "operator": ">",
     "condition": "0",
@@ -6362,7 +6362,7 @@
   "637": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Forepeak",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10112",
     "operator": ">",
     "condition": "0",
@@ -6372,7 +6372,7 @@
   "638": {
     "description": "Consillium Short Circuit Isolator NOT OK: Spares Locker Fwd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10113",
     "operator": ">",
     "condition": "0",
@@ -6382,7 +6382,7 @@
   "639": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Spares Locker Fwd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10114",
     "operator": ">",
     "condition": "0",
@@ -6392,7 +6392,7 @@
   "640": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Cabin Fwd N 1",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10115",
     "operator": ">",
     "condition": "0",
@@ -6402,7 +6402,7 @@
   "641": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Cabin Fwd N 1",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10116",
     "operator": ">",
     "condition": "0",
@@ -6412,7 +6412,7 @@
   "642": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Passage Forward",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10117",
     "operator": ">",
     "condition": "0",
@@ -6422,7 +6422,7 @@
   "643": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Passage Forward",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10118",
     "operator": ">",
     "condition": "0",
@@ -6432,7 +6432,7 @@
   "644": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Cabin Stbd Mid N 3",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10119",
     "operator": ">",
     "condition": "0",
@@ -6442,7 +6442,7 @@
   "645": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Cabin Stbd Mid N 3",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10120",
     "operator": ">",
     "condition": "0",
@@ -6452,7 +6452,7 @@
   "646": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Cabin Stbd Aft N 5",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10121",
     "operator": ">",
     "condition": "0",
@@ -6462,7 +6462,7 @@
   "647": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Cabin Stbd Aft N 5",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10122",
     "operator": ">",
     "condition": "0",
@@ -6472,7 +6472,7 @@
   "648": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Corridor Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10123",
     "operator": ">",
     "condition": "0",
@@ -6482,7 +6482,7 @@
   "649": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Corridor Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10124",
     "operator": ">",
     "condition": "0",
@@ -6492,7 +6492,7 @@
   "650": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Bilge Forward",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10125",
     "operator": ">",
     "condition": "0",
@@ -6502,7 +6502,7 @@
   "651": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Bilge Forward",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10126",
     "operator": ">",
     "condition": "0",
@@ -6512,7 +6512,7 @@
   "652": {
     "description": "FIRE SCI STAT Crew Bilge Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10127",
     "operator": ">",
     "condition": "0",
@@ -6522,7 +6522,7 @@
   "653": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Bilge Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10128",
     "operator": ">",
     "condition": "0",
@@ -6532,7 +6532,7 @@
   "654": {
     "description": "FIre Alarm: MCP Lazzarette",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10129",
     "operator": ">",
     "condition": "0",
@@ -6542,7 +6542,7 @@
   "655": {
     "description": "FIRE MCP DISA FAULT Lazzarette",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10130",
     "operator": ">",
     "condition": "0",
@@ -6552,7 +6552,7 @@
   "656": {
     "description": "FIre Alarm: MCP Crew Corridor Forward",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10131",
     "operator": ">",
     "condition": "0",
@@ -6562,7 +6562,7 @@
   "657": {
     "description": "FIRE MCP DISA FAULT Crew Corridor Forward",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10132",
     "operator": ">",
     "condition": "0",
@@ -6572,7 +6572,7 @@
   "658": {
     "description": "FIre Alarm: MCP Suitcase Store Fwd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10133",
     "operator": ">",
     "condition": "0",
@@ -6582,7 +6582,7 @@
   "659": {
     "description": "FIRE MCP DISA FAULT Suitcase Store Fwd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10134",
     "operator": ">",
     "condition": "0",
@@ -6592,7 +6592,7 @@
   "660": {
     "description": "FIre Alarm: MCP Crew corridor by stairs",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10135",
     "operator": ">",
     "condition": "0",
@@ -6602,7 +6602,7 @@
   "661": {
     "description": "FIRE MCP DISA FAULT Crew corridor by stairs",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10136",
     "operator": ">",
     "condition": "0",
@@ -6612,7 +6612,7 @@
   "662": {
     "description": "FIRE MCP UNIT Wheelhouse Stbd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10137",
     "operator": ">",
     "condition": "0",
@@ -6622,7 +6622,7 @@
   "663": {
     "description": "FIRE MCP DISA FAULT Wheelhouse Stbd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10138",
     "operator": ">",
     "condition": "0",
@@ -6632,7 +6632,7 @@
   "664": {
     "description": "FIRE MCP UNIT Wheelhouse Port",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10139",
     "operator": ">",
     "condition": "0",
@@ -6642,7 +6642,7 @@
   "665": {
     "description": "FIRE MCP DISA FAULT Wheelhouse Port",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10140",
     "operator": ">",
     "condition": "0",
@@ -6652,7 +6652,7 @@
   "666": {
     "description": "FIRE MCP UNIT Crew Stair",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10141",
     "operator": ">",
     "condition": "0",
@@ -6662,7 +6662,7 @@
   "667": {
     "description": "FIRE MCP DISA FAULT Crew Stair",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10142",
     "operator": ">",
     "condition": "0",
@@ -6672,7 +6672,7 @@
   "668": {
     "description": "FIre Alarm: Wheelhouse console",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10143",
     "operator": ">",
     "condition": "0",
@@ -6682,7 +6682,7 @@
   "669": {
     "description": "Disabled/Faulty device Consillium: Wheelhouse console",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10144",
     "operator": ">",
     "condition": "0",
@@ -6692,7 +6692,7 @@
   "670": {
     "description": "FIre Alarm: Wheelhouse",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10145",
     "operator": ">",
     "condition": "0",
@@ -6702,7 +6702,7 @@
   "671": {
     "description": "Disabled/Faulty device Consillium: Wheelhouse",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10146",
     "operator": ">",
     "condition": "0",
@@ -6712,7 +6712,7 @@
   "672": {
     "description": "FIre Alarm: Captains Cabin",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10147",
     "operator": ">",
     "condition": "0",
@@ -6722,7 +6722,7 @@
   "673": {
     "description": "Disabled/Faulty device Consillium: Captains Cabin",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10148",
     "operator": ">",
     "condition": "0",
@@ -6732,7 +6732,7 @@
   "674": {
     "description": "FIre Alarm: Sky Lounge",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10149",
     "operator": ">",
     "condition": "0",
@@ -6742,7 +6742,7 @@
   "675": {
     "description": "Disabled/Faulty device Consillium: Sky Lounge",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10150",
     "operator": ">",
     "condition": "0",
@@ -6752,7 +6752,7 @@
   "676": {
     "description": "FIre Alarm: Upper Guess Stair Lobby",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10151",
     "operator": ">",
     "condition": "0",
@@ -6762,7 +6762,7 @@
   "677": {
     "description": "Disabled/Faulty device Consillium: Upper Guess Stair Lobby",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10152",
     "operator": ">",
     "condition": "0",
@@ -6772,7 +6772,7 @@
   "678": {
     "description": "FIre Alarm: Upper Day Head",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10153",
     "operator": ">",
     "condition": "0",
@@ -6782,7 +6782,7 @@
   "679": {
     "description": "Disabled/Faulty device Consillium: Upper Day Head",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10154",
     "operator": ">",
     "condition": "0",
@@ -6792,7 +6792,7 @@
   "680": {
     "description": "FIre Alarm: Chart and Radio Room",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10155",
     "operator": ">",
     "condition": "0",
@@ -6802,7 +6802,7 @@
   "681": {
     "description": "Disabled/Faulty device Consillium: Chart and Radio Room",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10156",
     "operator": ">",
     "condition": "0",
@@ -6812,7 +6812,7 @@
   "682": {
     "description": "FIre Alarm: Owners Stateroom",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10157",
     "operator": ">",
     "condition": "0",
@@ -6822,7 +6822,7 @@
   "683": {
     "description": "Disabled/Faulty device Consillium: Owners Stateroom",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10158",
     "operator": ">",
     "condition": "0",
@@ -6832,7 +6832,7 @@
   "684": {
     "description": "FIre Alarm: VIP Guest Stateroom",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10159",
     "operator": ">",
     "condition": "0",
@@ -6842,7 +6842,7 @@
   "685": {
     "description": "Disabled/Faulty device Consillium: VIP Guest Stateroom",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10160",
     "operator": ">",
     "condition": "0",
@@ -6852,7 +6852,7 @@
   "686": {
     "description": "FIre Alarm: Galley",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10161",
     "operator": ">",
     "condition": "0",
@@ -6862,7 +6862,7 @@
   "687": {
     "description": "Disabled/Faulty device Consillium: Galley",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10162",
     "operator": ">",
     "condition": "0",
@@ -6872,7 +6872,7 @@
   "688": {
     "description": "FIre Alarm: Crew Stair",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10163",
     "operator": ">",
     "condition": "0",
@@ -6882,7 +6882,7 @@
   "689": {
     "description": "Disabled/Faulty device Consillium: Crew Stair",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10164",
     "operator": ">",
     "condition": "0",
@@ -6892,7 +6892,7 @@
   "690": {
     "description": "FIre Alarm: Pantry",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10165",
     "operator": ">",
     "condition": "0",
@@ -6902,7 +6902,7 @@
   "691": {
     "description": "Disabled/Faulty device Consillium: Pantry",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10166",
     "operator": ">",
     "condition": "0",
@@ -6912,7 +6912,7 @@
   "692": {
     "description": "FIre Alarm: Main Lounge Forward",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10167",
     "operator": ">",
     "condition": "0",
@@ -6922,7 +6922,7 @@
   "693": {
     "description": "Disabled/Faulty device Consillium: Main Lounge Forward",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10168",
     "operator": ">",
     "condition": "0",
@@ -6932,7 +6932,7 @@
   "694": {
     "description": "FIre Alarm: Main Lounge Centre",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10169",
     "operator": ">",
     "condition": "0",
@@ -6942,7 +6942,7 @@
   "695": {
     "description": "Disabled/Faulty device Consillium: Main Lounge Centre",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10170",
     "operator": ">",
     "condition": "0",
@@ -6952,7 +6952,7 @@
   "696": {
     "description": "FIre Alarm: Main Lounge Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10171",
     "operator": ">",
     "condition": "0",
@@ -6962,7 +6962,7 @@
   "697": {
     "description": "Disabled/Faulty device Consillium: Main Lounge Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10172",
     "operator": ">",
     "condition": "0",
@@ -6972,7 +6972,7 @@
   "698": {
     "description": "FIre Alarm: Lower Dayhead",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10173",
     "operator": ">",
     "condition": "0",
@@ -6982,7 +6982,7 @@
   "699": {
     "description": "Disabled/Faulty device Consillium: Lower Dayhead",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10174",
     "operator": ">",
     "condition": "0",
@@ -6992,7 +6992,7 @@
   "700": {
     "description": "FIre Alarm: Lower Guest Stair Lobby",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10175",
     "operator": ">",
     "condition": "0",
@@ -7002,7 +7002,7 @@
   "701": {
     "description": "Disabled/Faulty device Consillium: Lower Guest Stair Lobby",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10176",
     "operator": ">",
     "condition": "0",
@@ -7012,7 +7012,7 @@
   "702": {
     "description": "FIre Alarm: Master VIP Corridor",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10177",
     "operator": ">",
     "condition": "0",
@@ -7022,7 +7022,7 @@
   "703": {
     "description": "Disabled/Faulty device Consillium: Master VIP Corridor",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10178",
     "operator": ">",
     "condition": "0",
@@ -7032,7 +7032,7 @@
   "704": {
     "description": "Consillium Short Circuit Isolator NOT OK: Wheelhouse console",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10179",
     "operator": ">",
     "condition": "0",
@@ -7042,7 +7042,7 @@
   "705": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Wheelhouse console",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10180",
     "operator": ">",
     "condition": "0",
@@ -7052,7 +7052,7 @@
   "706": {
     "description": "Consillium Short Circuit Isolator NOT OK: Wheelhouse",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10181",
     "operator": ">",
     "condition": "0",
@@ -7062,7 +7062,7 @@
   "707": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Wheelhouse",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10182",
     "operator": ">",
     "condition": "0",
@@ -7072,7 +7072,7 @@
   "708": {
     "description": "Consillium Short Circuit Isolator NOT OK: Captains Cabin",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10183",
     "operator": ">",
     "condition": "0",
@@ -7082,7 +7082,7 @@
   "709": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Captains Cabin",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10184",
     "operator": ">",
     "condition": "0",
@@ -7092,7 +7092,7 @@
   "710": {
     "description": "Consillium Short Circuit Isolator NOT OK: Sky Lounge",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10185",
     "operator": ">",
     "condition": "0",
@@ -7102,7 +7102,7 @@
   "711": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Sky Lounge",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10186",
     "operator": ">",
     "condition": "0",
@@ -7112,7 +7112,7 @@
   "712": {
     "description": "Consillium Short Circuit Isolator NOT OK: Upper Guest Stair Lobby",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10187",
     "operator": ">",
     "condition": "0",
@@ -7122,7 +7122,7 @@
   "713": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Upper Guest Stair Lobby",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10188",
     "operator": ">",
     "condition": "0",
@@ -7132,7 +7132,7 @@
   "714": {
     "description": "Consillium Short Circuit Isolator NOT OK: Upper Dayhead",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10189",
     "operator": ">",
     "condition": "0",
@@ -7142,7 +7142,7 @@
   "715": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Upper Dayhead",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10190",
     "operator": ">",
     "condition": "0",
@@ -7152,7 +7152,7 @@
   "716": {
     "description": "Consillium Short Circuit Isolator NOT OK: Chart and Radio Room",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10191",
     "operator": ">",
     "condition": "0",
@@ -7162,7 +7162,7 @@
   "717": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Chart and Radio Room",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10192",
     "operator": ">",
     "condition": "0",
@@ -7172,7 +7172,7 @@
   "718": {
     "description": "Consillium Short Circuit Isolator NOT OK: Owners Stateroom",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10193",
     "operator": ">",
     "condition": "0",
@@ -7182,7 +7182,7 @@
   "719": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Owners Stateroom",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10194",
     "operator": ">",
     "condition": "0",
@@ -7192,7 +7192,7 @@
   "720": {
     "description": "Consillium Short Circuit Isolator NOT OK: VIP Guest Stateroom",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10195",
     "operator": ">",
     "condition": "0",
@@ -7202,7 +7202,7 @@
   "721": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: VIP Guest Stateroom",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10196",
     "operator": ">",
     "condition": "0",
@@ -7212,7 +7212,7 @@
   "722": {
     "description": "Consillium Short Circuit Isolator NOT OK: Galley",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10197",
     "operator": ">",
     "condition": "0",
@@ -7222,7 +7222,7 @@
   "723": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Galley",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10198",
     "operator": ">",
     "condition": "0",
@@ -7232,7 +7232,7 @@
   "724": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Stair",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10199",
     "operator": ">",
     "condition": "0",
@@ -7242,7 +7242,7 @@
   "725": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Stair",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10200",
     "operator": ">",
     "condition": "0",
@@ -7252,7 +7252,7 @@
   "726": {
     "description": "Consillium Short Circuit Isolator NOT OK: Pantry",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10201",
     "operator": ">",
     "condition": "0",
@@ -7262,7 +7262,7 @@
   "727": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Pantry",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10202",
     "operator": ">",
     "condition": "0",
@@ -7272,7 +7272,7 @@
   "728": {
     "description": "Consillium Short Circuit Isolator NOT OK: Main Lounge Forward",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10203",
     "operator": ">",
     "condition": "0",
@@ -7282,7 +7282,7 @@
   "729": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Main Lounge Forward",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10204",
     "operator": ">",
     "condition": "0",
@@ -7292,7 +7292,7 @@
   "730": {
     "description": "Consillium Short Circuit Isolator NOT OK: Main Lounge Centre",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10205",
     "operator": ">",
     "condition": "0",
@@ -7302,7 +7302,7 @@
   "731": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Main Lounge Centre",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10206",
     "operator": ">",
     "condition": "0",
@@ -7312,7 +7312,7 @@
   "732": {
     "description": "Consillium Short Circuit Isolator NOT OK: Main Lounge Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10207",
     "operator": ">",
     "condition": "0",
@@ -7322,7 +7322,7 @@
   "733": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Main Lounge Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10208",
     "operator": ">",
     "condition": "0",
@@ -7332,7 +7332,7 @@
   "734": {
     "description": "Consillium Short Circuit Isolator NOT OK: Lower Dayhead",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10209",
     "operator": ">",
     "condition": "0",
@@ -7342,7 +7342,7 @@
   "735": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Lower Dayhead",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10210",
     "operator": ">",
     "condition": "0",
@@ -7352,7 +7352,7 @@
   "736": {
     "description": "Consillium Short Circuit Isolator NOT OK: Lower Guest Stair Lobby",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10211",
     "operator": ">",
     "condition": "0",
@@ -7362,7 +7362,7 @@
   "737": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Lower Guest Stair Lobby",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10212",
     "operator": ">",
     "condition": "0",
@@ -7372,7 +7372,7 @@
   "738": {
     "description": "Consillium Short Circuit Isolator NOT OK: Master VIP Corridor",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10213",
     "operator": ">",
     "condition": "0",
@@ -7382,7 +7382,7 @@
   "739": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Master VIP Corridor",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10214",
     "operator": ">",
     "condition": "0",
@@ -7392,7 +7392,7 @@
   "740": {
     "description": "FIre Alarm: MCP Engine Room Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10215",
     "operator": ">",
     "condition": "0",
@@ -7402,7 +7402,7 @@
   "741": {
     "description": "FIRE MCP DISA FAULT Engine Room Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10216",
     "operator": ">",
     "condition": "0",
@@ -7412,7 +7412,7 @@
   "742": {
     "description": "FIre Alarm: Engine room timer",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10217",
     "operator": ">",
     "condition": "0",
@@ -7422,7 +7422,7 @@
   "743": {
     "description": "Disabled/Faulty device Consillium: Engine room timer",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10218",
     "operator": ">",
     "condition": "0",
@@ -7432,7 +7432,7 @@
   "744": {
     "description": "FIre Alarm: MCP Engine Room Port",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10219",
     "operator": ">",
     "condition": "0",
@@ -7442,7 +7442,7 @@
   "745": {
     "description": "FIRE MCP DISA FAULT Engine Room Port",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10220",
     "operator": ">",
     "condition": "0",
@@ -7452,7 +7452,7 @@
   "746": {
     "description": "FIre Alarm: Engine room port FWD",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10221",
     "operator": ">",
     "condition": "0",
@@ -7462,7 +7462,7 @@
   "747": {
     "description": "Disabled/Faulty device Consillium: Engine room port FWD",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10222",
     "operator": ">",
     "condition": "0",
@@ -7472,7 +7472,7 @@
   "748": {
     "description": "FIre Alarm: Engine room Stbd FWD",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10223",
     "operator": ">",
     "condition": "0",
@@ -7482,7 +7482,7 @@
   "749": {
     "description": "Disabled/Faulty device Consillium: Engine room Stbd FWD",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10224",
     "operator": ">",
     "condition": "0",
@@ -7492,7 +7492,7 @@
   "750": {
     "description": "FIre Alarm: Funnel",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10225",
     "operator": ">",
     "condition": "0",
@@ -7502,7 +7502,7 @@
   "751": {
     "description": "Disabled/Faulty device Consillium: Funnel",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10226",
     "operator": ">",
     "condition": "0",
@@ -7512,7 +7512,7 @@
   "752": {
     "description": "FIre Alarm: Jacuzzi",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10227",
     "operator": ">",
     "condition": "0",
@@ -7522,7 +7522,7 @@
   "753": {
     "description": "Disabled/Faulty device Consillium: Jacuzzi",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10228",
     "operator": ">",
     "condition": "0",
@@ -7532,7 +7532,7 @@
   "754": {
     "description": "FIre Alarm: Engine room Stbd Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10229",
     "operator": ">",
     "condition": "0",
@@ -7542,7 +7542,7 @@
   "755": {
     "description": "Disabled/Faulty device Consillium: Engine room Stbd Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10230",
     "operator": ">",
     "condition": "0",
@@ -7552,7 +7552,7 @@
   "756": {
     "description": "FIre Alarm: Engine room port Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10231",
     "operator": ">",
     "condition": "0",
@@ -7562,7 +7562,7 @@
   "757": {
     "description": "Disabled/Faulty device Consillium: Engine room port Aft",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10232",
     "operator": ">",
     "condition": "0",
@@ -7572,7 +7572,7 @@
   "758": {
     "description": "FIre Alarm: Engine RM Office",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10233",
     "operator": ">",
     "condition": "0",
@@ -7582,7 +7582,7 @@
   "759": {
     "description": "Disabled/Faulty device Consillium: Engine RM Office",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10234",
     "operator": ">",
     "condition": "0",
@@ -7592,7 +7592,7 @@
   "760": {
     "description": "FIre Alarm: PORT GENERATOR",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10235",
     "operator": ">",
     "condition": "0",
@@ -7602,7 +7602,7 @@
   "761": {
     "description": "Disabled/Faulty device Consillium: PORT GENERATOR",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10236",
     "operator": ">",
     "condition": "0",
@@ -7612,7 +7612,7 @@
   "762": {
     "description": "FIre Alarm: STARBOARD GENERATOR",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10237",
     "operator": ">",
     "condition": "0",
@@ -7622,7 +7622,7 @@
   "763": {
     "description": "Disabled/Faulty device Consillium: STARBOARD GENERATOR",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10238",
     "operator": ">",
     "condition": "0",
@@ -7632,7 +7632,7 @@
   "764": {
     "description": "FIre Alarm: MCP Engine RM Office",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10239",
     "operator": ">",
     "condition": "0",
@@ -7642,7 +7642,7 @@
   "765": {
     "description": "FIRE MCP DISA FAULT Engine RM Office",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10240",
     "operator": ">",
     "condition": "0",
@@ -7652,7 +7652,7 @@
   "766": {
     "description": "Consillium Short Circuit Isolator NOT OK: Engine RM Office",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10241",
     "operator": ">",
     "condition": "0",
@@ -7662,7 +7662,7 @@
   "767": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Engine RM Office",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10242",
     "operator": ">",
     "condition": "0",
@@ -7672,7 +7672,7 @@
   "768": {
     "description": "Consillium Short Circuit Isolator NOT OK: PORT GENERATOR",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10243",
     "operator": ">",
     "condition": "0",
@@ -7682,7 +7682,7 @@
   "769": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: PORT GENERATOR",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10244",
     "operator": ">",
     "condition": "0",
@@ -7692,7 +7692,7 @@
   "770": {
     "description": "Consillium Short Circuit Isolator NOT OK: STARBOARD GENERATOR",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10245",
     "operator": ">",
     "condition": "0",
@@ -7702,7 +7702,7 @@
   "771": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: STARBOARD GENERATOR",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10246",
     "operator": ">",
     "condition": "0",
@@ -7712,7 +7712,7 @@
   "772": {
     "description": "Consillium Short Circuit Isolator NOT OK: Engine room port FWD",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10247",
     "operator": ">",
     "condition": "0",
@@ -7722,7 +7722,7 @@
   "773": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Engine room port FWD",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10248",
     "operator": ">",
     "condition": "0",
@@ -7732,7 +7732,7 @@
   "774": {
     "description": "Consillium Short Circuit Isolator NOT OK: Engine room stbd Fwd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10249",
     "operator": ">",
     "condition": "0",
@@ -7742,7 +7742,7 @@
   "775": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Engine room stbd Fwd",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10250",
     "operator": ">",
     "condition": "0",
@@ -7752,7 +7752,7 @@
   "776": {
     "description": "Consillium Short Circuit Isolator NOT OK: Funnel",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10251",
     "operator": ">",
     "condition": "0",
@@ -7762,7 +7762,7 @@
   "777": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Funnel",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10252",
     "operator": ">",
     "condition": "0",
@@ -7772,7 +7772,7 @@
   "778": {
     "description": "Consillium Short Circuit Isolator NOT OK: Jacuzzi",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10253",
     "operator": ">",
     "condition": "0",
@@ -7782,7 +7782,7 @@
   "779": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Jacuzzi",
     "group": "Fire System",
-    "type": "",
+    "type": "Alarm",
     "signalId": "10254",
     "operator": ">",
     "condition": "0",
