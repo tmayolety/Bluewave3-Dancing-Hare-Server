@@ -867,11 +867,16 @@ class AlarmMonitor:
             return
 
         imported = 0
+        skipped = 0
         for alarm_id, cfg in self.alarms_config.items():
             cfg = cfg or {}
+            raw_description = str(cfg.get("description") or "").strip()
+            if raw_description.lower() == "spare":
+                skipped += 1
+                continue
             success = self.db.insert_alarm_catalog(
                 alarm_id=str(alarm_id),
-                description=cfg.get("description") or f"Alarm {alarm_id}",
+                description=raw_description or f"Alarm {alarm_id}",
                 group_name=cfg.get("group"),
                 type=cfg.get("type"),
                 signal_id=cfg.get("signalId"),
@@ -882,6 +887,8 @@ class AlarmMonitor:
                 imported += 1
 
         logger.info(f"✅ Catálogo de alarmas cargado: {imported} alarmas")
+        if skipped > 0:
+            logger.info(f"↪ {skipped} alarmas omitidas por description='Spare'")
 
     def _ensure_plc_connection_alarm_catalog(self):
         """Asegura que la alarma de conexión PLC exista en el catálogo."""
@@ -953,6 +960,16 @@ class AlarmMonitor:
 
         logger.info(f"✅ Catálogo de eventos cargado: {imported} eventos")
     
+    def _is_spare_alarm(self, alarm_id) -> bool:
+        """Determina si una alarma debe omitirse por description='Spare'."""
+        cfg = self.alarms_config.get(alarm_id)
+        if cfg is None:
+            cfg = self.alarms_config.get(str(alarm_id))
+        if not cfg:
+            return False
+        description = str(cfg.get("description") or "").strip()
+        return description.lower() == "spare"
+    
     async def process_alarm_update(self, alarms: Dict[str, int]):
         """
         Procesa una actualización de alarmas desde el PLC.
@@ -964,6 +981,11 @@ class AlarmMonitor:
         
         for alarm_id, new_state in alarms.items():
             try:
+                if self._is_spare_alarm(alarm_id):
+                    # Mantener cache sincronizado pero no guardar en histórico
+                    self.last_alarm_states[alarm_id] = new_state
+                    continue
+
                 # Obtener el estado anterior desde el cache
                 previous_state = self.last_alarm_states.get(alarm_id)
                 

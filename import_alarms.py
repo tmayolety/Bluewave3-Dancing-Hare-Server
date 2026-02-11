@@ -31,13 +31,18 @@ def import_alarms_from_json(json_path: str = "alarms.json", db_path: str = None)
         db = Database(db_path)
         
         imported_count = 0
+        skipped_count = 0
         error_count = 0
         
         for alarm_id, alarm_info in alarms_data.items():
             try:
+                description = str(alarm_info.get("description", "") or "").strip()
+                if description.lower() == "spare":
+                    skipped_count += 1
+                    continue
                 success = db.insert_alarm_catalog(
                     alarm_id=alarm_id,
-                    description=alarm_info.get("description", ""),
+                    description=description,
                     group_name=alarm_info.get("group", None),
                     type=alarm_info.get("type", None),
                     signal_id=alarm_info.get("signalId", None),
@@ -61,6 +66,8 @@ def import_alarms_from_json(json_path: str = "alarms.json", db_path: str = None)
         
         logger.info(f"✅ Importación completada:")
         logger.info(f"   ✓ {imported_count} alarmas importadas correctamente")
+        if skipped_count > 0:
+            logger.info(f"   ↪ {skipped_count} alarmas omitidas por description='Spare'")
         if error_count > 0:
             logger.warning(f"   ⚠ {error_count} alarmas con errores")
         
