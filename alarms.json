@@ -6,8 +6,7 @@
     "signalId": "41",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "2": {
     "description": "Earth Fault Warning",
@@ -16,8 +15,7 @@
     "signalId": "42",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "3": {
     "description": "Earth Fault Alarm",
@@ -26,8 +24,7 @@
     "signalId": "43",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "4": {
     "description": "DEIF PS Gen Alarm",
@@ -36,8 +33,7 @@
     "signalId": "44",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "5": {
     "description": "DEIF SB Gen Alarm",
@@ -46,8 +42,7 @@
     "signalId": "45",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "6": {
     "description": "Fridge & Freezer General Alarm",
@@ -56,8 +51,7 @@
     "signalId": "46",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "7": {
     "description": "ER Fwd Water Tight Door Opened & SOG > 3 Kn",
@@ -66,8 +60,7 @@
     "signalId": "47",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "8": {
     "description": "Oily Water Separator Collective Alarm",
@@ -76,8 +69,7 @@
     "signalId": "50",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "9": {
     "description": "Hamman Sewage Common Alarm",
@@ -86,8 +78,7 @@
     "signalId": "52",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "10": {
     "description": "Hamman Sewage Warning",
@@ -96,8 +87,7 @@
     "signalId": "53",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "11": {
     "description": "Vacuum Sewage System Pump Fault Trip",
@@ -106,8 +96,7 @@
     "signalId": "55",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "12": {
     "description": "Vacuum Sewage System Continuous Running Of Pumps",
@@ -116,8 +105,7 @@
     "signalId": "56",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "13": {
     "description": "Door Engine Room Deck Entrance & SOG > 3 Kn",
@@ -126,8 +114,7 @@
     "signalId": "59",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "14": {
     "description": "FUSE A1+ Blown DAU A",
@@ -136,8 +123,7 @@
     "signalId": "60",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "15": {
     "description": "Sea Water PS Generator Flow Switch",
@@ -146,8 +132,7 @@
     "signalId": "319",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "16": {
     "description": "PS Generator Oil Level  Switch",
@@ -156,8 +141,7 @@
     "signalId": "62",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "17": {
     "description": "Sea Water SB Generator Flow Switch",
@@ -166,8 +150,7 @@
     "signalId": "371",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "18": {
     "description": "SB Generator Oil Level Switch",
@@ -176,8 +159,7 @@
     "signalId": "64",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "19": {
     "description": "Stabiliser Low Oil Alarm",
@@ -186,8 +168,7 @@
     "signalId": "68",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "20": {
     "description": "Stabiliser High Temperature Alarm",
@@ -196,8 +177,7 @@
     "signalId": "69",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "21": {
     "description": "Air Conditioning Compressor Fault 1",
@@ -206,8 +186,7 @@
     "signalId": "78",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "22": {
     "description": "Air Conditioning Compressor Fault 2",
@@ -216,8 +195,7 @@
     "signalId": "79",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "23": {
     "description": "Air Conditioning Compressor Fault 3",
@@ -226,8 +204,7 @@
     "signalId": "80",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "24": {
     "description": "Air Conditioning Compressor Fault 4",
@@ -236,8 +213,7 @@
     "signalId": "81",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "25": {
     "description": "Sea Water Flow Low",
@@ -246,8 +222,7 @@
     "signalId": "82",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "26": {
     "description": "Chilled Water Flow Low",
@@ -256,8 +231,7 @@
     "signalId": "84",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "27": {
     "description": "PS Generator High Engine Temperature",
@@ -266,8 +240,7 @@
     "signalId": "85",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "28": {
     "description": "PS Generator Oil Pressure Alarm",
@@ -276,8 +249,7 @@
     "signalId": "86",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "29": {
     "description": "PS Generator Fuel Line Leak",
@@ -286,8 +258,7 @@
     "signalId": "87",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "30": {
     "description": "PS Generator Coolant Pressure",
@@ -296,8 +267,7 @@
     "signalId": "88",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "31": {
     "description": "PS Generator High Oil Temperature",
@@ -306,8 +276,7 @@
     "signalId": "89",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "32": {
     "description": "PS Generator Coolant Level Low",
@@ -316,8 +285,7 @@
     "signalId": "90",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "33": {
     "description": "SB Generator High Engine Temperature",
@@ -326,8 +294,7 @@
     "signalId": "91",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "34": {
     "description": "SB Generator Oil Pressure Alarm",
@@ -336,8 +303,7 @@
     "signalId": "92",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "35": {
     "description": "SB Generator Fuel Line Leak",
@@ -346,8 +312,7 @@
     "signalId": "93",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "36": {
     "description": "SB Generator Coolant Pressure",
@@ -356,8 +321,7 @@
     "signalId": "94",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "37": {
     "description": "SB Generator High Oil Temperature",
@@ -366,8 +330,7 @@
     "signalId": "95",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "38": {
     "description": "SB Generator Coolant Level Low",
@@ -376,8 +339,7 @@
     "signalId": "96",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "39": {
     "description": "FUSE A2+ Blown DAU A",
@@ -386,8 +348,7 @@
     "signalId": "100",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "40": {
     "description": "DAUA Main Supply Lost",
@@ -396,8 +357,7 @@
     "signalId": "118",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "41": {
     "description": "DAUA Emergency Supply Lost",
@@ -406,8 +366,7 @@
     "signalId": "119",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "42": {
     "description": "FUSE A3+ Blown DAU A",
@@ -416,8 +375,7 @@
     "signalId": "120",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "43": {
     "description": "House Battery Voltage High High Voltage",
@@ -426,8 +384,7 @@
     "signalId": "169",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "44": {
     "description": "House Battery Voltage High Voltage",
@@ -436,8 +393,7 @@
     "signalId": "169",
     "operator": ">",
     "condition": "H",
-    "delay": "1000",
-    "inhibit": "1"
+    "delay": "1000"
   },
   "45": {
     "description": "House Battery Voltage Low Voltage",
@@ -446,8 +402,7 @@
     "signalId": "169",
     "operator": "<",
     "condition": "L",
-    "delay": "5000",
-    "inhibit": "1"
+    "delay": "5000"
   },
   "46": {
     "description": "House Battery Voltage Low Low Voltage",
@@ -456,8 +411,7 @@
     "signalId": "169",
     "operator": "<",
     "condition": "LL",
-    "delay": "1000",
-    "inhibit": "1"
+    "delay": "1000"
   },
   "47": {
     "description": "Temperature PLC Cabinet High High",
@@ -466,8 +420,7 @@
     "signalId": "177",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "48": {
     "description": "Temperature PLC Cabinet High",
@@ -476,8 +429,7 @@
     "signalId": "177",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "49": {
     "description": "Temperature Central Cabinet High High",
@@ -486,8 +438,7 @@
     "signalId": "178",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "50": {
     "description": "Temperature Central Cabinet High",
@@ -496,8 +447,7 @@
     "signalId": "178",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "51": {
     "description": "Temperature AC Cabinet High High",
@@ -506,8 +456,7 @@
     "signalId": "179",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "52": {
     "description": "Temperature AC Cabinet High",
@@ -516,8 +465,7 @@
     "signalId": "179",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "53": {
     "description": "PS Shaft Oil Level",
@@ -526,8 +474,7 @@
     "signalId": "181",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "54": {
     "description": "PS Shaft Flow Alarm",
@@ -536,8 +483,7 @@
     "signalId": "182",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "55": {
     "description": "SB Shaft Oil Level",
@@ -546,8 +492,7 @@
     "signalId": "183",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "56": {
     "description": "SB Shaft Flow Alarm",
@@ -556,8 +501,7 @@
     "signalId": "184",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "57": {
     "description": "Purifier Tripped",
@@ -566,8 +510,7 @@
     "signalId": "185",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "58": {
     "description": "Water Maker Pre Alarm",
@@ -576,8 +519,7 @@
     "signalId": "187",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "59": {
     "description": "Water Maker General Shut Down Alarm",
@@ -586,8 +528,7 @@
     "signalId": "188",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "60": {
     "description": "ME PS Batteries Insulation Fault Feedback",
@@ -596,8 +537,7 @@
     "signalId": "191",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "61": {
     "description": "ME SB Batteries Insulation Fault Feedback",
@@ -606,8 +546,7 @@
     "signalId": "192",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "62": {
     "description": "Bilge Engine Room",
@@ -616,8 +555,7 @@
     "signalId": "193",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "63": {
     "description": "Bilge Engine Room High High",
@@ -626,8 +564,7 @@
     "signalId": "194",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "64": {
     "description": "Engine Room Aft Water Tight Door and NMEA_SOG > 3 Kn",
@@ -636,8 +573,7 @@
     "signalId": "195",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "65": {
     "description": "Engine Room Aft Water Tight Door",
@@ -646,8 +582,7 @@
     "signalId": "195",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "66": {
     "description": "PS Generator Batteries Insulation Feedback",
@@ -656,8 +591,7 @@
     "signalId": "196",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "67": {
     "description": "SB Generator Batteries Insulation Feedback",
@@ -666,8 +600,7 @@
     "signalId": "197",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "68": {
     "description": "DAU3 Main Supply Lost",
@@ -676,8 +609,7 @@
     "signalId": "198",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "69": {
     "description": "DAU3 Emergency Supply Lost",
@@ -686,8 +618,7 @@
     "signalId": "199",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "70": {
     "description": "FUSE A1+ Blown DAU 3",
@@ -696,8 +627,7 @@
     "signalId": "200",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "71": {
     "description": "ME PS Batteries Voltage High High",
@@ -706,8 +636,7 @@
     "signalId": "201",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "72": {
     "description": "ME PS Batteries Voltage High",
@@ -716,8 +645,7 @@
     "signalId": "201",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "73": {
     "description": "ME PS Batteries Voltage Low",
@@ -726,8 +654,7 @@
     "signalId": "201",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "74": {
     "description": "ME PS Batteries Voltage Low Low",
@@ -736,8 +663,7 @@
     "signalId": "201",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "75": {
     "description": "ME SB Batteries Voltage High High",
@@ -746,8 +672,7 @@
     "signalId": "202",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "76": {
     "description": "ME SB Batteries Voltage High",
@@ -756,8 +681,7 @@
     "signalId": "202",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "77": {
     "description": "ME SB Batteries Voltage Low",
@@ -766,8 +690,7 @@
     "signalId": "202",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "78": {
     "description": "ME SB Batteries Voltage Low Low",
@@ -776,8 +699,7 @@
     "signalId": "202",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "79": {
     "description": "PS Generator Batteries Voltage High High",
@@ -786,8 +708,7 @@
     "signalId": "203",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "80": {
     "description": "PS Generator Batteries Voltage High",
@@ -796,8 +717,7 @@
     "signalId": "203",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "81": {
     "description": "PS Generator Batteries Voltage Low",
@@ -806,8 +726,7 @@
     "signalId": "203",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "82": {
     "description": "PS Generator Batteries Voltage Low Low",
@@ -816,8 +735,7 @@
     "signalId": "203",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "83": {
     "description": "SB Generator Batteries Voltage High High",
@@ -826,8 +744,7 @@
     "signalId": "204",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "84": {
     "description": "SB Generator Batteries Voltage High",
@@ -836,8 +753,7 @@
     "signalId": "204",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "85": {
     "description": "SB Generator Batteries Voltage Low",
@@ -846,8 +762,7 @@
     "signalId": "204",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "86": {
     "description": "SB Generator Batteries Voltage Low Low",
@@ -856,8 +771,7 @@
     "signalId": "204",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "87": {
     "description": "Tank Fuel #8 High High",
@@ -866,8 +780,7 @@
     "signalId": "205",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "88": {
     "description": "Tank Fuel #8 High",
@@ -876,8 +789,7 @@
     "signalId": "205",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "89": {
     "description": "Tank PS Day High High",
@@ -886,8 +798,7 @@
     "signalId": "206",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "90": {
     "description": "Tank PS Day High",
@@ -896,8 +807,7 @@
     "signalId": "206",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "91": {
     "description": "Tank PS Day Low",
@@ -906,8 +816,7 @@
     "signalId": "206",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "92": {
     "description": "Tank PS Day Low Low",
@@ -916,8 +825,7 @@
     "signalId": "206",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "93": {
     "description": "Tank SB Day High High",
@@ -926,8 +834,7 @@
     "signalId": "207",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "94": {
     "description": "Tank SB Day High",
@@ -936,8 +843,7 @@
     "signalId": "207",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "95": {
     "description": "Tank SB Day Low",
@@ -946,8 +852,7 @@
     "signalId": "207",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "96": {
     "description": "Tank SB Day Low Low",
@@ -956,8 +861,7 @@
     "signalId": "207",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "97": {
     "description": "Tank Black Water High High",
@@ -966,8 +870,7 @@
     "signalId": "458",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "98": {
     "description": "Tank Black Water High",
@@ -976,8 +879,7 @@
     "signalId": "458",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "99": {
     "description": "Spare",
@@ -986,8 +888,7 @@
     "signalId": "",
     "operator": "",
     "condition": "",
-    "delay": "",
-    "inhibit": "1"
+    "delay": ""
   },
   "100": {
     "description": "Spare",
@@ -996,8 +897,7 @@
     "signalId": "",
     "operator": "",
     "condition": "",
-    "delay": "",
-    "inhibit": "1"
+    "delay": ""
   },
   "101": {
     "description": "Tank Dirty Oil High High",
@@ -1006,8 +906,7 @@
     "signalId": "209",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "102": {
     "description": "Tank Dirty Oil High",
@@ -1016,8 +915,7 @@
     "signalId": "209",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "103": {
     "description": "Spare",
@@ -1026,8 +924,7 @@
     "signalId": "",
     "operator": "",
     "condition": "",
-    "delay": "",
-    "inhibit": "1"
+    "delay": ""
   },
   "104": {
     "description": "Spare",
@@ -1036,8 +933,7 @@
     "signalId": "",
     "operator": "",
     "condition": "",
-    "delay": "",
-    "inhibit": "1"
+    "delay": ""
   },
   "105": {
     "description": "Tank Clean Oil High High",
@@ -1046,8 +942,7 @@
     "signalId": "210",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "106": {
     "description": "Tank Clean Oil High",
@@ -1056,8 +951,7 @@
     "signalId": "210",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "107": {
     "description": "Tank Clean Oil Low",
@@ -1066,8 +960,7 @@
     "signalId": "210",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "108": {
     "description": "Tank Clean Oil Low Low",
@@ -1076,8 +969,7 @@
     "signalId": "210",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "109": {
     "description": "Engineer Room Temperature High High",
@@ -1086,8 +978,7 @@
     "signalId": "180",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "110": {
     "description": "Engineer Room Temperature High",
@@ -1096,8 +987,7 @@
     "signalId": "180",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "111": {
     "description": "PS Fwd Shaft Oil Temperature High High",
@@ -1106,8 +996,7 @@
     "signalId": "213",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "112": {
     "description": "PS Fwd Shaft Oil Temperature High",
@@ -1116,8 +1005,7 @@
     "signalId": "213",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "113": {
     "description": "SB Fwd Shaft Oil Temperature High High",
@@ -1126,8 +1014,7 @@
     "signalId": "214",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "114": {
     "description": "SB Fwd Shaft Oil Temperature High",
@@ -1136,8 +1023,7 @@
     "signalId": "214",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "115": {
     "description": "Calorifiers Temperature #1 High High",
@@ -1146,8 +1032,7 @@
     "signalId": "215",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "116": {
     "description": "Calorifiers Temperature #1 High",
@@ -1156,8 +1041,7 @@
     "signalId": "215",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "117": {
     "description": "Calorifiers Temperature #1 Low",
@@ -1166,8 +1050,7 @@
     "signalId": "215",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "118": {
     "description": "Calorifiers Temperature #1 Low Low",
@@ -1176,8 +1059,7 @@
     "signalId": "215",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "119": {
     "description": "Calorifiers Temperature #2 High High",
@@ -1186,8 +1068,7 @@
     "signalId": "216",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "120": {
     "description": "Calorifiers Temperature #2 High",
@@ -1196,8 +1077,7 @@
     "signalId": "216",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "121": {
     "description": "Calorifiers Temperature #2 Low",
@@ -1206,8 +1086,7 @@
     "signalId": "216",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "122": {
     "description": "Calorifiers Temperature #2 Low Low",
@@ -1216,8 +1095,7 @@
     "signalId": "216",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "123": {
     "description": "Calorifiers Temperature #3 High High",
@@ -1226,8 +1104,7 @@
     "signalId": "217",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "124": {
     "description": "Calorifiers Temperature #3 High",
@@ -1236,8 +1113,7 @@
     "signalId": "217",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "125": {
     "description": "Calorifiers Temperature #3 Low",
@@ -1246,8 +1122,7 @@
     "signalId": "217",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "126": {
     "description": "Calorifiers Temperature #3 Low Low",
@@ -1256,8 +1131,7 @@
     "signalId": "217",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "127": {
     "description": "Calorifiers Temperature #4 High High",
@@ -1266,8 +1140,7 @@
     "signalId": "218",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "128": {
     "description": "Calorifiers Temperature #4 High",
@@ -1276,8 +1149,7 @@
     "signalId": "218",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "129": {
     "description": "Calorifiers Temperature #4 Low",
@@ -1286,8 +1158,7 @@
     "signalId": "218",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "130": {
     "description": "Calorifiers Temperature #4 Low Low",
@@ -1296,8 +1167,7 @@
     "signalId": "218",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "131": {
     "description": "Steering Gear 1 Low Oil Level",
@@ -1306,8 +1176,7 @@
     "signalId": "225",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "132": {
     "description": "Steering Gear 1 High Filter DP",
@@ -1316,8 +1185,7 @@
     "signalId": "227",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "133": {
     "description": "Steering Gear 1 Fault On Power Pack",
@@ -1326,8 +1194,7 @@
     "signalId": "229",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "134": {
     "description": "Steering Gear 2 Low Oil Level",
@@ -1336,8 +1203,7 @@
     "signalId": "231",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "135": {
     "description": "Steering Gear 2 High Filter DP",
@@ -1346,8 +1212,7 @@
     "signalId": "233",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "136": {
     "description": "Steering Gear 2 Fault On Power Pack",
@@ -1356,8 +1221,7 @@
     "signalId": "235",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "137": {
     "description": "Steering Oil Reservoir Tank",
@@ -1366,8 +1230,7 @@
     "signalId": "237",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "138": {
     "description": "Passarelle Low Oil Level",
@@ -1376,8 +1239,7 @@
     "signalId": "239",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "139": {
     "description": "Passarelle High Oil Temperature",
@@ -1386,8 +1248,7 @@
     "signalId": "240",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "140": {
     "description": "Bilge Lazarette",
@@ -1396,8 +1257,7 @@
     "signalId": "241",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "141": {
     "description": "Water Tight Doors Aft Deck Hatch & SOG > 3 Kn",
@@ -1406,8 +1266,7 @@
     "signalId": "242",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "142": {
     "description": "Water Tight Door Laz PS Door & SOG > 3 Kn",
@@ -1416,8 +1275,7 @@
     "signalId": "243",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "143": {
     "description": "Water Tight Door Laz SB Door & SOG > 3 Kn",
@@ -1426,8 +1284,7 @@
     "signalId": "244",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "144": {
     "description": "Water Tight Doors Passarelle Hatch & SOG > 3 Kn",
@@ -1436,8 +1293,7 @@
     "signalId": "245",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "145": {
     "description": "Capstan PS Aft Deck High Oil Temperature",
@@ -1446,8 +1302,7 @@
     "signalId": "247",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "146": {
     "description": "Capstan SB Aft Deck High Oil Temperature",
@@ -1456,8 +1311,7 @@
     "signalId": "249",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "147": {
     "description": "DAU7 Main Supply Lost",
@@ -1466,8 +1320,7 @@
     "signalId": "262",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "148": {
     "description": "DAU7 Emergency Supply Lost",
@@ -1476,8 +1329,7 @@
     "signalId": "263",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "149": {
     "description": "FUSE A1+ Blown DAU 7",
@@ -1486,8 +1338,7 @@
     "signalId": "264",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "150": {
     "description": "Steering Gear 1 Oil Temperature High High",
@@ -1496,8 +1347,7 @@
     "signalId": "265",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "151": {
     "description": "Steering Gear 1 Oil Temperature High",
@@ -1506,8 +1356,7 @@
     "signalId": "265",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "152": {
     "description": "Steering Gear 2 Oil Temperature High High",
@@ -1516,8 +1365,7 @@
     "signalId": "266",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "153": {
     "description": "Steering Gear 2 Oil Temperature High",
@@ -1526,8 +1374,7 @@
     "signalId": "266",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "154": {
     "description": "Temperature Lazarette High High",
@@ -1536,8 +1383,7 @@
     "signalId": "273",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "155": {
     "description": "Temperature Lazarette High",
@@ -1546,8 +1392,7 @@
     "signalId": "273",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "156": {
     "description": "AFT Sliding Doors&NMEA_SOG > 3 Knots",
@@ -1556,8 +1401,7 @@
     "signalId": "277",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "157": {
     "description": "Bilge Guest Area",
@@ -1566,8 +1410,7 @@
     "signalId": "278",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "158": {
     "description": "DAU6 Main Supply Lost",
@@ -1576,8 +1419,7 @@
     "signalId": "294",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "159": {
     "description": "DAU6 Emergency Supply Lost",
@@ -1586,8 +1428,7 @@
     "signalId": "295",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "160": {
     "description": "FUSE A1+ Blown DAU 6",
@@ -1596,8 +1437,7 @@
     "signalId": "296",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "161": {
     "description": "Tank No 9 Center Fuel Tank High High",
@@ -1606,8 +1446,7 @@
     "signalId": "297",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "162": {
     "description": "Tank No 9 Center Fuel Tank High",
@@ -1616,8 +1455,7 @@
     "signalId": "297",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "163": {
     "description": "Tank No 9 Center Fuel Tank Low",
@@ -1626,8 +1464,7 @@
     "signalId": "297",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "164": {
     "description": "Tank No 9 Center Fuel Tank Low Low",
@@ -1636,8 +1473,7 @@
     "signalId": "297",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "165": {
     "description": "Tank No 9 PS Fuel Tank  High High",
@@ -1646,8 +1482,7 @@
     "signalId": "298",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "166": {
     "description": "Tank No 9 PS Fuel Tank  High",
@@ -1656,8 +1491,7 @@
     "signalId": "298",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "167": {
     "description": "Tank No 9 PS Fuel Tank Low",
@@ -1666,8 +1500,7 @@
     "signalId": "298",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "168": {
     "description": "Tank No 9 PS Fuel Tank Low Low",
@@ -1676,8 +1509,7 @@
     "signalId": "298",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "169": {
     "description": "Tank No 9 SB Fuel Tank High High",
@@ -1686,8 +1518,7 @@
     "signalId": "299",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "170": {
     "description": "Tank No 9 SB Fuel Tank  High",
@@ -1696,8 +1527,7 @@
     "signalId": "299",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "171": {
     "description": "Tank No 9 SB Fuel Tank Low",
@@ -1706,8 +1536,7 @@
     "signalId": "299",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "172": {
     "description": "Tank No 9 SB Fuel Tank  Low Low",
@@ -1716,8 +1545,7 @@
     "signalId": "299",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "173": {
     "description": "Tank No 11 PS  Fuel Tank High High",
@@ -1726,8 +1554,7 @@
     "signalId": "300",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "174": {
     "description": "Tank No 11 PS  Fuel Tank  High",
@@ -1736,8 +1563,7 @@
     "signalId": "300",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "175": {
     "description": "Tank No 11 PS  Fuel Tank Low",
@@ -1746,8 +1572,7 @@
     "signalId": "300",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "176": {
     "description": "Tank No 11 PS  Fuel Tank  Low Low",
@@ -1756,8 +1581,7 @@
     "signalId": "300",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "177": {
     "description": "Tank No 11 SB  Fuel Tank High High",
@@ -1766,8 +1590,7 @@
     "signalId": "301",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "178": {
     "description": "Tank No 11 SB  Fuel Tank  High",
@@ -1776,8 +1599,7 @@
     "signalId": "301",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "179": {
     "description": "Tank No 11 SB  Fuel Tank Low",
@@ -1786,8 +1608,7 @@
     "signalId": "301",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "180": {
     "description": "Tank No 11 SB  Fuel Tank  Low Low",
@@ -1796,8 +1617,7 @@
     "signalId": "301",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "181": {
     "description": "Tank Grey Aft High High",
@@ -1806,8 +1626,7 @@
     "signalId": "302",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "182": {
     "description": "Tank Grey Aft  High",
@@ -1816,8 +1635,7 @@
     "signalId": "302",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "183": {
     "description": "Spare",
@@ -1826,8 +1644,7 @@
     "signalId": "",
     "operator": "",
     "condition": "",
-    "delay": "",
-    "inhibit": "1"
+    "delay": ""
   },
   "184": {
     "description": "Spare",
@@ -1836,8 +1653,7 @@
     "signalId": "",
     "operator": "",
     "condition": "",
-    "delay": "",
-    "inhibit": "1"
+    "delay": ""
   },
   "185": {
     "description": "PS Shaft Oil Temperature Aft High High",
@@ -1846,8 +1662,7 @@
     "signalId": "303",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "186": {
     "description": "PS Shaft Oil Temperature Aft  High",
@@ -1856,8 +1671,7 @@
     "signalId": "303",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "187": {
     "description": "PS Shaft Oil Temperature Aft Low",
@@ -1866,8 +1680,7 @@
     "signalId": "303",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "188": {
     "description": "PS Shaft Oil Temperature Aft  Low Low",
@@ -1876,8 +1689,7 @@
     "signalId": "303",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "189": {
     "description": "SB Shaft Oil Temperature Aft  High High",
@@ -1886,8 +1698,7 @@
     "signalId": "304",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "190": {
     "description": "SB Shaft Oil Temperature Aft  High",
@@ -1896,8 +1707,7 @@
     "signalId": "304",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "191": {
     "description": "SB Shaft Oil Temperature Aft  Low",
@@ -1906,8 +1716,7 @@
     "signalId": "304",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "192": {
     "description": "SB Shaft Oil Temperature Aft  Low Low",
@@ -1916,8 +1725,7 @@
     "signalId": "304",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "193": {
     "description": "Aft PS Guest Cabin Temperature High High",
@@ -1926,8 +1734,7 @@
     "signalId": "305",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "194": {
     "description": "Aft PS Guest Cabin Temperature  High",
@@ -1936,8 +1743,7 @@
     "signalId": "305",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "195": {
     "description": "Aft SB Guest Cabin Temperature High High",
@@ -1946,8 +1752,7 @@
     "signalId": "306",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "196": {
     "description": "Aft SB Guest Cabin Temperature  High",
@@ -1956,8 +1761,7 @@
     "signalId": "306",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "197": {
     "description": "PS Mid Guest Cabin Temperature High High",
@@ -1966,8 +1770,7 @@
     "signalId": "307",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "198": {
     "description": "PS Mid Guest Cabin Temperature  High",
@@ -1976,8 +1779,7 @@
     "signalId": "307",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "199": {
     "description": "SB Mid Guest Cabin Temperature High High",
@@ -1986,8 +1788,7 @@
     "signalId": "308",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "200": {
     "description": "SB Mid Guest Cabin Temperature  High",
@@ -1996,8 +1797,7 @@
     "signalId": "308",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "201": {
     "description": "PS FWD Guest Cabin Temperature High High",
@@ -2006,8 +1806,7 @@
     "signalId": "309",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "202": {
     "description": "PS FWD Guest Cabin Temperature  High",
@@ -2016,8 +1815,7 @@
     "signalId": "309",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "203": {
     "description": "Fwd Store Cupboard Temperature High High",
@@ -2026,8 +1824,7 @@
     "signalId": "310",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "204": {
     "description": "Fwd Store Cupboard Temperature High",
@@ -2036,8 +1833,7 @@
     "signalId": "310",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "205": {
     "description": "SB Fwd Guest Cabin Temperature High High",
@@ -2046,8 +1842,7 @@
     "signalId": "311",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "206": {
     "description": "SB Fwd Guest Cabin Temperature High",
@@ -2056,8 +1851,7 @@
     "signalId": "311",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "207": {
     "description": "ME PS Fuel Leak",
@@ -2066,8 +1860,7 @@
     "signalId": "313",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "208": {
     "description": "ME PS Cooling Water Level",
@@ -2076,8 +1869,7 @@
     "signalId": "316",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "209": {
     "description": "ME PS Water in Fuel",
@@ -2086,8 +1878,7 @@
     "signalId": "317",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "210": {
     "description": "Generator PS Water in Fuel",
@@ -2096,8 +1887,7 @@
     "signalId": "318",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "211": {
     "description": "DAU1 Main Supply Lost",
@@ -2106,8 +1896,7 @@
     "signalId": "330",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "212": {
     "description": "DAU1 Emergency Supply Lost",
@@ -2116,8 +1905,7 @@
     "signalId": "331",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "213": {
     "description": "FUSE A1+ Blown DAU 1",
@@ -2126,8 +1914,7 @@
     "signalId": "332",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "214": {
     "description": "ME PS Oil Pressure High High",
@@ -2136,8 +1923,7 @@
     "signalId": "333",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "215": {
     "description": "ME PS Oil Pressure High",
@@ -2146,8 +1932,7 @@
     "signalId": "333",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "216": {
     "description": "ME PS Oil Pressure Low Low",
@@ -2156,8 +1941,7 @@
     "signalId": "333",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "217": {
     "description": "ME PS Oil Pressure Low",
@@ -2166,8 +1950,7 @@
     "signalId": "333",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "218": {
     "description": "ME PS Coolant Temperature High High",
@@ -2176,8 +1959,7 @@
     "signalId": "334",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "219": {
     "description": "ME PS Coolant Temperature High",
@@ -2186,8 +1968,7 @@
     "signalId": "334",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "220": {
     "description": "ME PS Coolant Temperature Low",
@@ -2196,8 +1977,7 @@
     "signalId": "334",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "221": {
     "description": "ME PS Coolant Temperature Low Low",
@@ -2206,8 +1986,7 @@
     "signalId": "334",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "222": {
     "description": "ME PS Inlet Air Temperature Right High High",
@@ -2216,8 +1995,7 @@
     "signalId": "335",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "223": {
     "description": "ME PS Inlet Air Temperature Right High",
@@ -2226,8 +2004,7 @@
     "signalId": "335",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "224": {
     "description": "ME PS Inlet Air Temperature Right Low",
@@ -2236,8 +2013,7 @@
     "signalId": "335",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "225": {
     "description": "ME PS Inlet Air Temperature Right Low Low",
@@ -2246,8 +2022,7 @@
     "signalId": "335",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "226": {
     "description": "Me PS Inlet Air Temperature Left High High",
@@ -2256,8 +2031,7 @@
     "signalId": "336",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "227": {
     "description": "Me PS Inlet Air Temperature Left High",
@@ -2266,8 +2040,7 @@
     "signalId": "336",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "228": {
     "description": "Me PS Inlet Air Temperature Left Low",
@@ -2276,8 +2049,7 @@
     "signalId": "336",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "229": {
     "description": "Me PS Inlet Air Temperature Left Low Low",
@@ -2286,8 +2058,7 @@
     "signalId": "336",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "230": {
     "description": "ME PS Fuel Pressure High High",
@@ -2296,8 +2067,7 @@
     "signalId": "337",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "231": {
     "description": "ME PS Fuel Pressure High",
@@ -2306,8 +2076,7 @@
     "signalId": "337",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "232": {
     "description": "ME PS Fuel Pressure Low",
@@ -2316,8 +2085,7 @@
     "signalId": "337",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "233": {
     "description": "ME PS Fuel Pressure Low Low",
@@ -2326,8 +2094,7 @@
     "signalId": "337",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "234": {
     "description": "ME PS Gearbox Oil Pressure High High",
@@ -2336,8 +2103,7 @@
     "signalId": "338",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "235": {
     "description": "ME PS Gearbox Oil Pressure High",
@@ -2346,8 +2112,7 @@
     "signalId": "338",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "236": {
     "description": "ME PS Gearbox Oil Pressure Low",
@@ -2356,8 +2121,7 @@
     "signalId": "338",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "237": {
     "description": "ME PS Gearbox Oil Pressure Low Low",
@@ -2366,8 +2130,7 @@
     "signalId": "338",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "238": {
     "description": "ME PS Gearbox Oil Temperature High High",
@@ -2376,8 +2139,7 @@
     "signalId": "339",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "239": {
     "description": "ME PS Gearbox Oil Temperature High",
@@ -2386,8 +2148,7 @@
     "signalId": "339",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "240": {
     "description": "ME PS Gearbox Oil Temperature Low",
@@ -2396,8 +2157,7 @@
     "signalId": "339",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "241": {
     "description": "ME PS Gearbox Oil Temperature Low Low",
@@ -2406,8 +2166,7 @@
     "signalId": "339",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "242": {
     "description": "ME PS Oil Temperature High High",
@@ -2416,8 +2175,7 @@
     "signalId": "340",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "243": {
     "description": "ME PS Oil Temperature High",
@@ -2426,8 +2184,7 @@
     "signalId": "340",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "244": {
     "description": "ME PS Oil Temperature Low",
@@ -2436,8 +2193,7 @@
     "signalId": "340",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "245": {
     "description": "ME PS Oil Temperature Low Low",
@@ -2446,8 +2202,7 @@
     "signalId": "340",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "246": {
     "description": "ME PS Exhaust Temperature Cylinder 1 High High",
@@ -2456,8 +2211,7 @@
     "signalId": "341",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "247": {
     "description": "ME PS Exhaust Temperature Cylinder 1 High",
@@ -2466,8 +2220,7 @@
     "signalId": "341",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "248": {
     "description": "ME PS Exhaust Temperature Cylinder 1 Low",
@@ -2476,8 +2229,7 @@
     "signalId": "341",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "249": {
     "description": "ME PS Exhaust Temperature Cylinder 1 Low Low",
@@ -2486,8 +2238,7 @@
     "signalId": "341",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "250": {
     "description": "ME PS Exhaust Temperature Cylinder 2 High High",
@@ -2496,8 +2247,7 @@
     "signalId": "342",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "251": {
     "description": "ME PS Exhaust Temperature Cylinder 2 High",
@@ -2506,8 +2256,7 @@
     "signalId": "342",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "252": {
     "description": "ME PS Exhaust Temperature Cylinder 2 Low",
@@ -2516,8 +2265,7 @@
     "signalId": "342",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "253": {
     "description": "ME PS Exhaust Temperature Cylinder 2 Low Low",
@@ -2526,8 +2274,7 @@
     "signalId": "342",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "254": {
     "description": "ME PS Exhaust Temperature Cylinder 3 High High",
@@ -2536,8 +2283,7 @@
     "signalId": "343",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "255": {
     "description": "ME PS Exhaust Temperature Cylinder 3 High",
@@ -2546,8 +2292,7 @@
     "signalId": "343",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "256": {
     "description": "ME PS Exhaust Temperature Cylinder 3 Low",
@@ -2556,8 +2301,7 @@
     "signalId": "343",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "257": {
     "description": "ME PS Exhaust Temperature Cylinder 3 Low Low",
@@ -2566,8 +2310,7 @@
     "signalId": "343",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "258": {
     "description": "ME PS Exhaust Temperature Cylinder 4 High High",
@@ -2576,8 +2319,7 @@
     "signalId": "344",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "259": {
     "description": "ME PS Exhaust Temperature Cylinder 4 High",
@@ -2586,8 +2328,7 @@
     "signalId": "344",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "260": {
     "description": "ME PS Exhaust Temperature Cylinder 4 Low",
@@ -2596,8 +2337,7 @@
     "signalId": "344",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "261": {
     "description": "ME PS Exhaust Temperature Cylinder 4 Low Low",
@@ -2606,8 +2346,7 @@
     "signalId": "344",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "262": {
     "description": "ME PS Exhaust Temperature Cylinder 5 High High",
@@ -2616,8 +2355,7 @@
     "signalId": "345",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "263": {
     "description": "ME PS Exhaust Temperature Cylinder 5 High",
@@ -2626,8 +2364,7 @@
     "signalId": "345",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "264": {
     "description": "ME PS Exhaust Temperature Cylinder 5 Low",
@@ -2636,8 +2373,7 @@
     "signalId": "345",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "265": {
     "description": "ME PS Exhaust Temperature Cylinder 5 Low Low",
@@ -2646,8 +2382,7 @@
     "signalId": "345",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "266": {
     "description": "ME PS Exhaust Temperature Cylinder 6 High High",
@@ -2656,8 +2391,7 @@
     "signalId": "346",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "267": {
     "description": "ME PS Exhaust Temperature Cylinder 6 High",
@@ -2666,8 +2400,7 @@
     "signalId": "346",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "268": {
     "description": "ME PS Exhaust Temperature Cylinder 6 Low",
@@ -2676,8 +2409,7 @@
     "signalId": "346",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "269": {
     "description": "ME PS Exhaust Temperature Cylinder 6 Low Low",
@@ -2686,8 +2418,7 @@
     "signalId": "346",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "270": {
     "description": "ME PS Exhaust Temperature Cylinder 7 High High",
@@ -2696,8 +2427,7 @@
     "signalId": "347",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "271": {
     "description": "ME PS Exhaust Temperature Cylinder 7 High",
@@ -2706,8 +2436,7 @@
     "signalId": "347",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "272": {
     "description": "ME PS Exhaust Temperature Cylinder 7 Low",
@@ -2716,8 +2445,7 @@
     "signalId": "347",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "273": {
     "description": "ME PS Exhaust Temperature Cylinder 7 Low Low",
@@ -2726,8 +2454,7 @@
     "signalId": "347",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "274": {
     "description": "ME PS Exhaust Temperature Cylinder 8 High High",
@@ -2736,8 +2463,7 @@
     "signalId": "348",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "275": {
     "description": "ME PS Exhaust Temperature Cylinder 8 High",
@@ -2746,8 +2472,7 @@
     "signalId": "348",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "276": {
     "description": "ME PS Exhaust Temperature Cylinder 8 Low",
@@ -2756,8 +2481,7 @@
     "signalId": "348",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "277": {
     "description": "ME PS Exhaust Temperature Cylinder 8 Low Low",
@@ -2766,8 +2490,7 @@
     "signalId": "348",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "278": {
     "description": "ME PS Exhaust Temperature Cylinder 9 High High",
@@ -2776,8 +2499,7 @@
     "signalId": "349",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "279": {
     "description": "ME PS Exhaust Temperature Cylinder 9 High",
@@ -2786,8 +2508,7 @@
     "signalId": "349",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "280": {
     "description": "ME PS Exhaust Temperature Cylinder 9 Low",
@@ -2796,8 +2517,7 @@
     "signalId": "349",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "281": {
     "description": "ME PS Exhaust Temperature Cylinder 9 Low Low",
@@ -2806,8 +2526,7 @@
     "signalId": "349",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "282": {
     "description": "ME PS Exhaust Temperature Cylinder 10 High High",
@@ -2816,8 +2535,7 @@
     "signalId": "350",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "283": {
     "description": "ME PS Exhaust Temperature Cylinder 10 High",
@@ -2826,8 +2544,7 @@
     "signalId": "350",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "284": {
     "description": "ME PS Exhaust Temperature Cylinder 10 Low",
@@ -2836,8 +2553,7 @@
     "signalId": "350",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "285": {
     "description": "ME PS Exhaust Temperature Cylinder 10 Low Low",
@@ -2846,8 +2562,7 @@
     "signalId": "350",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "286": {
     "description": "ME PS Exhaust Temperature Cylinder 11 High High",
@@ -2856,8 +2571,7 @@
     "signalId": "351",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "287": {
     "description": "ME PS Exhaust Temperature Cylinder 11 High",
@@ -2866,8 +2580,7 @@
     "signalId": "351",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "288": {
     "description": "ME PS Exhaust Temperature Cylinder 11 Low",
@@ -2876,8 +2589,7 @@
     "signalId": "351",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "289": {
     "description": "ME PS Exhaust Temperature Cylinder 11 Low Low",
@@ -2886,8 +2598,7 @@
     "signalId": "351",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "290": {
     "description": "ME PS Exhaust Temperature Cylinder 12 High High",
@@ -2896,8 +2607,7 @@
     "signalId": "352",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "291": {
     "description": "ME PS Exhaust Temperature Cylinder 12 High",
@@ -2906,8 +2616,7 @@
     "signalId": "352",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "292": {
     "description": "ME PS Exhaust Temperature Cylinder 12 Low",
@@ -2916,8 +2625,7 @@
     "signalId": "352",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "293": {
     "description": "ME PS Exhaust Temperature Cylinder 12 Low Low",
@@ -2926,8 +2634,7 @@
     "signalId": "352",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "294": {
     "description": "ME PS Exhaust Temperature Cylinder 13 High High",
@@ -2936,8 +2643,7 @@
     "signalId": "353",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "295": {
     "description": "ME PS Exhaust Temperature Cylinder 13 High",
@@ -2946,8 +2652,7 @@
     "signalId": "353",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "296": {
     "description": "ME PS Exhaust Temperature Cylinder 13 Low",
@@ -2956,8 +2661,7 @@
     "signalId": "353",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "297": {
     "description": "ME PS Exhaust Temperature Cylinder 13 Low Low",
@@ -2966,8 +2670,7 @@
     "signalId": "353",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "298": {
     "description": "ME PS Exhaust Temperature Cylinder 14 High High",
@@ -2976,8 +2679,7 @@
     "signalId": "354",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "299": {
     "description": "ME PS Exhaust Temperature Cylinder 14 High",
@@ -2986,8 +2688,7 @@
     "signalId": "354",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "300": {
     "description": "ME PS Exhaust Temperature Cylinder 14 Low",
@@ -2996,8 +2697,7 @@
     "signalId": "354",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "301": {
     "description": "ME PS Exhaust Temperature Cylinder 14 Low Low",
@@ -3006,8 +2706,7 @@
     "signalId": "354",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "302": {
     "description": "ME PS Exhaust Temperature Cylinder 15 High High",
@@ -3016,8 +2715,7 @@
     "signalId": "355",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "303": {
     "description": "ME PS Exhaust Temperature Cylinder 15 High",
@@ -3026,8 +2724,7 @@
     "signalId": "355",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "304": {
     "description": "ME PS Exhaust Temperature Cylinder 15 Low",
@@ -3036,8 +2733,7 @@
     "signalId": "355",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "305": {
     "description": "ME PS Exhaust Temperature Cylinder 15 Low Low",
@@ -3046,8 +2742,7 @@
     "signalId": "355",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "306": {
     "description": "ME PS Exhaust Temperature Cylinder 16 High High",
@@ -3056,8 +2751,7 @@
     "signalId": "356",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "307": {
     "description": "ME PS Exhaust Temperature Cylinder 16 High",
@@ -3066,8 +2760,7 @@
     "signalId": "356",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "308": {
     "description": "ME PS Exhaust Temperature Cylinder 16 Low",
@@ -3076,8 +2769,7 @@
     "signalId": "356",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "309": {
     "description": "ME PS Exhaust Temperature Cylinder 16 Low Low",
@@ -3086,8 +2778,7 @@
     "signalId": "356",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "310": {
     "description": "ME PS Exhaust Turbo Temperature High High",
@@ -3096,8 +2787,7 @@
     "signalId": "357",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "311": {
     "description": "ME PS Exhaust Turbo Temperature High",
@@ -3106,8 +2796,7 @@
     "signalId": "357",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "312": {
     "description": "ME SB Fuel Leak",
@@ -3116,8 +2805,7 @@
     "signalId": "365",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "313": {
     "description": "ME SB Cooling Water Level",
@@ -3126,8 +2814,7 @@
     "signalId": "368",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "314": {
     "description": "ME SB Water in Fuel",
@@ -3136,8 +2823,7 @@
     "signalId": "369",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "315": {
     "description": "Generator SB Water in Fuel",
@@ -3146,8 +2832,7 @@
     "signalId": "370",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "316": {
     "description": "DAU2 Main Supply Lost",
@@ -3156,8 +2841,7 @@
     "signalId": "382",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "317": {
     "description": "DAU2 Emergency Supply Lost",
@@ -3166,8 +2850,7 @@
     "signalId": "383",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "318": {
     "description": "FUSE A1+ Blown DAU 2",
@@ -3176,8 +2859,7 @@
     "signalId": "384",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "319": {
     "description": "ME SB Oil Pressure High High",
@@ -3186,8 +2868,7 @@
     "signalId": "385",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "320": {
     "description": "ME SB Oil Pressure High",
@@ -3196,8 +2877,7 @@
     "signalId": "385",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "321": {
     "description": "ME SB Oil Pressure Low",
@@ -3206,8 +2886,7 @@
     "signalId": "385",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "322": {
     "description": "ME SB Oil Pressure Low Low",
@@ -3216,8 +2895,7 @@
     "signalId": "385",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "323": {
     "description": "ME SB Coolant Temperature High High",
@@ -3226,8 +2904,7 @@
     "signalId": "386",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "324": {
     "description": "ME SB Coolant Temperature High",
@@ -3236,8 +2913,7 @@
     "signalId": "386",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "325": {
     "description": "ME SB Coolant Temperature High High",
@@ -3246,8 +2922,7 @@
     "signalId": "386",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "326": {
     "description": "ME SB Coolant Temperature High",
@@ -3256,8 +2931,7 @@
     "signalId": "386",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "327": {
     "description": "ME SB Inlet Air Temperature Right High High",
@@ -3266,8 +2940,7 @@
     "signalId": "387",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "328": {
     "description": "ME SB Inlet Air Temperature Right High",
@@ -3276,8 +2949,7 @@
     "signalId": "387",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "329": {
     "description": "ME SB Inlet Air Temperature Right Low",
@@ -3286,8 +2958,7 @@
     "signalId": "387",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "330": {
     "description": "ME SB Inlet Air Temperature Right Low Low",
@@ -3296,8 +2967,7 @@
     "signalId": "387",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "331": {
     "description": "Me SB Inlet Air Temperature Left High High",
@@ -3306,8 +2976,7 @@
     "signalId": "388",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "332": {
     "description": "Me SB Inlet Air Temperature Left High",
@@ -3316,8 +2985,7 @@
     "signalId": "388",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "333": {
     "description": "Me SB Inlet Air Temperature Left Low",
@@ -3326,8 +2994,7 @@
     "signalId": "388",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "334": {
     "description": "Me SB Inlet Air Temperature Left Low Low",
@@ -3336,8 +3003,7 @@
     "signalId": "388",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "335": {
     "description": "ME SB Fuel Pressure High High",
@@ -3346,8 +3012,7 @@
     "signalId": "389",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "336": {
     "description": "ME SB Fuel Pressure High",
@@ -3356,8 +3021,7 @@
     "signalId": "389",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "337": {
     "description": "ME SB Fuel Pressure Low",
@@ -3366,8 +3030,7 @@
     "signalId": "389",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "338": {
     "description": "ME SB Fuel Pressure Low Low",
@@ -3376,8 +3039,7 @@
     "signalId": "389",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "339": {
     "description": "ME SB Gearbox Oil Pressure High High",
@@ -3386,8 +3048,7 @@
     "signalId": "390",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "340": {
     "description": "ME SB Gearbox Oil Pressure High",
@@ -3396,8 +3057,7 @@
     "signalId": "390",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "341": {
     "description": "ME SB Gearbox Oil Pressure Low",
@@ -3406,8 +3066,7 @@
     "signalId": "390",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "342": {
     "description": "ME SB Gearbox Oil Pressure Low Low",
@@ -3416,8 +3075,7 @@
     "signalId": "390",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "343": {
     "description": "ME SB Gearbox Oil Temperature High High",
@@ -3426,8 +3084,7 @@
     "signalId": "391",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "344": {
     "description": "ME SB Gearbox Oil Temperature High",
@@ -3436,8 +3093,7 @@
     "signalId": "391",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "345": {
     "description": "ME SB Gearbox Oil Temperature Low",
@@ -3446,8 +3102,7 @@
     "signalId": "391",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "346": {
     "description": "ME SB Gearbox Oil Temperature Low Low",
@@ -3456,8 +3111,7 @@
     "signalId": "391",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "347": {
     "description": "ME SB Oil Temperature High High",
@@ -3466,8 +3120,7 @@
     "signalId": "392",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "348": {
     "description": "ME SB Oil Temperature High",
@@ -3476,8 +3129,7 @@
     "signalId": "392",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "349": {
     "description": "ME SB Oil Temperature Low",
@@ -3486,8 +3138,7 @@
     "signalId": "392",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "350": {
     "description": "ME SB Oil Temperature Low Low",
@@ -3496,8 +3147,7 @@
     "signalId": "392",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "351": {
     "description": "ME SB Exhaust Temperature Cylinder 1 High High",
@@ -3506,8 +3156,7 @@
     "signalId": "393",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "352": {
     "description": "ME SB Exhaust Temperature Cylinder 1 High",
@@ -3516,8 +3165,7 @@
     "signalId": "393",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "353": {
     "description": "ME SB Exhaust Temperature Cylinder 1 Low",
@@ -3526,8 +3174,7 @@
     "signalId": "393",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "354": {
     "description": "ME SB Exhaust Temperature Cylinder 1 Low Low",
@@ -3536,8 +3183,7 @@
     "signalId": "393",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "355": {
     "description": "ME SB Exhaust Temperature Cylinder 2 High High",
@@ -3546,8 +3192,7 @@
     "signalId": "394",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "356": {
     "description": "ME SB Exhaust Temperature Cylinder 2 High",
@@ -3556,8 +3201,7 @@
     "signalId": "394",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "357": {
     "description": "ME SB Exhaust Temperature Cylinder 2 Low",
@@ -3566,8 +3210,7 @@
     "signalId": "394",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "358": {
     "description": "ME SB Exhaust Temperature Cylinder 2 Low Low",
@@ -3576,8 +3219,7 @@
     "signalId": "394",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "359": {
     "description": "ME SB Exhaust Temperature Cylinder 3 High High",
@@ -3586,8 +3228,7 @@
     "signalId": "395",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "360": {
     "description": "ME SB Exhaust Temperature Cylinder 3 High",
@@ -3596,8 +3237,7 @@
     "signalId": "395",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "361": {
     "description": "ME SB Exhaust Temperature Cylinder 3 Low",
@@ -3606,8 +3246,7 @@
     "signalId": "395",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "362": {
     "description": "ME SB Exhaust Temperature Cylinder 3 Low Low",
@@ -3616,8 +3255,7 @@
     "signalId": "395",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "363": {
     "description": "ME SB Exhaust Temperature Cylinder 4 High High",
@@ -3626,8 +3264,7 @@
     "signalId": "396",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "364": {
     "description": "ME SB Exhaust Temperature Cylinder 4 High",
@@ -3636,8 +3273,7 @@
     "signalId": "396",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "365": {
     "description": "ME SB Exhaust Temperature Cylinder 4 Low",
@@ -3646,8 +3282,7 @@
     "signalId": "396",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "366": {
     "description": "ME SB Exhaust Temperature Cylinder 4 Low Low",
@@ -3656,8 +3291,7 @@
     "signalId": "396",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "367": {
     "description": "ME SB Exhaust Temperature Cylinder 5 High High",
@@ -3666,8 +3300,7 @@
     "signalId": "397",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "368": {
     "description": "ME SB Exhaust Temperature Cylinder 5 High",
@@ -3676,8 +3309,7 @@
     "signalId": "397",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "369": {
     "description": "ME SB Exhaust Temperature Cylinder 5 Low",
@@ -3686,8 +3318,7 @@
     "signalId": "397",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "370": {
     "description": "ME SB Exhaust Temperature Cylinder 5 Low Low",
@@ -3696,8 +3327,7 @@
     "signalId": "397",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "371": {
     "description": "ME SB Exhaust Temperature Cylinder 6 High High",
@@ -3706,8 +3336,7 @@
     "signalId": "398",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "372": {
     "description": "ME SB Exhaust Temperature Cylinder 6 High",
@@ -3716,8 +3345,7 @@
     "signalId": "398",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "373": {
     "description": "ME SB Exhaust Temperature Cylinder 6 Low",
@@ -3726,8 +3354,7 @@
     "signalId": "398",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "374": {
     "description": "ME SB Exhaust Temperature Cylinder 6 Low Low",
@@ -3736,8 +3363,7 @@
     "signalId": "398",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "375": {
     "description": "ME SB Exhaust Temperature Cylinder 7 High High",
@@ -3746,8 +3372,7 @@
     "signalId": "399",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "376": {
     "description": "ME SB Exhaust Temperature Cylinder 7 High",
@@ -3756,8 +3381,7 @@
     "signalId": "399",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "377": {
     "description": "ME SB Exhaust Temperature Cylinder 7 Low",
@@ -3766,8 +3390,7 @@
     "signalId": "399",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "378": {
     "description": "ME SB Exhaust Temperature Cylinder 7 Low Low",
@@ -3776,8 +3399,7 @@
     "signalId": "399",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "379": {
     "description": "ME SB Exhaust Temperature Cylinder 8 High High",
@@ -3786,8 +3408,7 @@
     "signalId": "400",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "380": {
     "description": "ME SB Exhaust Temperature Cylinder 8 High",
@@ -3796,8 +3417,7 @@
     "signalId": "400",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "381": {
     "description": "ME SB Exhaust Temperature Cylinder 8 Low",
@@ -3806,8 +3426,7 @@
     "signalId": "400",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "382": {
     "description": "ME SB Exhaust Temperature Cylinder 8 Low Low",
@@ -3816,8 +3435,7 @@
     "signalId": "400",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "383": {
     "description": "ME SB Exhaust Temperature Cylinder 9 High High",
@@ -3826,8 +3444,7 @@
     "signalId": "401",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "384": {
     "description": "ME SB Exhaust Temperature Cylinder 9 High",
@@ -3836,8 +3453,7 @@
     "signalId": "401",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "385": {
     "description": "ME SB Exhaust Temperature Cylinder 9 Low",
@@ -3846,8 +3462,7 @@
     "signalId": "401",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "386": {
     "description": "ME SB Exhaust Temperature Cylinder 9 Low Low",
@@ -3856,8 +3471,7 @@
     "signalId": "401",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "387": {
     "description": "ME SB Exhaust Temperature Cylinder 10 High High",
@@ -3866,8 +3480,7 @@
     "signalId": "402",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "388": {
     "description": "ME SB Exhaust Temperature Cylinder 10 High",
@@ -3876,8 +3489,7 @@
     "signalId": "402",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "389": {
     "description": "ME SB Exhaust Temperature Cylinder 10 Low",
@@ -3886,8 +3498,7 @@
     "signalId": "402",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "390": {
     "description": "ME SB Exhaust Temperature Cylinder 10 Low Low",
@@ -3896,8 +3507,7 @@
     "signalId": "402",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "391": {
     "description": "ME SB Exhaust Temperature Cylinder 11 High High",
@@ -3906,8 +3516,7 @@
     "signalId": "403",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "392": {
     "description": "ME SB Exhaust Temperature Cylinder 11 High",
@@ -3916,8 +3525,7 @@
     "signalId": "403",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "393": {
     "description": "ME SB Exhaust Temperature Cylinder 11 Low",
@@ -3926,8 +3534,7 @@
     "signalId": "403",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "394": {
     "description": "ME SB Exhaust Temperature Cylinder 11 Low Low",
@@ -3936,8 +3543,7 @@
     "signalId": "403",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "395": {
     "description": "ME SB Exhaust Temperature Cylinder 12 High High",
@@ -3946,8 +3552,7 @@
     "signalId": "404",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "396": {
     "description": "ME SB Exhaust Temperature Cylinder 12 High",
@@ -3956,8 +3561,7 @@
     "signalId": "404",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "397": {
     "description": "ME SB Exhaust Temperature Cylinder 12 Low",
@@ -3966,8 +3570,7 @@
     "signalId": "404",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "398": {
     "description": "ME SB Exhaust Temperature Cylinder 12 Low Low",
@@ -3976,8 +3579,7 @@
     "signalId": "404",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "399": {
     "description": "ME SB Exhaust Temperature Cylinder 13 High High",
@@ -3986,8 +3588,7 @@
     "signalId": "405",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "400": {
     "description": "ME SB Exhaust Temperature Cylinder 13 High",
@@ -3996,8 +3597,7 @@
     "signalId": "405",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "401": {
     "description": "ME SB Exhaust Temperature Cylinder 13 Low",
@@ -4006,8 +3606,7 @@
     "signalId": "405",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "402": {
     "description": "ME SB Exhaust Temperature Cylinder 13 Low Low",
@@ -4016,8 +3615,7 @@
     "signalId": "405",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "403": {
     "description": "ME SB Exhaust Temperature Cylinder 14 High High",
@@ -4026,8 +3624,7 @@
     "signalId": "406",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "404": {
     "description": "ME SB Exhaust Temperature Cylinder 14 High",
@@ -4036,8 +3633,7 @@
     "signalId": "406",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "405": {
     "description": "ME SB Exhaust Temperature Cylinder 14 Low",
@@ -4046,8 +3642,7 @@
     "signalId": "406",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "406": {
     "description": "ME SB Exhaust Temperature Cylinder 14 Low Low",
@@ -4056,8 +3651,7 @@
     "signalId": "406",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "407": {
     "description": "ME SB Exhaust Temperature Cylinder 15 High High",
@@ -4066,8 +3660,7 @@
     "signalId": "407",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "408": {
     "description": "ME SB Exhaust Temperature Cylinder 15 High",
@@ -4076,8 +3669,7 @@
     "signalId": "407",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "409": {
     "description": "ME SB Exhaust Temperature Cylinder 15 Low",
@@ -4086,8 +3678,7 @@
     "signalId": "407",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "410": {
     "description": "ME SB Exhaust Temperature Cylinder 15 Low Low",
@@ -4096,8 +3687,7 @@
     "signalId": "407",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "411": {
     "description": "ME SB Exhaust Temperature Cylinder 16 High High",
@@ -4106,8 +3696,7 @@
     "signalId": "408",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "412": {
     "description": "ME SB Exhaust Temperature Cylinder 16 High",
@@ -4116,8 +3705,7 @@
     "signalId": "408",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "413": {
     "description": "ME SB Exhaust Temperature Cylinder 16 Low",
@@ -4126,8 +3714,7 @@
     "signalId": "408",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "414": {
     "description": "ME SB Exhaust Temperature Cylinder 16 Low Low",
@@ -4136,8 +3723,7 @@
     "signalId": "408",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "415": {
     "description": "ME SB Turbo Exhaust Temperature High High",
@@ -4146,8 +3732,7 @@
     "signalId": "409",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "416": {
     "description": "ME SB Turbo Exhaust Temperature High",
@@ -4156,8 +3741,7 @@
     "signalId": "409",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "417": {
     "description": "ME SB Turbo Exhaust Temperature Low",
@@ -4166,8 +3750,7 @@
     "signalId": "409",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "418": {
     "description": "ME SB Turbo Exhaust Temperature Low Low",
@@ -4176,8 +3759,7 @@
     "signalId": "409",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "419": {
     "description": "Freezer & Fridge Locked In",
@@ -4186,8 +3768,7 @@
     "signalId": "417",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "420": {
     "description": "Bilge Crew Area Cofferdam",
@@ -4196,8 +3777,7 @@
     "signalId": "418",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "421": {
     "description": "Bilge Crew AV Rack",
@@ -4206,8 +3786,7 @@
     "signalId": "419",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "422": {
     "description": "Water Tight Door Crew Area & SOG >3 Kn",
@@ -4216,8 +3795,7 @@
     "signalId": "420",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "423": {
     "description": "DAU5 Main Supply Lost",
@@ -4226,8 +3804,7 @@
     "signalId": "434",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "424": {
     "description": "DAU5 Emergency Supply Lost",
@@ -4236,8 +3813,7 @@
     "signalId": "435",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "425": {
     "description": "FUSE A1+ Blown DAU 5",
@@ -4246,8 +3822,7 @@
     "signalId": "436",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "426": {
     "description": "Tank Fresh Water PS High High",
@@ -4256,8 +3831,7 @@
     "signalId": "453",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "427": {
     "description": "Tank Fresh Water PS High",
@@ -4266,8 +3840,7 @@
     "signalId": "453",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "428": {
     "description": "Tank Fresh Water PS Low",
@@ -4276,8 +3849,7 @@
     "signalId": "453",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "429": {
     "description": "Tank Fresh Water PS Low Low",
@@ -4286,8 +3858,7 @@
     "signalId": "453",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "430": {
     "description": "Tank Fresh Water SB High High",
@@ -4296,8 +3867,7 @@
     "signalId": "454",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "431": {
     "description": "Tank Fresh Water SB High",
@@ -4306,8 +3876,7 @@
     "signalId": "454",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "432": {
     "description": "Tank Fresh Water SB Low",
@@ -4316,8 +3885,7 @@
     "signalId": "454",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "433": {
     "description": "Tank Fresh Water SB (Pressure Transducer)",
@@ -4326,8 +3894,7 @@
     "signalId": "454",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "434": {
     "description": "Tank No 3 PS Fuel High High",
@@ -4336,8 +3903,7 @@
     "signalId": "455",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "435": {
     "description": "Tank No 3 PS Fuel High",
@@ -4346,8 +3912,7 @@
     "signalId": "455",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "436": {
     "description": "Tank No 3 PS Fuel Low",
@@ -4356,8 +3921,7 @@
     "signalId": "455",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "437": {
     "description": "Tank No 3 PS Fuel Low Low",
@@ -4366,8 +3930,7 @@
     "signalId": "455",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "438": {
     "description": "Tank No 3 SB Fuel High High",
@@ -4376,8 +3939,7 @@
     "signalId": "456",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "439": {
     "description": "Tank No 3 SB Fuel High",
@@ -4386,8 +3948,7 @@
     "signalId": "456",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "440": {
     "description": "Tank No 3 SB Fuel Low",
@@ -4396,8 +3957,7 @@
     "signalId": "456",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "441": {
     "description": "Tank No 3 SB Fuel Low Low",
@@ -4406,8 +3966,7 @@
     "signalId": "456",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "442": {
     "description": "Tank Sludge High High",
@@ -4416,8 +3975,7 @@
     "signalId": "208",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "443": {
     "description": "Tank Sludge High",
@@ -4426,8 +3984,7 @@
     "signalId": "208",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "444": {
     "description": "Spare",
@@ -4436,8 +3993,7 @@
     "signalId": "",
     "operator": "",
     "condition": "",
-    "delay": "",
-    "inhibit": "1"
+    "delay": ""
   },
   "445": {
     "description": "Spare",
@@ -4446,8 +4002,7 @@
     "signalId": "",
     "operator": "",
     "condition": "",
-    "delay": "",
-    "inhibit": "1"
+    "delay": ""
   },
   "446": {
     "description": "Temperature Laundry High High",
@@ -4456,8 +4011,7 @@
     "signalId": "461",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "447": {
     "description": "Temperature Laundry  High",
@@ -4466,8 +4020,7 @@
     "signalId": "461",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "448": {
     "description": "Temperature Crew Mess High High",
@@ -4476,8 +4029,7 @@
     "signalId": "462",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "449": {
     "description": "Temperature Crew Mess High",
@@ -4486,8 +4038,7 @@
     "signalId": "462",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "450": {
     "description": "Temperature Engineers Cabin High High",
@@ -4496,8 +4047,7 @@
     "signalId": "463",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "451": {
     "description": "Temperature Engineers Cabin High",
@@ -4506,8 +4056,7 @@
     "signalId": "463",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "452": {
     "description": "Temperature SB Aft Crew Cabin High High",
@@ -4516,8 +4065,7 @@
     "signalId": "464",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "453": {
     "description": "Temperature SB Aft Crew Cabin High",
@@ -4526,8 +4074,7 @@
     "signalId": "464",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "454": {
     "description": "Temperature PS Aft Crew Cabin High High",
@@ -4536,8 +4083,7 @@
     "signalId": "465",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "455": {
     "description": "Temperature PS Aft Crew Cabin High",
@@ -4546,8 +4092,7 @@
     "signalId": "465",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "456": {
     "description": "Temperature SB FWD Crew Cabin High High",
@@ -4556,8 +4101,7 @@
     "signalId": "466",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "457": {
     "description": "Temperature SB FWD Crew Cabin High",
@@ -4566,8 +4110,7 @@
     "signalId": "466",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "458": {
     "description": "Temperature PS FWD Crew Cabin High High",
@@ -4576,8 +4119,7 @@
     "signalId": "467",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "459": {
     "description": "Temperature PS FWD Crew Cabin High",
@@ -4586,8 +4128,7 @@
     "signalId": "467",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "460": {
     "description": "Temperature 4 Man Crew Cabin High High",
@@ -4596,8 +4137,7 @@
     "signalId": "468",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "461": {
     "description": "Temperature 4 Man Crew Cabin High",
@@ -4606,8 +4146,7 @@
     "signalId": "468",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "462": {
     "description": "Windlass High Oil Temperature",
@@ -4616,8 +4155,7 @@
     "signalId": "472",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "463": {
     "description": "Water Tight Doors Crew FWD Escape & SOG > 3",
@@ -4626,8 +4164,7 @@
     "signalId": "474",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "464": {
     "description": "Chain Locker Water Tight Hatch & SOG > 3 Kn",
@@ -4636,8 +4173,7 @@
     "signalId": "475",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "465": {
     "description": "Bilge Fore Peak",
@@ -4646,8 +4182,7 @@
     "signalId": "476",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "466": {
     "description": "Bilge Spares Locker",
@@ -4656,8 +4191,7 @@
     "signalId": "477",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "467": {
     "description": "Cranes Fore Deck Low Oil Pressure",
@@ -4666,8 +4200,7 @@
     "signalId": "479",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "468": {
     "description": "DAU4 Main Supply Lost",
@@ -4676,8 +4209,7 @@
     "signalId": "486",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "469": {
     "description": "DAU4 Emergency Supply Lost",
@@ -4686,8 +4218,7 @@
     "signalId": "487",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "470": {
     "description": "FUSE A1+ Blown DAU 4",
@@ -4696,8 +4227,7 @@
     "signalId": "488",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "471": {
     "description": "Bow Thruster Oil Temperature Transmitter",
@@ -4706,8 +4236,7 @@
     "signalId": "489",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "472": {
     "description": "Bow Thruster Oil Temperature Transmitter Warning",
@@ -4716,8 +4245,7 @@
     "signalId": "489",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "473": {
     "description": "Fuel Tank N1 High High",
@@ -4726,8 +4254,7 @@
     "signalId": "491",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "474": {
     "description": "Fuel Tank N1 High",
@@ -4736,8 +4263,7 @@
     "signalId": "491",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "475": {
     "description": "Fuel Tank N1 Low",
@@ -4746,8 +4272,7 @@
     "signalId": "491",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "476": {
     "description": "Fuel Tank N1 Low Low",
@@ -4756,8 +4281,7 @@
     "signalId": "491",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "477": {
     "description": "Spares Locker Temperature High High",
@@ -4766,8 +4290,7 @@
     "signalId": "497",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "478": {
     "description": "Spares Locker Temperature High",
@@ -4776,8 +4299,7 @@
     "signalId": "497",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "479": {
     "description": "Temperature Forepeak High High",
@@ -4786,8 +4308,7 @@
     "signalId": "498",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "480": {
     "description": "Temperature Forepeak High",
@@ -4796,8 +4317,7 @@
     "signalId": "498",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "481": {
     "description": "Bilge Area Temperature AV Rack High High",
@@ -4806,8 +4326,7 @@
     "signalId": "499",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "482": {
     "description": "Bilge Area Temperature AV Rack High",
@@ -4816,8 +4335,7 @@
     "signalId": "499",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "483": {
     "description": "Door Crew Entrance & SOG > 3 Kn",
@@ -4826,8 +4344,7 @@
     "signalId": "501",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "484": {
     "description": "Master Cabin Escape Hatch & SOG > 3 Kn",
@@ -4836,8 +4353,7 @@
     "signalId": "502",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "485": {
     "description": "Door PS Bridge Entrance & SOG > 3 Kn",
@@ -4846,8 +4362,7 @@
     "signalId": "503",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "486": {
     "description": "Door SB Bridge Entrance & SOG > 3 Kn",
@@ -4856,8 +4371,7 @@
     "signalId": "504",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "487": {
     "description": "Door SB Boat Deck Door & SOG > 3 Kn",
@@ -4866,8 +4380,7 @@
     "signalId": "505",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "488": {
     "description": "Radio Batteries Insulation Fault Feedback",
@@ -4876,8 +4389,7 @@
     "signalId": "506",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "489": {
     "description": "GMDSS-AC Connected",
@@ -4886,8 +4398,7 @@
     "signalId": "507",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "490": {
     "description": "GMDSS-Low/High Battery Alarm",
@@ -4896,8 +4407,7 @@
     "signalId": "508",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "491": {
     "description": "DAU9 Main Supply Lost",
@@ -4906,8 +4416,7 @@
     "signalId": "518",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "492": {
     "description": "DAU9 Emergency Supply Lost",
@@ -4916,8 +4425,7 @@
     "signalId": "519",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "493": {
     "description": "FUSE A1+ Blown DAU 9",
@@ -4926,8 +4434,7 @@
     "signalId": "520",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "494": {
     "description": "Radio Batteries Voltage High High",
@@ -4936,8 +4443,7 @@
     "signalId": "537",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "495": {
     "description": "Radio Batteries Voltage High",
@@ -4946,8 +4452,7 @@
     "signalId": "537",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "496": {
     "description": "Radio Batteries Voltage Low",
@@ -4956,8 +4461,7 @@
     "signalId": "537",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "497": {
     "description": "Radio Batteries Voltage Low Low",
@@ -4966,8 +4470,7 @@
     "signalId": "537",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "498": {
     "description": "Main Saloon Aft Temperature High High",
@@ -4976,8 +4479,7 @@
     "signalId": "545",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "499": {
     "description": "Main Saloon Aft Temperature High",
@@ -4986,8 +4488,7 @@
     "signalId": "545",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "500": {
     "description": "Main Saloon FWD Temperature High High",
@@ -4996,8 +4497,7 @@
     "signalId": "546",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "501": {
     "description": "Main Saloon FWD Temperature High",
@@ -5006,8 +4506,7 @@
     "signalId": "546",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "502": {
     "description": "VIP Corridor Temperature High High",
@@ -5016,8 +4515,7 @@
     "signalId": "547",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "503": {
     "description": "VIP Corridor Temperature High",
@@ -5026,8 +4524,7 @@
     "signalId": "547",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "504": {
     "description": "VIP Cabin Temperature High High",
@@ -5036,8 +4533,7 @@
     "signalId": "548",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "505": {
     "description": "VIP Cabin Temperature High",
@@ -5046,8 +4542,7 @@
     "signalId": "548",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "506": {
     "description": "Master Cabin Temperature High High",
@@ -5056,8 +4551,7 @@
     "signalId": "549",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "507": {
     "description": "Master Cabin Temperature High",
@@ -5066,8 +4560,7 @@
     "signalId": "549",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "508": {
     "description": "Bridge Temperature High High",
@@ -5076,8 +4569,7 @@
     "signalId": "550",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "509": {
     "description": "Bridge Temperature High",
@@ -5086,8 +4578,7 @@
     "signalId": "550",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "510": {
     "description": "Captains Cabin Temperature High High",
@@ -5096,8 +4587,7 @@
     "signalId": "551",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "511": {
     "description": "Captains Cabin Temperature High",
@@ -5106,8 +4596,7 @@
     "signalId": "551",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "512": {
     "description": "Galley Temperature High High",
@@ -5116,8 +4605,7 @@
     "signalId": "552",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "513": {
     "description": "Galley Temperature High",
@@ -5126,8 +4614,7 @@
     "signalId": "552",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "514": {
     "description": "Store Cupboard Temperature High High",
@@ -5136,8 +4623,7 @@
     "signalId": "310",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "515": {
     "description": "Store Cupboard Temperature High",
@@ -5146,8 +4632,7 @@
     "signalId": "310",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "516": {
     "description": "Day Head Main Deck Guest Area Temperature High High",
@@ -5156,8 +4641,7 @@
     "signalId": "555",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "517": {
     "description": "Day Head Main Deck Guest Area Temperature High",
@@ -5166,8 +4650,7 @@
     "signalId": "555",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "518": {
     "description": "Emergency Batteries Insulation Fault Feedback",
@@ -5176,8 +4659,7 @@
     "signalId": "557",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "519": {
     "description": "Sky Lounge Doors & SOG  >  3 Kn",
@@ -5186,8 +4668,7 @@
     "signalId": "558",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "520": {
     "description": "Cranes Boat Deck High Oil Temperature",
@@ -5196,8 +4677,7 @@
     "signalId": "560",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "521": {
     "description": "Cranes Batteries Insulation Fault Feedback",
@@ -5206,8 +4686,7 @@
     "signalId": "562",
     "operator": "==",
     "condition": "1",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "522": {
     "description": "DAU8 Main Supply Lost",
@@ -5216,8 +4695,7 @@
     "signalId": "574",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "523": {
     "description": "DAU8 Emergency Supply Lost",
@@ -5226,8 +4704,7 @@
     "signalId": "575",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "524": {
     "description": "FUSE A1+ Blown DAU 8",
@@ -5236,8 +4713,7 @@
     "signalId": "576",
     "operator": "==",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "525": {
     "description": "Emergency Battery Voltage High High",
@@ -5246,8 +4722,7 @@
     "signalId": "577",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "526": {
     "description": "Emergency Battery Voltage High",
@@ -5256,8 +4731,7 @@
     "signalId": "577",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "527": {
     "description": "Emergency Battery Voltage Low",
@@ -5266,8 +4740,7 @@
     "signalId": "577",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "528": {
     "description": "Emergency Battery Voltage Low Low",
@@ -5276,8 +4749,7 @@
     "signalId": "577",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "529": {
     "description": "Cranes Battery Voltage High High",
@@ -5286,8 +4758,7 @@
     "signalId": "578",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "530": {
     "description": "Cranes Battery Voltage High",
@@ -5296,8 +4767,7 @@
     "signalId": "578",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "531": {
     "description": "Cranes Battery Voltage Low",
@@ -5306,8 +4776,7 @@
     "signalId": "578",
     "operator": "<",
     "condition": "L",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "532": {
     "description": "Cranes Battery Voltage Low Low",
@@ -5316,8 +4785,7 @@
     "signalId": "578",
     "operator": "<",
     "condition": "LL",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "533": {
     "description": "Temperature Radio Room High High",
@@ -5326,8 +4794,7 @@
     "signalId": "585",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "534": {
     "description": "Temperature Radio Room High",
@@ -5336,8 +4803,7 @@
     "signalId": "585",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "535": {
     "description": "Temperature Sky Lounge  High High",
@@ -5346,8 +4812,7 @@
     "signalId": "586",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "536": {
     "description": "Temperature Sky Lounge High",
@@ -5356,8 +4821,7 @@
     "signalId": "586",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "537": {
     "description": "Temperature Day Head Radio Room  High High",
@@ -5366,8 +4830,7 @@
     "signalId": "587",
     "operator": ">",
     "condition": "HH",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "538": {
     "description": "Temperature Day Head Radio Room High",
@@ -5376,8 +4839,7 @@
     "signalId": "587",
     "operator": ">",
     "condition": "H",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "539": {
     "description": "Consillium Fire : Unmuted Fire Alarms",
@@ -5386,8 +4848,7 @@
     "signalId": "10002",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "540": {
     "description": "Consillium Fire : Active Fire Alarms",
@@ -5396,8 +4857,7 @@
     "signalId": "10003",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "541": {
     "description": "Consillium Fire : Active Pre- Alarms",
@@ -5406,8 +4866,7 @@
     "signalId": "10004",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "542": {
     "description": "Consillium Fire : Faults on the System",
@@ -5416,8 +4875,7 @@
     "signalId": "10007",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "543": {
     "description": "Consillium Fire : Warnings on the System",
@@ -5426,8 +4884,7 @@
     "signalId": "10008",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "544": {
     "description": "FIre Alarm: Crew messroom",
@@ -5436,8 +4893,7 @@
     "signalId": "10019",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "545": {
     "description": "Disabled/Faulty device Consillium: Crew messroom",
@@ -5446,8 +4902,7 @@
     "signalId": "10020",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "546": {
     "description": "FIre Alarm: Suitcase store forward",
@@ -5456,8 +4911,7 @@
     "signalId": "10021",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "547": {
     "description": "Disabled/Faulty device Consillium: Suitcase store forward",
@@ -5466,8 +4920,7 @@
     "signalId": "10022",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "548": {
     "description": "FIre Alarm: Guest Cabin Stbd Fwd N 2",
@@ -5476,8 +4929,7 @@
     "signalId": "10023",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "549": {
     "description": "Disabled/Faulty device Consillium: Guest Cabin Stbd Fwd N 2",
@@ -5486,8 +4938,7 @@
     "signalId": "10024",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "550": {
     "description": "FIre Alarm: Guest Corridor",
@@ -5496,8 +4947,7 @@
     "signalId": "10025",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "551": {
     "description": "Disabled/Faulty device Consillium: Guest Corridor",
@@ -5506,8 +4956,7 @@
     "signalId": "10026",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "552": {
     "description": "FIre Alarm: Guest Cabin Stbd Mid N 4",
@@ -5516,8 +4965,7 @@
     "signalId": "10027",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "553": {
     "description": "Disabled/Faulty device Consillium: Guest Cabin Stbd Mid N 4",
@@ -5526,8 +4974,7 @@
     "signalId": "10028",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "554": {
     "description": "FIre Alarm: Bathroom Store",
@@ -5536,8 +4983,7 @@
     "signalId": "10029",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "555": {
     "description": "Disabled/Faulty device Consillium: Bathroom Store",
@@ -5546,8 +4992,7 @@
     "signalId": "10030",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "556": {
     "description": "FIre Alarm: Guest Cabin Stbd Aft N 6",
@@ -5556,8 +5001,7 @@
     "signalId": "10031",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "557": {
     "description": "Disabled/Faulty device Consillium: Guest Cabin Stbd Aft N 6",
@@ -5566,8 +5010,7 @@
     "signalId": "10032",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "558": {
     "description": "FIre Alarm: Suitcase Store Aft",
@@ -5576,8 +5019,7 @@
     "signalId": "10033",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "559": {
     "description": "Disabled/Faulty device Consillium: Suitcase Store Aft",
@@ -5586,8 +5028,7 @@
     "signalId": "10034",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "560": {
     "description": "FIre Alarm: Steering gear compartment",
@@ -5596,8 +5037,7 @@
     "signalId": "10035",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "561": {
     "description": "Disabled/Faulty device Consillium: Steering gear compartment",
@@ -5606,8 +5046,7 @@
     "signalId": "10036",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "562": {
     "description": "FIre Alarm: Lazzarette Stbd",
@@ -5616,8 +5055,7 @@
     "signalId": "10037",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "563": {
     "description": "Disabled/Faulty device Consillium: Lazzarette Stbd",
@@ -5626,8 +5064,7 @@
     "signalId": "10038",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "564": {
     "description": "FIre Alarm: Lazzarette Port",
@@ -5636,8 +5073,7 @@
     "signalId": "10039",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "565": {
     "description": "Disabled/Faulty device Consillium: Lazzarette Port",
@@ -5646,8 +5082,7 @@
     "signalId": "10040",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "566": {
     "description": "FIre Alarm: Guest Cabin Port Aft N 5",
@@ -5656,8 +5091,7 @@
     "signalId": "10041",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "567": {
     "description": "Disabled/Faulty device Consillium: Guest Cabin Port Aft N 5",
@@ -5666,8 +5100,7 @@
     "signalId": "10042",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "568": {
     "description": "FIre Alarm: Guest Cabin Port Mid N 3",
@@ -5676,8 +5109,7 @@
     "signalId": "10043",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "569": {
     "description": "Disabled/Faulty device Consillium: Guest Cabin Port Mid N 3",
@@ -5686,8 +5118,7 @@
     "signalId": "10044",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "570": {
     "description": "FIre Alarm: Guest Cabin Port Fwd N 1",
@@ -5696,8 +5127,7 @@
     "signalId": "10045",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "571": {
     "description": "Disabled/Faulty device Consillium: Guest Cabin Port Fwd N 1",
@@ -5706,8 +5136,7 @@
     "signalId": "10046",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "572": {
     "description": "FIre Alarm: Laundry",
@@ -5716,8 +5145,7 @@
     "signalId": "10047",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "573": {
     "description": "Disabled/Faulty device Consillium: Laundry",
@@ -5726,8 +5154,7 @@
     "signalId": "10048",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "574": {
     "description": "FIre Alarm: Engineers Cabin",
@@ -5736,8 +5163,7 @@
     "signalId": "10049",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "575": {
     "description": "Disabled/Faulty device Consillium: Engineers Cabin",
@@ -5746,8 +5172,7 @@
     "signalId": "10050",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "576": {
     "description": "FIre Alarm: Crew Cabin Port Aft N 4",
@@ -5756,8 +5181,7 @@
     "signalId": "10051",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "577": {
     "description": "Disabled/Faulty device Consillium: Crew Cabin Port Aft N 4",
@@ -5766,8 +5190,7 @@
     "signalId": "10052",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "578": {
     "description": "FIre Alarm: Crew Cabin Port Mid N 2",
@@ -5776,8 +5199,7 @@
     "signalId": "10053",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "579": {
     "description": "Disabled/Faulty device Consillium: Crew Cabin Port Mid N 2",
@@ -5786,8 +5208,7 @@
     "signalId": "10054",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "580": {
     "description": "FIre Alarm: Forepeak",
@@ -5796,8 +5217,7 @@
     "signalId": "10055",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "581": {
     "description": "Disabled/Faulty device Consillium: Forepeak",
@@ -5806,8 +5226,7 @@
     "signalId": "10056",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "582": {
     "description": "Fire Alarm: Spares Locker Fwd",
@@ -5816,8 +5235,7 @@
     "signalId": "10057",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "583": {
     "description": "Disabled/Faulty device Consillium: Spares Locker Fwd",
@@ -5826,8 +5244,7 @@
     "signalId": "10058",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "584": {
     "description": "FIre Alarm: Crew Cabin Fwd N 1",
@@ -5836,8 +5253,7 @@
     "signalId": "10059",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "585": {
     "description": "Disabled/Faulty device Consillium: Crew Cabin Fwd N 1",
@@ -5846,8 +5262,7 @@
     "signalId": "10060",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "586": {
     "description": "FIre Alarm: Crew Corridor Fwd",
@@ -5856,8 +5271,7 @@
     "signalId": "10061",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "587": {
     "description": "Disabled/Faulty device Consillium: Crew Corridor Fwd",
@@ -5866,8 +5280,7 @@
     "signalId": "10062",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "588": {
     "description": "FIre Alarm: Crew Cabin Stbd Mid N 3",
@@ -5876,8 +5289,7 @@
     "signalId": "10063",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "589": {
     "description": "Disabled/Faulty device Consillium: Crew Cabin Stbd Mid N 3",
@@ -5886,8 +5298,7 @@
     "signalId": "10064",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "590": {
     "description": "FIre Alarm: Crew Cabin Stbd Aft N 5",
@@ -5896,8 +5307,7 @@
     "signalId": "10065",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "591": {
     "description": "Disabled/Faulty device Consillium: Crew Cabin Stbd Aft N 5",
@@ -5906,8 +5316,7 @@
     "signalId": "10066",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "592": {
     "description": "FIre Alarm: Crew Corridor Aft",
@@ -5916,8 +5325,7 @@
     "signalId": "10067",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "593": {
     "description": "Disabled/Faulty device Consillium: Crew Corridor Aft",
@@ -5926,8 +5334,7 @@
     "signalId": "10068",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "594": {
     "description": "FIre Alarm: Crew Bilge Fwd",
@@ -5936,8 +5343,7 @@
     "signalId": "10069",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "595": {
     "description": "Disabled/Faulty device Consillium: Crew Bilge Fwd",
@@ -5946,8 +5352,7 @@
     "signalId": "10070",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "596": {
     "description": "FIre Alarm: Crew Bilge Aft",
@@ -5956,8 +5361,7 @@
     "signalId": "10071",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "597": {
     "description": "Disabled/Faulty device Consillium: Crew Bilge Aft",
@@ -5966,8 +5370,7 @@
     "signalId": "10072",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "598": {
     "description": "FIre Alarm: Suitcase Store Aft",
@@ -5976,8 +5379,7 @@
     "signalId": "10073",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "599": {
     "description": "Disabled/Faulty device Consillium: Suitcase Store Aft",
@@ -5986,8 +5388,7 @@
     "signalId": "10074",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "600": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew messroom",
@@ -5996,8 +5397,7 @@
     "signalId": "10075",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "601": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew messroom",
@@ -6006,8 +5406,7 @@
     "signalId": "10076",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "602": {
     "description": "Consillium Short Circuit Isolator NOT OK: Suitaces store forward",
@@ -6016,8 +5415,7 @@
     "signalId": "10077",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "603": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Suitaces store forward",
@@ -6026,8 +5424,7 @@
     "signalId": "10078",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "604": {
     "description": "Consillium Short Circuit Isolator NOT OK: Guest Cabin Stbd Fwd N 2",
@@ -6036,8 +5433,7 @@
     "signalId": "10079",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "605": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Guest Cabin Stbd Fwd N 2",
@@ -6046,8 +5442,7 @@
     "signalId": "10080",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "606": {
     "description": "Consillium Short Circuit Isolator NOT OK: Guest Corridor",
@@ -6056,8 +5451,7 @@
     "signalId": "10081",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "607": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Guest Corridor",
@@ -6066,8 +5460,7 @@
     "signalId": "10082",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "608": {
     "description": "Consillium Short Circuit Isolator NOT OK: Guest Cabin Stbd Mid N 4",
@@ -6076,8 +5469,7 @@
     "signalId": "10083",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "609": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Guest Cabin Stbd Mid N 4",
@@ -6086,8 +5478,7 @@
     "signalId": "10084",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "610": {
     "description": "Consillium Short Circuit Isolator NOT OK: Bathroom Store",
@@ -6096,8 +5487,7 @@
     "signalId": "10085",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "611": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Bathroom Store",
@@ -6106,8 +5496,7 @@
     "signalId": "10086",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "612": {
     "description": "Consillium Short Circuit Isolator NOT OK: Guest Cabin Stbd Aft N 6",
@@ -6116,8 +5505,7 @@
     "signalId": "10087",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "613": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Guest Cabin Stbd Aft N 6",
@@ -6126,8 +5514,7 @@
     "signalId": "10088",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "614": {
     "description": "Consillium Short Circuit Isolator NOT OK: Suitcase Store Aft",
@@ -6136,8 +5523,7 @@
     "signalId": "10089",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "615": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Suitcase Store Aft",
@@ -6146,8 +5532,7 @@
     "signalId": "10090",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "616": {
     "description": "Consillium Short Circuit Isolator NOT OK: Steering gear compartment",
@@ -6156,8 +5541,7 @@
     "signalId": "10091",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "617": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Steering gear compartment",
@@ -6166,8 +5550,7 @@
     "signalId": "10092",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "618": {
     "description": "Consillium Short Circuit Isolator NOT OK: Lazerette Stbd",
@@ -6176,8 +5559,7 @@
     "signalId": "10093",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "619": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Lazerette Stbd",
@@ -6186,8 +5568,7 @@
     "signalId": "10094",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "620": {
     "description": "Consillium Short Circuit Isolator NOT OK: Lazerette Port",
@@ -6196,8 +5577,7 @@
     "signalId": "10095",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "621": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Lazerette Port",
@@ -6206,8 +5586,7 @@
     "signalId": "10096",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "622": {
     "description": "Consillium Short Circuit Isolator NOT OK: Guest Cabin Port Aft N 5",
@@ -6216,8 +5595,7 @@
     "signalId": "10097",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "623": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Guest Cabin Port Aft N 5",
@@ -6226,8 +5604,7 @@
     "signalId": "10098",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "624": {
     "description": "Consillium Short Circuit Isolator NOT OK: Guest Cabin Port Mid N 3",
@@ -6236,8 +5613,7 @@
     "signalId": "10099",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "625": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Guest Cabin Port Mid N 3",
@@ -6246,8 +5622,7 @@
     "signalId": "10100",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "626": {
     "description": "Consillium Short Circuit Isolator NOT OK: Guest Cabin Port Fwd N 1",
@@ -6256,8 +5631,7 @@
     "signalId": "10101",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "627": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Guest Cabin Port Fwd N 1",
@@ -6266,8 +5640,7 @@
     "signalId": "10102",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "628": {
     "description": "Consillium Short Circuit Isolator NOT OK: Laundry",
@@ -6276,8 +5649,7 @@
     "signalId": "10103",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "629": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Laundry",
@@ -6286,8 +5658,7 @@
     "signalId": "10104",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "630": {
     "description": "Consillium Short Circuit Isolator NOT OK: Engineers Cabin",
@@ -6296,8 +5667,7 @@
     "signalId": "10105",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "631": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Engineers Cabin",
@@ -6306,8 +5676,7 @@
     "signalId": "10106",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "632": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Cabin Port Aft N 4",
@@ -6316,8 +5685,7 @@
     "signalId": "10107",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "633": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Cabin Port Aft N 4",
@@ -6326,8 +5694,7 @@
     "signalId": "10108",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "634": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Cabin Port Mid N 2",
@@ -6336,8 +5703,7 @@
     "signalId": "10109",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "635": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Cabin Port Mid N 2",
@@ -6346,8 +5712,7 @@
     "signalId": "10110",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "636": {
     "description": "Consillium Short Circuit Isolator NOT OK: Forepeak",
@@ -6356,8 +5721,7 @@
     "signalId": "10111",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "637": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Forepeak",
@@ -6366,8 +5730,7 @@
     "signalId": "10112",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "638": {
     "description": "Consillium Short Circuit Isolator NOT OK: Spares Locker Fwd",
@@ -6376,8 +5739,7 @@
     "signalId": "10113",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "639": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Spares Locker Fwd",
@@ -6386,8 +5748,7 @@
     "signalId": "10114",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "640": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Cabin Fwd N 1",
@@ -6396,8 +5757,7 @@
     "signalId": "10115",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "641": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Cabin Fwd N 1",
@@ -6406,8 +5766,7 @@
     "signalId": "10116",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "642": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Passage Forward",
@@ -6416,8 +5775,7 @@
     "signalId": "10117",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "643": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Passage Forward",
@@ -6426,8 +5784,7 @@
     "signalId": "10118",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "644": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Cabin Stbd Mid N 3",
@@ -6436,8 +5793,7 @@
     "signalId": "10119",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "645": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Cabin Stbd Mid N 3",
@@ -6446,8 +5802,7 @@
     "signalId": "10120",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "646": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Cabin Stbd Aft N 5",
@@ -6456,8 +5811,7 @@
     "signalId": "10121",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "647": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Cabin Stbd Aft N 5",
@@ -6466,8 +5820,7 @@
     "signalId": "10122",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "648": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Corridor Aft",
@@ -6476,8 +5829,7 @@
     "signalId": "10123",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "649": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Corridor Aft",
@@ -6486,8 +5838,7 @@
     "signalId": "10124",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "650": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Bilge Forward",
@@ -6496,8 +5847,7 @@
     "signalId": "10125",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "651": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Bilge Forward",
@@ -6506,8 +5856,7 @@
     "signalId": "10126",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "652": {
     "description": "FIRE SCI STAT Crew Bilge Aft",
@@ -6516,8 +5865,7 @@
     "signalId": "10127",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "653": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Bilge Aft",
@@ -6526,8 +5874,7 @@
     "signalId": "10128",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "654": {
     "description": "FIre Alarm: MCP Lazzarette",
@@ -6536,8 +5883,7 @@
     "signalId": "10129",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "655": {
     "description": "FIRE MCP DISA FAULT Lazzarette",
@@ -6546,8 +5892,7 @@
     "signalId": "10130",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "656": {
     "description": "FIre Alarm: MCP Crew Corridor Forward",
@@ -6556,8 +5901,7 @@
     "signalId": "10131",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "657": {
     "description": "FIRE MCP DISA FAULT Crew Corridor Forward",
@@ -6566,8 +5910,7 @@
     "signalId": "10132",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "658": {
     "description": "FIre Alarm: MCP Suitcase Store Fwd",
@@ -6576,8 +5919,7 @@
     "signalId": "10133",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "659": {
     "description": "FIRE MCP DISA FAULT Suitcase Store Fwd",
@@ -6586,8 +5928,7 @@
     "signalId": "10134",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "660": {
     "description": "FIre Alarm: MCP Crew corridor by stairs",
@@ -6596,8 +5937,7 @@
     "signalId": "10135",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "661": {
     "description": "FIRE MCP DISA FAULT Crew corridor by stairs",
@@ -6606,8 +5946,7 @@
     "signalId": "10136",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "662": {
     "description": "FIRE MCP UNIT Wheelhouse Stbd",
@@ -6616,8 +5955,7 @@
     "signalId": "10137",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "663": {
     "description": "FIRE MCP DISA FAULT Wheelhouse Stbd",
@@ -6626,8 +5964,7 @@
     "signalId": "10138",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "664": {
     "description": "FIRE MCP UNIT Wheelhouse Port",
@@ -6636,8 +5973,7 @@
     "signalId": "10139",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "665": {
     "description": "FIRE MCP DISA FAULT Wheelhouse Port",
@@ -6646,8 +5982,7 @@
     "signalId": "10140",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "666": {
     "description": "FIRE MCP UNIT Crew Stair",
@@ -6656,8 +5991,7 @@
     "signalId": "10141",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "667": {
     "description": "FIRE MCP DISA FAULT Crew Stair",
@@ -6666,8 +6000,7 @@
     "signalId": "10142",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "668": {
     "description": "FIre Alarm: Wheelhouse console",
@@ -6676,8 +6009,7 @@
     "signalId": "10143",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "669": {
     "description": "Disabled/Faulty device Consillium: Wheelhouse console",
@@ -6686,8 +6018,7 @@
     "signalId": "10144",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "670": {
     "description": "FIre Alarm: Wheelhouse",
@@ -6696,8 +6027,7 @@
     "signalId": "10145",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "671": {
     "description": "Disabled/Faulty device Consillium: Wheelhouse",
@@ -6706,8 +6036,7 @@
     "signalId": "10146",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "672": {
     "description": "FIre Alarm: Captains Cabin",
@@ -6716,8 +6045,7 @@
     "signalId": "10147",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "673": {
     "description": "Disabled/Faulty device Consillium: Captains Cabin",
@@ -6726,8 +6054,7 @@
     "signalId": "10148",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "674": {
     "description": "FIre Alarm: Sky Lounge",
@@ -6736,8 +6063,7 @@
     "signalId": "10149",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "675": {
     "description": "Disabled/Faulty device Consillium: Sky Lounge",
@@ -6746,8 +6072,7 @@
     "signalId": "10150",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "676": {
     "description": "FIre Alarm: Upper Guess Stair Lobby",
@@ -6756,8 +6081,7 @@
     "signalId": "10151",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "677": {
     "description": "Disabled/Faulty device Consillium: Upper Guess Stair Lobby",
@@ -6766,8 +6090,7 @@
     "signalId": "10152",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "678": {
     "description": "FIre Alarm: Upper Day Head",
@@ -6776,8 +6099,7 @@
     "signalId": "10153",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "679": {
     "description": "Disabled/Faulty device Consillium: Upper Day Head",
@@ -6786,8 +6108,7 @@
     "signalId": "10154",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "680": {
     "description": "FIre Alarm: Chart and Radio Room",
@@ -6796,8 +6117,7 @@
     "signalId": "10155",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "681": {
     "description": "Disabled/Faulty device Consillium: Chart and Radio Room",
@@ -6806,8 +6126,7 @@
     "signalId": "10156",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "682": {
     "description": "FIre Alarm: Owners Stateroom",
@@ -6816,8 +6135,7 @@
     "signalId": "10157",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "683": {
     "description": "Disabled/Faulty device Consillium: Owners Stateroom",
@@ -6826,8 +6144,7 @@
     "signalId": "10158",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "684": {
     "description": "FIre Alarm: VIP Guest Stateroom",
@@ -6836,8 +6153,7 @@
     "signalId": "10159",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "685": {
     "description": "Disabled/Faulty device Consillium: VIP Guest Stateroom",
@@ -6846,8 +6162,7 @@
     "signalId": "10160",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "686": {
     "description": "FIre Alarm: Galley",
@@ -6856,8 +6171,7 @@
     "signalId": "10161",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "687": {
     "description": "Disabled/Faulty device Consillium: Galley",
@@ -6866,8 +6180,7 @@
     "signalId": "10162",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "688": {
     "description": "FIre Alarm: Crew Stair",
@@ -6876,8 +6189,7 @@
     "signalId": "10163",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "689": {
     "description": "Disabled/Faulty device Consillium: Crew Stair",
@@ -6886,8 +6198,7 @@
     "signalId": "10164",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "690": {
     "description": "FIre Alarm: Pantry",
@@ -6896,8 +6207,7 @@
     "signalId": "10165",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "691": {
     "description": "Disabled/Faulty device Consillium: Pantry",
@@ -6906,8 +6216,7 @@
     "signalId": "10166",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "692": {
     "description": "FIre Alarm: Main Lounge Forward",
@@ -6916,8 +6225,7 @@
     "signalId": "10167",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "693": {
     "description": "Disabled/Faulty device Consillium: Main Lounge Forward",
@@ -6926,8 +6234,7 @@
     "signalId": "10168",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "694": {
     "description": "FIre Alarm: Main Lounge Centre",
@@ -6936,8 +6243,7 @@
     "signalId": "10169",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "695": {
     "description": "Disabled/Faulty device Consillium: Main Lounge Centre",
@@ -6946,8 +6252,7 @@
     "signalId": "10170",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "696": {
     "description": "FIre Alarm: Main Lounge Aft",
@@ -6956,8 +6261,7 @@
     "signalId": "10171",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "697": {
     "description": "Disabled/Faulty device Consillium: Main Lounge Aft",
@@ -6966,8 +6270,7 @@
     "signalId": "10172",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "698": {
     "description": "FIre Alarm: Lower Dayhead",
@@ -6976,8 +6279,7 @@
     "signalId": "10173",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "699": {
     "description": "Disabled/Faulty device Consillium: Lower Dayhead",
@@ -6986,8 +6288,7 @@
     "signalId": "10174",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "700": {
     "description": "FIre Alarm: Lower Guest Stair Lobby",
@@ -6996,8 +6297,7 @@
     "signalId": "10175",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "701": {
     "description": "Disabled/Faulty device Consillium: Lower Guest Stair Lobby",
@@ -7006,8 +6306,7 @@
     "signalId": "10176",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "702": {
     "description": "FIre Alarm: Master VIP Corridor",
@@ -7016,8 +6315,7 @@
     "signalId": "10177",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "703": {
     "description": "Disabled/Faulty device Consillium: Master VIP Corridor",
@@ -7026,8 +6324,7 @@
     "signalId": "10178",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "704": {
     "description": "Consillium Short Circuit Isolator NOT OK: Wheelhouse console",
@@ -7036,8 +6333,7 @@
     "signalId": "10179",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "705": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Wheelhouse console",
@@ -7046,8 +6342,7 @@
     "signalId": "10180",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "706": {
     "description": "Consillium Short Circuit Isolator NOT OK: Wheelhouse",
@@ -7056,8 +6351,7 @@
     "signalId": "10181",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "707": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Wheelhouse",
@@ -7066,8 +6360,7 @@
     "signalId": "10182",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "708": {
     "description": "Consillium Short Circuit Isolator NOT OK: Captains Cabin",
@@ -7076,8 +6369,7 @@
     "signalId": "10183",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "709": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Captains Cabin",
@@ -7086,8 +6378,7 @@
     "signalId": "10184",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "710": {
     "description": "Consillium Short Circuit Isolator NOT OK: Sky Lounge",
@@ -7096,8 +6387,7 @@
     "signalId": "10185",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "711": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Sky Lounge",
@@ -7106,8 +6396,7 @@
     "signalId": "10186",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "712": {
     "description": "Consillium Short Circuit Isolator NOT OK: Upper Guest Stair Lobby",
@@ -7116,8 +6405,7 @@
     "signalId": "10187",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "713": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Upper Guest Stair Lobby",
@@ -7126,8 +6414,7 @@
     "signalId": "10188",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "714": {
     "description": "Consillium Short Circuit Isolator NOT OK: Upper Dayhead",
@@ -7136,8 +6423,7 @@
     "signalId": "10189",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "715": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Upper Dayhead",
@@ -7146,8 +6432,7 @@
     "signalId": "10190",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "716": {
     "description": "Consillium Short Circuit Isolator NOT OK: Chart and Radio Room",
@@ -7156,8 +6441,7 @@
     "signalId": "10191",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "717": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Chart and Radio Room",
@@ -7166,8 +6450,7 @@
     "signalId": "10192",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "718": {
     "description": "Consillium Short Circuit Isolator NOT OK: Owners Stateroom",
@@ -7176,8 +6459,7 @@
     "signalId": "10193",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "719": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Owners Stateroom",
@@ -7186,8 +6468,7 @@
     "signalId": "10194",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "720": {
     "description": "Consillium Short Circuit Isolator NOT OK: VIP Guest Stateroom",
@@ -7196,8 +6477,7 @@
     "signalId": "10195",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "721": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: VIP Guest Stateroom",
@@ -7206,8 +6486,7 @@
     "signalId": "10196",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "722": {
     "description": "Consillium Short Circuit Isolator NOT OK: Galley",
@@ -7216,8 +6495,7 @@
     "signalId": "10197",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "723": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Galley",
@@ -7226,8 +6504,7 @@
     "signalId": "10198",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "724": {
     "description": "Consillium Short Circuit Isolator NOT OK: Crew Stair",
@@ -7236,8 +6513,7 @@
     "signalId": "10199",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "725": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Crew Stair",
@@ -7246,8 +6522,7 @@
     "signalId": "10200",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "726": {
     "description": "Consillium Short Circuit Isolator NOT OK: Pantry",
@@ -7256,8 +6531,7 @@
     "signalId": "10201",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "727": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Pantry",
@@ -7266,8 +6540,7 @@
     "signalId": "10202",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "728": {
     "description": "Consillium Short Circuit Isolator NOT OK: Main Lounge Forward",
@@ -7276,8 +6549,7 @@
     "signalId": "10203",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "729": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Main Lounge Forward",
@@ -7286,8 +6558,7 @@
     "signalId": "10204",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "730": {
     "description": "Consillium Short Circuit Isolator NOT OK: Main Lounge Centre",
@@ -7296,8 +6567,7 @@
     "signalId": "10205",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "731": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Main Lounge Centre",
@@ -7306,8 +6576,7 @@
     "signalId": "10206",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "732": {
     "description": "Consillium Short Circuit Isolator NOT OK: Main Lounge Aft",
@@ -7316,8 +6585,7 @@
     "signalId": "10207",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "733": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Main Lounge Aft",
@@ -7326,8 +6594,7 @@
     "signalId": "10208",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "734": {
     "description": "Consillium Short Circuit Isolator NOT OK: Lower Dayhead",
@@ -7336,8 +6603,7 @@
     "signalId": "10209",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "735": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Lower Dayhead",
@@ -7346,8 +6612,7 @@
     "signalId": "10210",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "736": {
     "description": "Consillium Short Circuit Isolator NOT OK: Lower Guest Stair Lobby",
@@ -7356,8 +6621,7 @@
     "signalId": "10211",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "737": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Lower Guest Stair Lobby",
@@ -7366,8 +6630,7 @@
     "signalId": "10212",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "738": {
     "description": "Consillium Short Circuit Isolator NOT OK: Master VIP Corridor",
@@ -7376,8 +6639,7 @@
     "signalId": "10213",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "739": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Master VIP Corridor",
@@ -7386,8 +6648,7 @@
     "signalId": "10214",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "740": {
     "description": "FIre Alarm: MCP Engine Room Aft",
@@ -7396,8 +6657,7 @@
     "signalId": "10215",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "741": {
     "description": "FIRE MCP DISA FAULT Engine Room Aft",
@@ -7406,8 +6666,7 @@
     "signalId": "10216",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "742": {
     "description": "FIre Alarm: Engine room timer",
@@ -7416,8 +6675,7 @@
     "signalId": "10217",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "743": {
     "description": "Disabled/Faulty device Consillium: Engine room timer",
@@ -7426,8 +6684,7 @@
     "signalId": "10218",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "744": {
     "description": "FIre Alarm: MCP Engine Room Port",
@@ -7436,8 +6693,7 @@
     "signalId": "10219",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "745": {
     "description": "FIRE MCP DISA FAULT Engine Room Port",
@@ -7446,8 +6702,7 @@
     "signalId": "10220",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "746": {
     "description": "FIre Alarm: Engine room port FWD",
@@ -7456,8 +6711,7 @@
     "signalId": "10221",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "747": {
     "description": "Disabled/Faulty device Consillium: Engine room port FWD",
@@ -7466,8 +6720,7 @@
     "signalId": "10222",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "748": {
     "description": "FIre Alarm: Engine room Stbd FWD",
@@ -7476,8 +6729,7 @@
     "signalId": "10223",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "749": {
     "description": "Disabled/Faulty device Consillium: Engine room Stbd FWD",
@@ -7486,8 +6738,7 @@
     "signalId": "10224",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "750": {
     "description": "FIre Alarm: Funnel",
@@ -7496,8 +6747,7 @@
     "signalId": "10225",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "751": {
     "description": "Disabled/Faulty device Consillium: Funnel",
@@ -7506,8 +6756,7 @@
     "signalId": "10226",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "752": {
     "description": "FIre Alarm: Jacuzzi",
@@ -7516,8 +6765,7 @@
     "signalId": "10227",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "753": {
     "description": "Disabled/Faulty device Consillium: Jacuzzi",
@@ -7526,8 +6774,7 @@
     "signalId": "10228",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "754": {
     "description": "FIre Alarm: Engine room Stbd Aft",
@@ -7536,8 +6783,7 @@
     "signalId": "10229",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "755": {
     "description": "Disabled/Faulty device Consillium: Engine room Stbd Aft",
@@ -7546,8 +6792,7 @@
     "signalId": "10230",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "756": {
     "description": "FIre Alarm: Engine room port Aft",
@@ -7556,8 +6801,7 @@
     "signalId": "10231",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "757": {
     "description": "Disabled/Faulty device Consillium: Engine room port Aft",
@@ -7566,8 +6810,7 @@
     "signalId": "10232",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "758": {
     "description": "FIre Alarm: Engine RM Office",
@@ -7576,8 +6819,7 @@
     "signalId": "10233",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "759": {
     "description": "Disabled/Faulty device Consillium: Engine RM Office",
@@ -7586,8 +6828,7 @@
     "signalId": "10234",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "760": {
     "description": "FIre Alarm: PORT GENERATOR",
@@ -7596,8 +6837,7 @@
     "signalId": "10235",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "761": {
     "description": "Disabled/Faulty device Consillium: PORT GENERATOR",
@@ -7606,8 +6846,7 @@
     "signalId": "10236",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "762": {
     "description": "FIre Alarm: STARBOARD GENERATOR",
@@ -7616,8 +6855,7 @@
     "signalId": "10237",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "763": {
     "description": "Disabled/Faulty device Consillium: STARBOARD GENERATOR",
@@ -7626,8 +6864,7 @@
     "signalId": "10238",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "764": {
     "description": "FIre Alarm: MCP Engine RM Office",
@@ -7636,8 +6873,7 @@
     "signalId": "10239",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "765": {
     "description": "FIRE MCP DISA FAULT Engine RM Office",
@@ -7646,8 +6882,7 @@
     "signalId": "10240",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "766": {
     "description": "Consillium Short Circuit Isolator NOT OK: Engine RM Office",
@@ -7656,8 +6891,7 @@
     "signalId": "10241",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "767": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Engine RM Office",
@@ -7666,8 +6900,7 @@
     "signalId": "10242",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "768": {
     "description": "Consillium Short Circuit Isolator NOT OK: PORT GENERATOR",
@@ -7676,8 +6909,7 @@
     "signalId": "10243",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "769": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: PORT GENERATOR",
@@ -7686,8 +6918,7 @@
     "signalId": "10244",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "770": {
     "description": "Consillium Short Circuit Isolator NOT OK: STARBOARD GENERATOR",
@@ -7696,8 +6927,7 @@
     "signalId": "10245",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "771": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: STARBOARD GENERATOR",
@@ -7706,8 +6936,7 @@
     "signalId": "10246",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "772": {
     "description": "Consillium Short Circuit Isolator NOT OK: Engine room port FWD",
@@ -7716,8 +6945,7 @@
     "signalId": "10247",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "773": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Engine room port FWD",
@@ -7726,8 +6954,7 @@
     "signalId": "10248",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "774": {
     "description": "Consillium Short Circuit Isolator NOT OK: Engine room stbd Fwd",
@@ -7736,8 +6963,7 @@
     "signalId": "10249",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "775": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Engine room stbd Fwd",
@@ -7746,8 +6972,7 @@
     "signalId": "10250",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "776": {
     "description": "Consillium Short Circuit Isolator NOT OK: Funnel",
@@ -7756,8 +6981,7 @@
     "signalId": "10251",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "777": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Funnel",
@@ -7766,8 +6990,7 @@
     "signalId": "10252",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "778": {
     "description": "Consillium Short Circuit Isolator NOT OK: Jacuzzi",
@@ -7776,8 +6999,7 @@
     "signalId": "10253",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   },
   "779": {
     "description": "Consillium Short Circuit Isolator Disabled/Faulty: Jacuzzi",
@@ -7786,7 +7008,6 @@
     "signalId": "10254",
     "operator": ">",
     "condition": "0",
-    "delay": "500",
-    "inhibit": "1"
+    "delay": "500"
   }
 }

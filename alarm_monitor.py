@@ -543,7 +543,7 @@ class AlarmMonitor:
     
     async def _read_alarm_array(self) -> Dict[str, int]:
         """
-        Lee el array completo arrAlarmState del PLC.
+        Lee el array completo arrAlarmsStates del PLC (GlobalOPC).
         
         Returns:
             Diccionario con formato { "alarm_id": state }
@@ -561,7 +561,7 @@ class AlarmMonitor:
                     array_values = array_node.get_value()
                     return array_values
                 except Exception as e:
-                    logger.debug(f"⚠️ Error leyendo array arrAlarmState: {e}")
+                    logger.debug(f"⚠️ Error leyendo array arrAlarmsStates: {e}")
                     return None
             
             # Ejecutar en thread pool para no bloquear
@@ -572,7 +572,7 @@ class AlarmMonitor:
                 return alarms
             
             # El array contiene números que representan el estado de cada alarma
-            # arrAlarmState[0] = estado de la alarma con ID "1"
+            # arrAlarmsStates[0] = estado de la alarma con ID "1"
             if isinstance(array_values, (list, tuple)):
                 for index, value in enumerate(array_values):
                     alarm_id = str(index + 1)

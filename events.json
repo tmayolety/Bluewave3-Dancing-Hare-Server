@@ -630,7 +630,7 @@
     "position": ""
   },
   "64": {
-    "description": "PLC Eaton Modbus TCP Server Connected",
+    "description": "Load Default Requested",
     "group": "AMS",
     "signalId": "",
     "operator": "==",
@@ -640,7 +640,7 @@
     "position": ""
   },
   "65": {
-    "description": "Consilium Modbus TCP Server Connected",
+    "description": "Spare",
     "group": "AMS",
     "signalId": "",
     "operator": "==",
@@ -650,7 +650,7 @@
     "position": ""
   },
   "66": {
-    "description": "NMEA Modbus TCP Server Connected",
+    "description": "Spare",
     "group": "AMS",
     "signalId": "",
     "operator": "==",
@@ -660,7 +660,7 @@
     "position": ""
   },
   "67": {
-    "description": "ASEA Master Modbus TCP Server Connected",
+    "description": "Spare",
     "group": "AMS",
     "signalId": "",
     "operator": "==",
@@ -670,7 +670,7 @@
     "position": ""
   },
   "68": {
-    "description": "ASEA Slave Modbus TCP Server Connected",
+    "description": "Spare",
     "group": "AMS",
     "signalId": "",
     "operator": "==",
@@ -680,7 +680,7 @@
     "position": ""
   },
   "69": {
-    "description": "Aventics ME1 Modbus TCP Server Connected",
+    "description": "Spare",
     "group": "AMS",
     "signalId": "",
     "operator": "==",
@@ -690,7 +690,7 @@
     "position": ""
   },
   "70": {
-    "description": "Aventics ME2 Modbus TCP Server Connected",
+    "description": "Spare",
     "group": "AMS",
     "signalId": "",
     "operator": "==",

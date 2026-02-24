@@ -352,6 +352,6 @@ Este script muestra ejemplos de:
 ### No se registran cambios de estado
 
 1. Verifica que el monitor esté corriendo y conectado al PLC
-2. Verifica que el PLC esté enviando datos en `arrAlarmState`
+2. Verifica que el PLC esté enviando datos en `arrAlarmsStates` (GlobalOPC)
 3. Verifica los logs del monitor para ver si hay errores
 4. Verifica que las alarmas estén cambiando de estado en el PLC

@@ -13,18 +13,20 @@ PLC_PORT: int = int(os.getenv("PLC_PORT", "4840"))
 PLC_USERNAME: str = os.getenv("PLC_USERNAME", "admin")
 PLC_PASSWORD: str = os.getenv("PLC_PASSWORD", "wago")
 OPCUA_NAMESPACE: int = int(os.getenv("OPCUA_NAMESPACE", "4"))
+# Mismo path que el AMS: Application._GlobalOPC (arrays arrDigitalValues, arrRealValues, arrAlarmsStates, etc.)
 OPCUA_GLOBALVARS_BASE_PATH: str = os.getenv(
     "OPCUA_GLOBALVARS_BASE_PATH",
-    "|var|WAGO 750-8213 PFC200 G2 2ETH CAN.Application.GlobalOPC"
+    "|var|WAGO 750-8213 PFC200 G2 2ETH CAN.Application._GlobalOPC"
 )
 OPCUA_ALARMS_BASE_PATH: str = os.getenv(
     "OPCUA_ALARMS_BASE_PATH",
-    "|var|WAGO 750-8213 PFC200 G2 2ETH CAN.Application.GlobalOPC"
+    "|var|WAGO 750-8213 PFC200 G2 2ETH CAN.Application._GlobalOPC"
 )
 OPCUA_ALARM_ARRAY_NAME: str = os.getenv("OPCUA_ALARM_ARRAY_NAME", "arrAlarmsStates")
+# Eventos: mismo dispositivo GlobalOPC por defecto; en otros entornos puede ser GlobalAlarms (750-8210)
 OPCUA_EVENTS_BASE_PATH: str = os.getenv(
     "OPCUA_EVENTS_BASE_PATH",
-    "|var|WAGO 750-8213 PFC200 G2 2ETH CAN.Application.GlobalOPC"
+    "|var|WAGO 750-8213 PFC200 G2 2ETH CAN.Application._GlobalOPC"
 )
 OPCUA_EVENTS_ARRAY_NAME: str = os.getenv("OPCUA_EVENTS_ARRAY_NAME", "arrEvents")
 OPCUA_ANALOG_ARRAY_NAME: str = os.getenv("OPCUA_ANALOG_ARRAY_NAME", "arrRealValues")
