@@ -28,6 +28,7 @@ from config import (
     OPCUA_EVENTS_ARRAY_NAME,
     OPCUA_ANALOG_ARRAY_NAME,
     USE_SIGNAL_ID_AS_INDEX,
+    OPCUA_EATON_STATE_SIGNAL,
 )
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -55,7 +56,7 @@ ALARMS_FILE = os.path.join(os.path.dirname(__file__), "alarms.json")
 # Archivo de eventos (catálogo)
 EVENTS_FILE = os.path.join(os.path.dirname(__file__), "events.json")
 
-# Arrays de terceros (mixtos digital/analógico)
+# Arrays de terceros (mixtos digital/analógico) — mismos nombres de nodo que el AMS (Display)
 THIRD_PARTY_ARRAYS = [
     {
         "key": "consilium",
@@ -82,6 +83,31 @@ THIRD_PARTY_ARRAYS = [
         "node_name": "arrME",
         "prefer_position": True,
         "use_sequential_when_no_position": True
+    },
+    {
+        "key": "murphy",
+        "file": "murphy.json",
+        "node_name": "arrGenerators",
+        "prefer_position": True,
+        "use_sequential_when_no_position": True
+    },
+    {
+        "key": "aliveSystems",
+        "file": "aliveSystems.json",
+        "node_name": "arrModbusSlavesStates",
+        "prefer_position": True
+    },
+    {
+        "key": "canopenStates",
+        "file": "canopen-states.json",
+        "node_name": "arrCanOpenStates",
+        "prefer_position": True
+    },
+    {
+        "key": "sysWatchdog",
+        "file": "sysWatchdog.json",
+        "node_name": "arrSysWatchdog",
+        "prefer_position": True
     }
 ]
 
@@ -89,8 +115,8 @@ THIRD_PARTY_ARRAYS = [
 PLC_CONNECTION_ALARM_ID = "PLC_CONNECTION"
 PLC_CONNECTION_ALARM_DESCRIPTION = "PLC Connection Status"
 
-# Estado de PLC Eaton (variable GlobalOPC)
-EATON_STATE_SIGNAL = "iPlcEatonState"
+# Estado de PLC Eaton (variable GlobalOPC; nombre configurable por env OPCUA_EATON_STATE_SIGNAL)
+EATON_STATE_SIGNAL = OPCUA_EATON_STATE_SIGNAL
 EATON_CONNECTED_VALUE = 2
 EATON_READ_INTERVAL_CYCLES = 1
 EATON_CONNECTION_ALARM_ID = "EATON_PLC_CONNECTION"

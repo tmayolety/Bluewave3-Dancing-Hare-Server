@@ -31,6 +31,8 @@ OPCUA_EVENTS_BASE_PATH: str = os.getenv(
 OPCUA_EVENTS_ARRAY_NAME: str = os.getenv("OPCUA_EVENTS_ARRAY_NAME", "arrEvents")
 OPCUA_ANALOG_ARRAY_NAME: str = os.getenv("OPCUA_ANALOG_ARRAY_NAME", "arrRealValues")
 USE_SIGNAL_ID_AS_INDEX: bool = os.getenv("USE_SIGNAL_ID_AS_INDEX", "true").lower() == "true"
+# Señal de estado del PLC Eaton en GlobalOPC (por si el PLC la renombra)
+OPCUA_EATON_STATE_SIGNAL: str = os.getenv("OPCUA_EATON_STATE_SIGNAL", "iPlcEatonState")
 
 # Configuración de lectura
 POLL_INTERVAL: float = float(os.getenv("POLL_INTERVAL", "0.5"))  # Intervalo de lectura en segundos
