@@ -8,7 +8,7 @@ from typing import Optional
 DATABASE_PATH: str = os.getenv("DATABASE_PATH", "alarms_history.db")
 
 # Configuración del PLC (OPC UA)
-PLC_IP: str = os.getenv("PLC_IP", "192.168.10.101")
+PLC_IP: str = os.getenv("PLC_IP", "192.168.10.102")
 PLC_PORT: int = int(os.getenv("PLC_PORT", "4840"))
 PLC_USERNAME: str = os.getenv("PLC_USERNAME", "admin")
 PLC_PASSWORD: str = os.getenv("PLC_PASSWORD", "wago")
