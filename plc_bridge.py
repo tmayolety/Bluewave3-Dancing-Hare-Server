@@ -1350,8 +1350,8 @@ class PLCBridge:
             try:
                 node = client.get_node(node_id)
                 node.set_value(ua.Variant(val, ua.VariantType.Boolean))
-            except Exception:
-                pass
+            except Exception as e:
+                logger.warning("⚠️ Watchdog write failed for %s: %s", node_id, e)
 
     async def _alarm_fast_read_loop(self):
         """Lectura rápida de arrAlarmsStates cada ALARM_FAST_READ_INTERVAL con cliente dedicado (backup si el PLC no notifica datachange)."""
@@ -1401,10 +1401,13 @@ class PLCBridge:
             if not self.connection_status:
                 continue
             updates = []
-            # Siempre escribir watchdog del propio Server (Historical Data Server) en índice 2 → 15003
+            # Siempre escribir watchdog del propio Server (Historical Data Server) en índice 2 (0-based) → señal 15003
             self.watchdog_toggle[SERVER_WATCHDOG_INDEX] = not self.watchdog_toggle.get(SERVER_WATCHDOG_INDEX, False)
             node_id_server = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{UI_ARR_SYS_WATCHDOG}[{SERVER_WATCHDOG_INDEX}]"
             updates.append((node_id_server, self.watchdog_toggle[SERVER_WATCHDOG_INDEX]))
+            if not getattr(self, "_server_watchdog_logged", False):
+                logger.info("💓 Server watchdog: escribiendo UI_arrSysWatchdog[%s] (15003) cada 1s", SERVER_WATCHDOG_INDEX)
+                self._server_watchdog_logged = True
             async with self.websocket_lock:
                 stations = set(self.station_by_websocket.values())
             for station_id in stations:
@@ -1433,12 +1436,13 @@ class PLCBridge:
                             node = self.client.get_node(nid)
                             node.set_value(ua.Variant(v, ua.VariantType.Boolean))
                             return True
-                        except Exception:
+                        except Exception as e:
+                            logger.warning("⚠️ Watchdog write failed (fallback) for %s: %s", nid, e)
                             return False
                     try:
                         await self._opcua_call(write)
-                    except Exception:
-                        pass
+                    except Exception as e:
+                        logger.warning("⚠️ Watchdog _opcua_call failed for %s: %s", node_id, e)
 
     def _write_globalvar_sync(self, client: Client, signal_name: str, value: Any) -> bool:
         """Escritura síncrona en un cliente (para command_client dedicado)."""
