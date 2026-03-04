@@ -87,14 +87,25 @@ if _stations_env:
                 BRIDGE_STATION_CONFIG[ip] = {"name": name, "watchdog_index": wd_idx}
             except (ValueError, IndexError):
                 pass
-    # Si el despliegue usa formato antiguo (paneles en 3-10), normalizar a 4-11: 3=Server, 4-11=paneles (Display/PLC)
+    # Normalizar índices para que array PLC (0-based) quede: 0=PLC1, 1=PLC2, 2=Server, 3=MSB, 4..7=paneles (4→idx3, 7→idx6 ER, 8→idx7 Crew)
     if BRIDGE_STATION_CONFIG:
         idxs = [c.get("watchdog_index") for c in BRIDGE_STATION_CONFIG.values() if c.get("watchdog_index") is not None]
-        if idxs and min(idxs) == 3 and max(idxs) <= 10:
+        if not idxs:
+            pass
+        elif min(idxs) == 3 and max(idxs) <= 10:
+            # Formato antiguo 3-10: 3=Server(no panel), 4-10=paneles → convertir a 4-11 (3→4, 6→7, 7→8)
             for ip, cfg in list(BRIDGE_STATION_CONFIG.items()):
                 w = cfg.get("watchdog_index")
                 if w is not None:
                     BRIDGE_STATION_CONFIG[ip] = {**cfg, "watchdog_index": w + 1}
+        else:
+            # Si hay 6 o 7 pero no 5, están usando 6/7 como "slot" y escriben uno menos; convertir 6→7, 7→8
+            idx_set = set(idxs)
+            if (6 in idx_set or 7 in idx_set) and 5 not in idx_set:
+                for ip, cfg in list(BRIDGE_STATION_CONFIG.items()):
+                    w = cfg.get("watchdog_index")
+                    if w is not None and w >= 6:
+                        BRIDGE_STATION_CONFIG[ip] = {**cfg, "watchdog_index": w + 1}
 if not BRIDGE_STATION_CONFIG:
     # Valores por defecto Mirage (mismo que station_config en Display). Índices 1-based: 4-11 = paneles.
     BRIDGE_STATION_CONFIG = {
