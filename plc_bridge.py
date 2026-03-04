@@ -1395,7 +1395,9 @@ class PLCBridge:
                 await asyncio.sleep(1.0)
 
     async def _watchdog_loop(self):
-        """Escribe UI_arrSysWatchdog[index] para cada estación conectada (toggle cada 1s) y el propio Server en índice 2. Usa command_client si está disponible."""
+        """Escribe UI_arrSysWatchdog[index] para cada estación conectada (toggle cada 1s) y el propio Server en índice 2.
+        El watchdog del Server (índice 2) se escribe con self.client y _opcua_call, igual que el Display, para que
+        el PLC reciba la escritura; los paneles pueden usar command_client."""
         while self.running:
             await asyncio.sleep(1)
             if not self.connection_status:
@@ -1404,9 +1406,10 @@ class PLCBridge:
             # Siempre escribir watchdog del propio Server (Historical Data Server) en índice 2 (0-based) → señal 15003
             self.watchdog_toggle[SERVER_WATCHDOG_INDEX] = not self.watchdog_toggle.get(SERVER_WATCHDOG_INDEX, False)
             node_id_server = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{UI_ARR_SYS_WATCHDOG}[{SERVER_WATCHDOG_INDEX}]"
-            updates.append((node_id_server, self.watchdog_toggle[SERVER_WATCHDOG_INDEX]))
+            server_val = self.watchdog_toggle[SERVER_WATCHDOG_INDEX]
+            updates.append((node_id_server, server_val))
             if not getattr(self, "_server_watchdog_logged", False):
-                logger.info("💓 Server watchdog: escribiendo UI_arrSysWatchdog[%s] (15003) cada 1s", SERVER_WATCHDOG_INDEX)
+                logger.info("💓 Server watchdog: escribiendo UI_arrSysWatchdog[%s] (15003) con self.client cada 1s", SERVER_WATCHDOG_INDEX)
                 self._server_watchdog_logged = True
             async with self.websocket_lock:
                 stations = set(self.station_by_websocket.values())
@@ -1422,15 +1425,30 @@ class PLCBridge:
                 self.watchdog_toggle[wd_idx] = not self.watchdog_toggle.get(wd_idx, False)
                 node_id = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{UI_ARR_SYS_WATCHDOG}[{array_idx}]"
                 updates.append((node_id, self.watchdog_toggle[wd_idx]))
-            # updates ya incluye al menos el Server (índice 2)
-            if not updates:
+            # Escribir watchdog del Server con self.client + _opcua_call (mismo camino que Display) para que el PLC lo aplique
+            if self.client:
+                def write_server_wd(nid=node_id_server, v=server_val):
+                    try:
+                        node = self.client.get_node(nid)
+                        node.set_value(ua.Variant(v, ua.VariantType.Boolean))
+                        return True
+                    except Exception as e:
+                        logger.warning("⚠️ Server watchdog write failed for %s: %s", nid, e)
+                        return False
+                try:
+                    await self._opcua_call(write_server_wd)
+                except Exception as e:
+                    logger.warning("⚠️ Server watchdog _opcua_call failed: %s", e)
+            # Panel watchdogs: command_client o fallback self.client
+            panel_updates = [u for u in updates if u[0] != node_id_server]
+            if not panel_updates:
                 continue
             ok = await self._ensure_command_client()
             if ok and self.command_client:
                 loop = asyncio.get_event_loop()
-                await loop.run_in_executor(None, lambda: self._write_watchdogs_sync(self.command_client, updates))
+                await loop.run_in_executor(None, lambda: self._write_watchdogs_sync(self.command_client, panel_updates))
             elif self.client:
-                for node_id, val in updates:
+                for node_id, val in panel_updates:
                     def write(nid=node_id, v=val):
                         try:
                             node = self.client.get_node(nid)
