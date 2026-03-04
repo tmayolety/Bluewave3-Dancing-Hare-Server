@@ -97,7 +97,8 @@ python start_server.py
 ```
 
 - **USE_BRIDGE=1**: inicia el puente (WebSocket en el puerto 8765 por defecto) y el historiador recibe alarmas/eventos desde el puente.
-- **BRIDGE_STATIONS**: lista de paneles (IP, índice de watchdog en `UI_arrSysWatchdog`, nombre). El puente escribe el watchdog por cada panel conectado.
+- **BRIDGE_STATIONS**: lista de paneles (IP, índice de watchdog en `UI_arrSysWatchdog`, nombre). El puente escribe el watchdog por cada panel conectado.  
+  **Dónde configurarlo:** en el PC del Server, fichero **`/etc/alarms-history.env`** (o al ejecutar `07-setup-env.sh` de los scripts de despliegue). Formato: `IP:watchdog_index:nombre` separados por comas. Ver [DEPLOYMENT.md](DEPLOYMENT.md) sección "Modo puente: BRIDGE_STATIONS".
 
 En Mirage, el panel de fallback a PLC directo cuando el Server no está es el HMI M.S.B. (192.168.10.24, watchdog_index 3). Configurar ese panel en Display para que lea del Server y, si el Server no está disponible, conecte directamente al PLC.
 

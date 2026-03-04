@@ -86,16 +86,16 @@ if _stations_env:
             except (ValueError, IndexError):
                 pass
 if not BRIDGE_STATION_CONFIG:
-    # Valores por defecto Mirage (mismo que station_config en Display)
+    # Valores por defecto Mirage (mismo que station_config en Display). Índices 1-based: 4-11 = paneles.
     BRIDGE_STATION_CONFIG = {
-        "192.168.10.24": {"name": "HMI M.S.B.", "watchdog_index": 3},
-        "192.168.10.206": {"name": "HMI Bridge PC", "watchdog_index": 4},
-        "192.168.10.202": {"name": "HMI Watch Room", "watchdog_index": 5},
-        "192.168.10.198": {"name": "HMI Engine Room Lobby", "watchdog_index": 6},
-        "192.168.10.203": {"name": "HMI Crew Mess", "watchdog_index": 7},
-        "192.168.10.199": {"name": "HMI Chief Engineer Cabin", "watchdog_index": 8},
-        "192.168.10.205": {"name": "HMI Wheelhouse Nav", "watchdog_index": 9},
-        "192.168.10.207": {"name": "HMI Wing Station", "watchdog_index": 10},
+        "192.168.10.24": {"name": "HMI M.S.B.", "watchdog_index": 4},
+        "192.168.10.206": {"name": "HMI Bridge PC", "watchdog_index": 5},
+        "192.168.10.202": {"name": "HMI Watch Room", "watchdog_index": 6},
+        "192.168.10.198": {"name": "HMI Engine Room Lobby", "watchdog_index": 7},
+        "192.168.10.203": {"name": "HMI Crew Mess", "watchdog_index": 8},
+        "192.168.10.199": {"name": "HMI Chief Engineer Cabin", "watchdog_index": 9},
+        "192.168.10.205": {"name": "HMI Wheelhouse Nav", "watchdog_index": 10},
+        "192.168.10.207": {"name": "HMI Wing Station", "watchdog_index": 11},
     }
 
 # Configuración de logging

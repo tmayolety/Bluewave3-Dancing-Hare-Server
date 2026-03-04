@@ -630,7 +630,7 @@
     "position": ""
   },
   "64": {
-    "description": "Load Default Requested",
+    "description": "PLC 1 Error",
     "group": "AMS",
     "signalId": "",
     "operator": "==",
@@ -640,7 +640,7 @@
     "position": ""
   },
   "65": {
-    "description": "Spare",
+    "description": "PLC 2 Error",
     "group": "AMS",
     "signalId": "",
     "operator": "==",
@@ -650,7 +650,7 @@
     "position": ""
   },
   "66": {
-    "description": "Spare",
+    "description": "CANopen Error",
     "group": "AMS",
     "signalId": "",
     "operator": "==",
@@ -660,37 +660,7 @@
     "position": ""
   },
   "67": {
-    "description": "Spare",
-    "group": "AMS",
-    "signalId": "",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
-  },
-  "68": {
-    "description": "Spare",
-    "group": "AMS",
-    "signalId": "",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
-  },
-  "69": {
-    "description": "Spare",
-    "group": "AMS",
-    "signalId": "",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
-  },
-  "70": {
-    "description": "Spare",
+    "description": "Server Error",
     "group": "AMS",
     "signalId": "",
     "operator": "==",

@@ -207,7 +207,34 @@ export POLL_INTERVAL="0.5"
 export ANALOG_POLL_INTERVAL_SEC="60"
 ```
 
-### 2. Verificar Conexión al PLC
+### 2. Modo puente: BRIDGE_STATIONS y `/etc/alarms-history.env`
+
+Cuando el Server corre en **modo puente** (`USE_BRIDGE=1`), la lista de paneles se configura con **BRIDGE_STATIONS**. El servicio systemd carga las variables desde **`/etc/alarms-history.env`**.
+
+**Dónde está:**  
+En despliegues con los scripts de instalación (p. ej. `scripts-despliegue-server`), el script `07-setup-env.sh` pide si usar modo puente y, si es sí, pide **BRIDGE_STATIONS** y escribe todo en `/etc/alarms-history.env`. Si no usaste ese script o quieres cambiar la lista después, edita el fichero directamente:
+
+```bash
+sudo nano /etc/alarms-history.env
+```
+
+**Formato de BRIDGE_STATIONS:**  
+`IP:watchdog_index:nombre` para cada panel, separados por comas (sin espacios). El `watchdog_index` es el índice en el array `UI_arrSysWatchdog` del PLC (y coincide con la señal 15001 + índice en la vista Network: 15004 = índice 3, 15005 = 4, …).
+
+**Ejemplo (Mirage, todos los paneles):**
+```bash
+BRIDGE_STATIONS="192.168.10.24:3:HMI M.S.B.,192.168.10.206:4:HMI Bridge PC,192.168.10.202:5:HMI Watch Room,192.168.10.198:6:ER Lobby,192.168.10.203:7:Crew Mess,192.168.10.199:8:Chief Eng Cabin,192.168.10.205:9:WH Nav,192.168.10.207:10:Wing Station"
+```
+
+Tras editar, reiniciar el servicio para que cargue la nueva configuración:
+```bash
+sudo systemctl restart alarms-history
+```
+
+**Comprobar que se cargó:**  
+En los logs deberías ver al conectar un panel algo como `WebSocket conectado: 192.168.10.24 (HMI M.S.B.)`. Si una IP no está en BRIDGE_STATIONS, el Server igual acepta la conexión pero no escribirá su watchdog en el PLC.
+
+### 3. Verificar Conexión al PLC
 
 El monitor se conecta directamente al PLC vía OPC UA. Verifica:
 
@@ -215,7 +242,7 @@ El monitor se conecta directamente al PLC vía OPC UA. Verifica:
 - **Puerto OPC UA:** `telnet 192.168.11.11 4840` (debe estar abierto)
 - **Credenciales OPC UA:** Deben coincidir con las del PLC
 
-### 2.1 Ver la base de datos desde la terminal
+### 3.1 Ver la base de datos desde la terminal
 
 La base de datos es un archivo SQLite en:
 `/opt/alarms-history/alarms_history.db`
@@ -252,7 +279,7 @@ sudo systemctl start alarms-history
 curl http://localhost:8000/api/alarms/history?limit=10
 ```
 
-### 3. Configuración de Inicio Automático
+### 4. Configuración de Inicio Automático
 
 #### Windows (PC Industrial)
 

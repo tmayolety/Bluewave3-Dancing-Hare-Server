@@ -63,6 +63,7 @@ UI_ARR_SYS_WATCHDOG = "UI_arrSysWatchdog"
 ARR_SYS_WATCHDOG_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{UI_ARR_SYS_WATCHDOG}"
 SYS_WATCHDOG_SIGNAL_ID_BASE = 15001  # 15001=PLC A, 15002=PLC B, 15003=Historical, 15004-15011=paneles
 SYS_WATCHDOG_MAX_ENTRIES = 11
+SERVER_WATCHDOG_INDEX = 2  # Índice en UI_arrSysWatchdog para el propio Historical Data Server (15003)
 UI_I_REQ_ACTIVE_STATION = "UI_iReqActiveStation"
 I_FBK_ACTIVE_STATION = "iFbkActiveStation"
 ACTIVE_STATION_ENGINE_ROOM = 4
@@ -1394,14 +1395,18 @@ class PLCBridge:
                 await asyncio.sleep(1.0)
 
     async def _watchdog_loop(self):
-        """Escribe UI_arrSysWatchdog[index] para cada estación conectada (toggle cada 1s). Usa command_client si está disponible."""
+        """Escribe UI_arrSysWatchdog[index] para cada estación conectada (toggle cada 1s) y el propio Server en índice 2. Usa command_client si está disponible."""
         while self.running:
             await asyncio.sleep(1)
             if not self.connection_status:
                 continue
+            updates = []
+            # Siempre escribir watchdog del propio Server (Historical Data Server) en índice 2 → 15003
+            self.watchdog_toggle[SERVER_WATCHDOG_INDEX] = not self.watchdog_toggle.get(SERVER_WATCHDOG_INDEX, False)
+            node_id_server = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{UI_ARR_SYS_WATCHDOG}[{SERVER_WATCHDOG_INDEX}]"
+            updates.append((node_id_server, self.watchdog_toggle[SERVER_WATCHDOG_INDEX]))
             async with self.websocket_lock:
                 stations = set(self.station_by_websocket.values())
-            updates = []
             for station_id in stations:
                 cfg = BRIDGE_STATION_CONFIG.get(station_id)
                 if not cfg:
@@ -1409,9 +1414,12 @@ class PLCBridge:
                 wd_idx = cfg.get("watchdog_index")
                 if wd_idx is None:
                     continue
+                # Config usa índice 1-based (4-11); array OPC UA es 0-based (3-10)
+                array_idx = wd_idx - 1
                 self.watchdog_toggle[wd_idx] = not self.watchdog_toggle.get(wd_idx, False)
-                node_id = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{UI_ARR_SYS_WATCHDOG}[{wd_idx}]"
+                node_id = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{UI_ARR_SYS_WATCHDOG}[{array_idx}]"
                 updates.append((node_id, self.watchdog_toggle[wd_idx]))
+            # updates ya incluye al menos el Server (índice 2)
             if not updates:
                 continue
             ok = await self._ensure_command_client()
