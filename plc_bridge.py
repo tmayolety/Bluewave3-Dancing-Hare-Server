@@ -58,7 +58,11 @@ ARR_ALARM_STRUCT_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.UI
 ARR_INHIBIT_INPUT_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{OPCUA_INHIBIT_INPUT_ARRAY_NAME}"
 ARR_INHIBIT_FBK_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{OPCUA_INHIBIT_FBK_ARRAY_NAME}"
 ARR_LIMITS_REQ_CFG_NAME = "UI_arrLimitsInputCfg"
+# Watchdog PLC y paneles: mismo array donde escribimos (UI_arrSysWatchdog). Índice i → signal_id 15001+i.
 UI_ARR_SYS_WATCHDOG = "UI_arrSysWatchdog"
+ARR_SYS_WATCHDOG_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{UI_ARR_SYS_WATCHDOG}"
+SYS_WATCHDOG_SIGNAL_ID_BASE = 15001  # 15001=PLC A, 15002=PLC B, 15003=Historical, 15004-15011=paneles
+SYS_WATCHDOG_MAX_ENTRIES = 11
 UI_I_REQ_ACTIVE_STATION = "UI_iReqActiveStation"
 I_FBK_ACTIVE_STATION = "iFbkActiveStation"
 ACTIVE_STATION_ENGINE_ROOM = 4
@@ -756,6 +760,48 @@ class PLCBridge:
             out[str(i + 1)] = bool(int(v)) if v is not None else False
         return out
 
+    def _read_sys_watchdog_array_sync_with_client(self, client: Client) -> Dict[str, int]:
+        """Lee UI_arrSysWatchdog (mismo array donde escribimos watchdog de paneles). Retorna {signal_id: 0|1} para 15001..15011."""
+        signals: Dict[str, int] = {}
+        if not ARR_SYS_WATCHDOG_NODE or not client:
+            return signals
+        try:
+            array_node = client.get_node(ARR_SYS_WATCHDOG_NODE)
+            array_values = array_node.get_value()
+        except Exception as e:
+            if self._is_fatal_opcua_error(e):
+                raise
+            return signals
+        if not isinstance(array_values, (list, tuple)):
+            return signals
+        for i in range(min(len(array_values), SYS_WATCHDOG_MAX_ENTRIES)):
+            signal_id = str(SYS_WATCHDOG_SIGNAL_ID_BASE + i)
+            try:
+                val = array_values[i]
+                signals[signal_id] = 1 if (val and (val is True or (isinstance(val, (int, float)) and int(val)))) else 0
+            except (ValueError, TypeError, IndexError):
+                signals[signal_id] = 0
+        return signals
+
+    async def _read_sys_watchdog_array_async(self) -> Dict[str, int]:
+        """Lee UI_arrSysWatchdog y retorna {15001: 0|1, 15002: ..., ...} para mostrar estado PLC/paneles en Network.vue."""
+        signals: Dict[str, int] = {}
+        if not ARR_SYS_WATCHDOG_NODE:
+            return signals
+        if not self.connection_status or not self.client:
+            return signals
+        try:
+            def read_fn():
+                return self._read_sys_watchdog_array_sync_with_client(self.client)
+            result = await self._opcua_call(read_fn)
+            if result:
+                return result
+        except Exception as e:
+            if self._is_fatal_opcua_error(e):
+                raise
+            logger.debug("⚠️ Error leyendo UI_arrSysWatchdog: %s", e)
+        return signals
+
     def _extract_t_on_delay(self, item):
         if item is None:
             return None
@@ -1225,6 +1271,23 @@ class PLCBridge:
                 # Estación activa (cada pocos ciclos)
                 if cycle % 5 == 0:
                     await self._read_active_station()
+
+                # Watchdogs PLC/paneles: leer cada ciclo para que el frontend vea el toggle (1↔0)
+                # y con watchdogTimeoutSec=6 muestre success mientras cambie, danger si >6s sin cambio
+                try:
+                    sys_watchdog_signals = await self._read_sys_watchdog_array_async()
+                    if sys_watchdog_signals:
+                        ts = time.time()
+                        async with self.cache_lock:
+                            for sid, val in sys_watchdog_signals.items():
+                                self.signals_cache[sid] = {
+                                    "value": val,
+                                    "type": "digital",
+                                    "description": f"Watchdog {sid}",
+                                    "timestamp": ts,
+                                }
+                except Exception as e:
+                    logger.debug("sys_watchdog: %s", e)
 
                 # Bombas (cada 10 ciclos)
                 if cycle % 10 == 0:
