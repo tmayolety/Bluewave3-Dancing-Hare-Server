@@ -63,7 +63,9 @@ UI_ARR_SYS_WATCHDOG = "UI_arrSysWatchdog"
 ARR_SYS_WATCHDOG_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{UI_ARR_SYS_WATCHDOG}"
 SYS_WATCHDOG_SIGNAL_ID_BASE = 15001  # 15001=PLC A, 15002=PLC B, 15003=Historical, 15004-15011=paneles
 SYS_WATCHDOG_MAX_ENTRIES = 11
-SERVER_WATCHDOG_INDEX = 2  # Índice en UI_arrSysWatchdog para el propio Historical Data Server (15003)
+SERVER_WATCHDOG_INDEX = 2  # Índice 0-based en el array Python para read-modify-write del Server (15003)
+# El PLC/WAGO OPC UA usa índices 1-based en NodeId para elementos del array: [1]=15001, [2]=15002, [3]=Server, [4]=MSB...
+WATCHDOG_NODEID_INDEX_1BASED = True  # Si True, escribimos UI_arrSysWatchdog[wd_idx]; si False, [wd_idx-1]
 UI_I_REQ_ACTIVE_STATION = "UI_iReqActiveStation"
 I_FBK_ACTIVE_STATION = "iFbkActiveStation"
 ACTIVE_STATION_ENGINE_ROOM = 4
@@ -1451,7 +1453,8 @@ class PLCBridge:
                 wd_idx = cfg.get("watchdog_index")
                 if wd_idx is None:
                     continue
-                array_idx = wd_idx - 1
+                # PLC/WAGO usa índice 1-based en NodeId del array: [4]=MSB, [7]=ER Lobby, [8]=Crew Mess
+                array_idx = wd_idx if WATCHDOG_NODEID_INDEX_1BASED else (wd_idx - 1)
                 self.watchdog_toggle[wd_idx] = not self.watchdog_toggle.get(wd_idx, False)
                 node_id = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{UI_ARR_SYS_WATCHDOG}[{array_idx}]"
                 updates.append((node_id, self.watchdog_toggle[wd_idx]))
