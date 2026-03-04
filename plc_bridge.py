@@ -57,10 +57,8 @@ ARR_ALARM_STRUCT_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.UI
 # Inhibit: mismo array que escritura (UI_arrInhibitInput)
 ARR_INHIBIT_INPUT_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{OPCUA_INHIBIT_INPUT_ARRAY_NAME}"
 ARR_INHIBIT_FBK_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{OPCUA_INHIBIT_FBK_ARRAY_NAME}"
-# Array de límites en el PLC: lectura y escritura. Estructura [signal_id].rHH, rH, rL, rLL, rMin, rMax
+# Array de límites en el PLC (único): lectura y escritura. Estructura [signal_id].rHH, rH, rL, rLL, rMin, rMax
 ARR_LIMITS_CFG_NAME = "arrLimitsCfg"
-# Nombre legacy por si el PLC sigue exponiendo el mismo array con otro nombre
-ARR_LIMITS_REQ_CFG_NAME = "UI_arrLimitsInputCfg"
 # Cada cuántos ciclos de adquisición se leen los límites del PLC para actualizar signals.json
 LIMITS_SYNC_INTERVAL_CYCLES = 50
 # Watchdog PLC y paneles: mismo array donde escribimos (UI_arrSysWatchdog). Índice i → signal_id 15001+i.
@@ -80,6 +78,10 @@ DIGITAL_RESYNC_INTERVAL_CYCLES = 25
 ALARM_RESYNC_INTERVAL_CYCLES = 25
 ALARM_DELAY_POLL_INTERVAL = 15
 ALARM_FAST_READ_INTERVAL = 0.1  # Lectura rápida arrAlarmsStates con cliente dedicado (backup si el PLC no notifica datachange)
+# Tiempo máximo para enviar CloseSecureChannel al PLC al cerrar (evita canales zombis "no transport connection")
+OPCUA_DISCONNECT_GRACE_TIMEOUT_SEC = 2.0
+# Cerrar alarm_only_client solo tras N fallos consecutivos o error fatal (evita abrir/cerrar canal en cada glitch)
+ALARM_READ_CLOSE_AFTER_CONSECUTIVE_FAILURES = 5
 ALARM_PB_PULSE_DURATION_MS = 500
 ENGINE_ROOM_ACTIVE_SIGNAL_ID = "engine_room_active"
 BRIDGE_ACTIVE_SIGNAL_ID = "bridge_active"
@@ -485,6 +487,7 @@ class PLCBridge:
         self._pending_drain = False
         self._drain_schedule_lock = threading.Lock()
         self.alarm_only_client: Optional[Client] = None
+        self._alarm_read_consecutive_failures = 0
 
         for alarm_id, cfg in (self.alarms_config or {}).items():
             if not isinstance(cfg, dict):
@@ -517,15 +520,30 @@ class PLCBridge:
                     return True
             # BadNodeIdUnknown, Bad, "operation failed", etc.: mantener conexión
             return False
-        return False
+            return False
+
+    def _disconnect_client_gracefully(self, client, timeout_sec: float = None):
+        """Intenta desconectar para que el PLC reciba CloseSecureChannel; timeout para no bloquear si el socket ya cayó."""
+        if client is None:
+            return
+        if timeout_sec is None:
+            timeout_sec = OPCUA_DISCONNECT_GRACE_TIMEOUT_SEC
+
+        def do_disconnect():
+            try:
+                client.disconnect()
+            except Exception:
+                pass
+
+        t = threading.Thread(target=do_disconnect, daemon=True)
+        t.start()
+        t.join(timeout=timeout_sec)
 
     def _close_command_client(self):
         if self.command_client:
-            try:
-                self.command_client.disconnect()
-            except Exception:
-                pass
+            c = self.command_client
             self.command_client = None
+            self._disconnect_client_gracefully(c)
 
     def _create_command_client(self) -> bool:
         self._close_command_client()
@@ -552,11 +570,9 @@ class PLCBridge:
 
     def _close_alarm_only_client(self):
         if self.alarm_only_client:
-            try:
-                self.alarm_only_client.disconnect()
-            except Exception:
-                pass
+            c = self.alarm_only_client
             self.alarm_only_client = None
+            self._disconnect_client_gracefully(c)
 
     def _create_alarm_only_client(self) -> bool:
         self._close_alarm_only_client()
@@ -591,22 +607,28 @@ class PLCBridge:
         return out
 
     def _close_client(self):
+        # Borrar suscripción con timeout para que el PLC deje de enviar datachange (evita "no transport connection")
         if self.subscription:
-            try:
-                self.subscription.delete()
-            except Exception:
-                pass
+            sub = self.subscription
             self.subscription = None
             self.subscription_handles = {}
+
+            def do_delete():
+                try:
+                    sub.delete()
+                except Exception:
+                    pass
+
+            t = threading.Thread(target=do_delete, daemon=True)
+            t.start()
+            t.join(timeout=OPCUA_DISCONNECT_GRACE_TIMEOUT_SEC)
         self.bootstrap_done.clear()
         self._close_alarm_only_client()
         self._close_command_client()
         if self.client:
-            try:
-                self.client.disconnect()
-            except Exception:
-                pass
+            c = self.client
             self.client = None
+            self._disconnect_client_gracefully(c)
         self.connection_status = False
 
     def _create_client(self) -> bool:
@@ -1501,9 +1523,24 @@ class PLCBridge:
                         None, lambda: self._read_alarm_array_sync(self.alarm_only_client)
                     )
                 except Exception as e:
-                    logger.warning("[ALARM] fast_read_loop: lectura sync falló: %s", e)
-                    self._close_alarm_only_client()
+                    self._alarm_read_consecutive_failures += 1
+                    must_close = (
+                        self._is_fatal_opcua_error(e)
+                        or self._alarm_read_consecutive_failures >= ALARM_READ_CLOSE_AFTER_CONSECUTIVE_FAILURES
+                    )
+                    if must_close:
+                        logger.warning(
+                            "[ALARM] fast_read_loop: lectura falló (fatal=%s, fallos=%d), cerrando canal: %s",
+                            self._is_fatal_opcua_error(e),
+                            self._alarm_read_consecutive_failures,
+                            e,
+                        )
+                        self._close_alarm_only_client()
+                        self._alarm_read_consecutive_failures = 0
+                    else:
+                        logger.debug("[ALARM] fast_read_loop: lectura falló (intento %d): %s", self._alarm_read_consecutive_failures, e)
                     continue
+                self._alarm_read_consecutive_failures = 0
                 if not alarm_data:
                     continue
                 fast_read_count += 1
@@ -1912,16 +1949,8 @@ class PLCBridge:
     async def _handle_command(self, command: dict, websocket=None):
         """Misma semántica que Display server._handle_command."""
         action = command.get("action")
-        if action == "openLimitEdit":
-            sid = command.get("signalId") or command.get("signal_id")
-            if sid is not None:
-                await self._write_globalvar("UI_iLimitsIdReq", int(sid))
-            return
-        if action == "closeLimitEdit":
-            await self._write_globalvar("UI_iLimitsIdReq", 0)
-            return
-        if action == "resetLimitError":
-            await self._write_globalvar("UI_xErrorDataLimits", False)
+        # openLimitEdit/closeLimitEdit/resetLimitError: ya no existen en el PLC (solo arrLimitsCfg); ignorar para no fallar
+        if action in ("openLimitEdit", "closeLimitEdit", "resetLimitError"):
             return
         if action == "openAlarmEdit":
             aid = command.get("alarmId") or command.get("alarm_id")
