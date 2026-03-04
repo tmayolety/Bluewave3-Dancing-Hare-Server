@@ -69,6 +69,8 @@ PUMP_STRUCTURES: tuple = (
 )
 PUMP_READ_FIELDS: tuple = ("udiTotalHours",)
 # Paneles que se conectan al puente (Mirage): IP -> watchdog_index para UI_arrSysWatchdog
+# Índices 1-based: 1=PLC1, 2=PLC2, 3=Server (lo escribe el bridge); 4-11=paneles (igual que Display station_config).
+# Formato BRIDGE_STATIONS: "IP:watchdog_index:nombre" separados por coma. Ej: 192.168.10.24:4:HMI M.S.B.,192.168.10.206:5:HMI Bridge PC,...
 BRIDGE_STATION_CONFIG: dict = {}
 _stations_env = os.getenv("BRIDGE_STATIONS", "")
 if _stations_env:
@@ -85,6 +87,14 @@ if _stations_env:
                 BRIDGE_STATION_CONFIG[ip] = {"name": name, "watchdog_index": wd_idx}
             except (ValueError, IndexError):
                 pass
+    # Si el despliegue usa formato antiguo (paneles en 3-10), normalizar a 4-11: 3=Server, 4-11=paneles (Display/PLC)
+    if BRIDGE_STATION_CONFIG:
+        idxs = [c.get("watchdog_index") for c in BRIDGE_STATION_CONFIG.values() if c.get("watchdog_index") is not None]
+        if idxs and min(idxs) == 3 and max(idxs) <= 10:
+            for ip, cfg in list(BRIDGE_STATION_CONFIG.items()):
+                w = cfg.get("watchdog_index")
+                if w is not None:
+                    BRIDGE_STATION_CONFIG[ip] = {**cfg, "watchdog_index": w + 1}
 if not BRIDGE_STATION_CONFIG:
     # Valores por defecto Mirage (mismo que station_config en Display). Índices 1-based: 4-11 = paneles.
     BRIDGE_STATION_CONFIG = {

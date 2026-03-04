@@ -209,6 +209,8 @@ export ANALOG_POLL_INTERVAL_SEC="60"
 
 ### 2. Modo puente: BRIDGE_STATIONS y `/etc/alarms-history.env`
 
+**Importante:** El **Server** (este equipo, donde corre `alarms-history`) es el **único** que escribe watchdogs al PLC: el suyo (Historical Data Server) y **uno por cada panel que tenga una conexión WebSocket activa** a este Server. Si un panel no se conecta a este Server (o apunta a otro host en `BRIDGE_WS_URL`), el Server no escribirá su watchdog y ese panel saldrá **rojo** en Network. Por tanto, en **todos** los paneles Display debe configurarse **BRIDGE_WS_URL** con la **IP de este Server** (ej. `ws://192.168.10.98:8765` si el Server es mirage en .98).
+
 Cuando el Server corre en **modo puente** (`USE_BRIDGE=1`), la lista de paneles se configura con **BRIDGE_STATIONS**. El servicio systemd carga las variables desde **`/etc/alarms-history.env`**.
 
 **Dónde está:**  
@@ -219,17 +221,21 @@ sudo nano /etc/alarms-history.env
 ```
 
 **Formato de BRIDGE_STATIONS:**  
-`IP:watchdog_index:nombre` para cada panel, separados por comas (sin espacios). El `watchdog_index` es el índice en el array `UI_arrSysWatchdog` del PLC (y coincide con la señal 15001 + índice en la vista Network: 15004 = índice 3, 15005 = 4, …).
+`IP:watchdog_index:nombre` para cada panel, separados por comas (sin espacios). El **watchdog_index** es 1-based y debe coincidir con **Display** (`Bluewave3-Mirage-Display/backend/station_config.py`): **4–11** para los 8 paneles. El índice 3 = Historical Data Server lo escribe el bridge automáticamente (no se pone en BRIDGE_STATIONS). Array en PLC: 0=15001 PLC1, 1=15002 PLC2, 2=15003 Server, 3–10=15004–15011 paneles.
 
-**Ejemplo (Mirage, todos los paneles):**
+**Ejemplo correcto (Mirage, mismos índices y nombres que Display):**
 ```bash
-BRIDGE_STATIONS="192.168.10.24:3:HMI M.S.B.,192.168.10.206:4:HMI Bridge PC,192.168.10.202:5:HMI Watch Room,192.168.10.198:6:ER Lobby,192.168.10.203:7:Crew Mess,192.168.10.199:8:Chief Eng Cabin,192.168.10.205:9:WH Nav,192.168.10.207:10:Wing Station"
+BRIDGE_STATIONS="192.168.10.24:4:HMI M.S.B.,192.168.10.206:5:HMI Bridge PC,192.168.10.202:6:HMI Watch Room,192.168.10.198:7:HMI Engine Room Lobby,192.168.10.203:8:HMI Crew Mess,192.168.10.199:9:HMI Chief Engineer Cabin,192.168.10.205:10:HMI Wheelhouse Nav,192.168.10.207:11:HMI Wing Station"
 ```
+
+**Incorrecto (indices 3–10):** usar `24:3`, `206:4`, …, `207:10` hace que MSB escriba en el slot del Server (15003) y los demás queden desplazados; en Network.vue los colores no coincidirán con las señales correctas.
 
 Tras editar, reiniciar el servicio para que cargue la nueva configuración:
 ```bash
 sudo systemctl restart alarms-history
 ```
+
+**Si tenías indices 3–10** (p. ej. `24:3:MSWD,...,207:10:Wing Station`), sustituir por **4–11** y reiniciar; así coinciden con Display y con la señal 15003 (Server) que escribe el bridge.
 
 **Comprobar que se cargó:**  
 En los logs deberías ver al conectar un panel algo como `WebSocket conectado: 192.168.10.24 (HMI M.S.B.)`. Si una IP no está en BRIDGE_STATIONS, el Server igual acepta la conexión pero no escribirá su watchdog en el PLC.

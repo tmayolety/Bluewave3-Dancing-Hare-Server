@@ -1433,13 +1433,17 @@ class PLCBridge:
                 self._server_watchdog_logged = True
             async with self.websocket_lock:
                 stations = set(self.station_by_websocket.values())
-            # Log periódico (cada ~30 s) para depurar: qué paneles ve el bridge como conectados
+            # Log periódico (cada ~30 s): solo se escribe watchdog para IPs que están en BRIDGE_STATIONS
             if not getattr(self, "_watchdog_panels_log_count", None):
                 self._watchdog_panels_log_count = 0
             self._watchdog_panels_log_count += 1
             if self._watchdog_panels_log_count % 30 == 1 and stations:
-                names = [BRIDGE_STATION_CONFIG.get(s, {}).get("name", s) for s in sorted(stations)]
-                logger.info("💓 Watchdog paneles: escribiendo para %s → %s", sorted(stations), names)
+                writing = [s for s in sorted(stations) if BRIDGE_STATION_CONFIG.get(s) and BRIDGE_STATION_CONFIG.get(s).get("watchdog_index") is not None]
+                unknown = sorted(stations - set(writing))
+                names = [BRIDGE_STATION_CONFIG.get(s, {}).get("name", s) for s in writing]
+                logger.info("💓 Watchdog paneles: escribiendo para %s → %s", writing, names)
+                if unknown:
+                    logger.info("   (conectados pero no en BRIDGE_STATIONS, sin watchdog: %s)", unknown)
             for station_id in stations:
                 cfg = BRIDGE_STATION_CONFIG.get(station_id)
                 if not cfg:
@@ -2164,6 +2168,9 @@ class PLCBridge:
             ping_timeout=10,
         ):
             logger.info(f"✅ Bridge WebSocket: ws://0.0.0.0:{BRIDGE_WEBSOCKET_PORT}")
+            if BRIDGE_STATION_CONFIG:
+                idx_line = ", ".join(f"{ip}→{c.get('watchdog_index')} ({c.get('name', ip)})" for ip, c in sorted(BRIDGE_STATION_CONFIG.items(), key=lambda x: (x[1].get("watchdog_index") or 0, x[0]))
+                logger.info(f"   BRIDGE_STATIONS índices (4-11=paneles): {idx_line}")
             logger.info("   (Watchdogs paneles = verde solo para IPs con WebSocket activo a este puente; ver log «Watchdog paneles: escribiendo para»)")
             await self._shutdown.wait()
 
