@@ -1,5 +1,17 @@
 # Guía de Despliegue - Servidor de Datos Históricos
 
+> **Importante:** El servicio `alarms-history` **siempre** ejecuta el código en `/opt/alarms-history/`, no el del repo. Después de cada **`git pull`** debes copiar el código a `/opt` y reiniciar; si no, los cambios no se aplican.
+>
+> ```bash
+> cd ~/Bluewave3-Mirage-Server
+> git pull
+> sudo ./update_to_opt.sh
+> ```
+>
+> Si no tienes `update_to_opt.sh`: `sudo cp *.py /opt/alarms-history/` y `sudo systemctl restart alarms-history`.
+
+**Rendimiento y diagnóstico del puente:** ver [BRIDGE_PERFORMANCE.md](BRIDGE_PERFORMANCE.md).
+
 ## Arquitectura del Sistema
 
 ```
@@ -24,8 +36,10 @@
 │                                    └───────────────┘      │
 └─────────────────────────────────────────────────────────────┘
 
-NOTA: El Historical Server se conecta DIRECTAMENTE al PLC vía OPC UA,
-      no necesita el AMS Server para funcionar.
+NOTA: En modo sin puente (USE_BRIDGE=0), el Historical Server se conecta
+      directamente al PLC vía OPC UA. En modo puente (USE_BRIDGE=1, Mirage),
+      el Server es el único cliente OPC UA al PLC; el historiador recibe
+      datos del puente en el mismo proceso. No necesita el AMS Server.
 
 ┌─────────────────────────────────────────────────────────────┐
 │              PC DE DESARROLLO                               │

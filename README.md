@@ -3,22 +3,32 @@
 Servidor de datos históricos para el sistema AMS (Asset Management System). Este servidor se encarga de:
 
 1. **Importar alarmas** desde `alarms.json` a la base de datos
-2. **Monitorear cambios de estado** de alarmas en tiempo real conectándose directamente al PLC vía OPC UA
+2. **Monitorear cambios de estado** de alarmas en tiempo real (directamente al PLC o vía puente)
 3. **Almacenar histórico** de todos los cambios de estado en una base de datos
 4. **Proporcionar API REST** para consultar el histórico de alarmas
+5. **Modo puente (opcional):** una sola conexión OPC UA al PLC; los paneles Display se conectan por WebSocket aquí
 
 ## Estructura del Proyecto
 
 ```
 .
-├── alarms.json              # Archivo con definiciones de alarmas
-├── database.py              # Módulo de base de datos (SQLite)
-├── import_alarms.py         # Script para importar alarmas desde JSON
-├── alarm_monitor.py         # Monitor que se conecta directamente al PLC vía OPC UA
-├── api_server.py            # API REST (FastAPI) para consultar histórico
-├── config.py                # Configuración del servidor
+├── alarms.json              # Definiciones de alarmas
+├── signals.json             # Catálogo de señales
+├── events.json              # Catálogo de eventos
+├── database.py              # Base de datos (SQLite)
+├── import_alarms.py         # Importar alarmas desde JSON
+├── alarm_monitor.py         # Monitor PLC / historiador (alarmas, eventos, analógicas)
+├── plc_bridge.py            # Puente OPC UA + WebSocket (mismo protocolo que Display)
+├── api_server.py            # API REST (FastAPI)
+├── config.py                # Configuración
+├── start_server.py          # Punto de entrada (puente o monitor + API)
 ├── requirements.txt         # Dependencias Python
-└── README.md               # Este archivo
+├── install_ubuntu.sh        # Instalación en /opt (Ubuntu)
+├── update_to_opt.sh         # Actualizar /opt tras git pull
+├── README.md                # Este archivo
+├── DEPLOYMENT.md            # Guía de despliegue
+├── BRIDGE_PERFORMANCE.md    # Rendimiento y diagnóstico del puente
+└── ARCHITECTURE_READINESS.md # Checklist arquitectura puente + Display
 ```
 
 ## Instalación
@@ -45,14 +55,24 @@ python start_server.py
 
 ### En el PC Industrial (Servidor de Producción)
 
-**Ver guía completa de despliegue en [DEPLOYMENT.md](DEPLOYMENT.md)**
+**Despliegue desde cero:** ver **[DEPLOYMENT.md](DEPLOYMENT.md)**.
 
-Resumen rápido:
-1. Transferir archivos al PC industrial
-2. Instalar dependencias: `pip install -r requirements.txt`
-3. Importar alarmas: `python import_alarms.py`
-4. Configurar inicio automático (ver DEPLOYMENT.md)
-5. Iniciar servidor: `python start_server.py`
+Resumen:
+1. Clonar el repo en el PC industrial (p. ej. `~/Bluewave3-Mirage-Server`), **no** en `/opt`.
+2. Instalar: `sudo ./install_ubuntu.sh` (copia todo a `/opt/alarms-history` y crea el servicio).
+3. Configurar: `sudo /opt/alarms-history/setup_ubuntu.sh` (PLC, modo puente, BRIDGE_STATIONS).
+4. Iniciar: `sudo systemctl start alarms-history` y `sudo systemctl enable alarms-history`.
+
+**Importante — Actualizar después de `git pull`:**  
+El servicio **siempre** ejecuta el código en `/opt/alarms-history/`. Si haces `git pull` en el repo, debes copiar el código a `/opt` y reiniciar; si no, los cambios no se aplican.
+
+```bash
+cd ~/Bluewave3-Mirage-Server   # o la ruta de tu repo
+git pull
+sudo ./update_to_opt.sh
+```
+
+Si no tienes `update_to_opt.sh`: `sudo cp *.py /opt/alarms-history/` y `sudo systemctl restart alarms-history`.
 
 ## Uso
 
@@ -66,7 +86,22 @@ python import_alarms.py
 
 Esto creará la base de datos `alarms_history.db` (si no existe) y importará todas las alarmas del archivo JSON.
 
-### 2. Configurar Conexión al PLC
+### 2. Modo puente (recomendado cuando hay varios paneles)
+
+Para que el PLC solo soporte una conexión OPC UA y los paneles Display se conecten al Server por WebSocket:
+
+```bash
+export USE_BRIDGE=1
+export BRIDGE_STATIONS="192.168.10.24:3:HMI M.S.B.,192.168.10.206:4:HMI Bridge PC"  # IP:watchdog_index:nombre
+python start_server.py
+```
+
+- **USE_BRIDGE=1**: inicia el puente (WebSocket en el puerto 8765 por defecto) y el historiador recibe alarmas/eventos desde el puente.
+- **BRIDGE_STATIONS**: lista de paneles (IP, índice de watchdog en `UI_arrSysWatchdog`, nombre). El puente escribe el watchdog por cada panel conectado.
+
+En Mirage, el panel de fallback a PLC directo cuando el Server no está es el HMI M.S.B. (192.168.10.24, watchdog_index 3). Configurar ese panel en Display para que lea del Server y, si el Server no está disponible, conecte directamente al PLC.
+
+### 3. Configurar Conexión al PLC
 
 Edita `config.py` o usa variables de entorno para configurar la conexión al PLC:
 
@@ -81,7 +116,7 @@ export POLL_INTERVAL="0.5"  # Intervalo de lectura en segundos
 
 O edita directamente `config.py`.
 
-### 3. Iniciar Monitor de Alarmas
+### 4. Iniciar Monitor de Alarmas
 
 El monitor se conecta directamente al PLC vía OPC UA y registra todos los cambios de estado:
 
@@ -94,7 +129,7 @@ python alarm_monitor.py
 - Las credenciales OPC UA sean correctas
 - El puerto 4840 esté abierto
 
-### 4. Iniciar Servidor Completo (Monitor + API)
+### 5. Iniciar Servidor Completo (Monitor o Puente + API)
 
 Para iniciar tanto el monitor como la API en un solo comando:
 
@@ -106,7 +141,7 @@ Esto iniciará:
 - El monitor de alarmas (conectado al WebSocket del AMS)
 - La API REST (en el puerto 8000 por defecto)
 
-### 5. Iniciar Componentes por Separado
+### 6. Iniciar Componentes por Separado
 
 **Solo Monitor:**
 
@@ -287,6 +322,12 @@ export API_PORT="8000"
 # Reconexión
 export RECONNECT_DELAY="5"
 
+# Modo puente (USE_BRIDGE=1)
+export BRIDGE_WEBSOCKET_PORT="8765"
+export BRIDGE_WEBSOCKET_SEND_INTERVAL="0.1"
+export BRIDGE_OPCUA_MIN_INTERVAL="0.05"
+export BRIDGE_STATIONS="192.168.10.24:3:HMI M.S.B.,192.168.10.206:4:HMI Bridge PC"
+
 # Logging
 export LOG_LEVEL="INFO"
 ```
@@ -295,18 +336,7 @@ O modifica directamente `config.py`.
 
 ## Ejecución en Producción
 
-Para ejecutar en producción, se recomienda usar un servidor WSGI/ASGI como Gunicorn con Uvicorn:
-
-```bash
-pip install gunicorn
-gunicorn api_server:app -w 4 -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
-```
-
-O usar directamente uvicorn con múltiples workers:
-
-```bash
-uvicorn api_server:app --host 0.0.0.0 --port 8000 --workers 4
-```
+En el PC industrial el servicio se ejecuta con **systemd** desde `/opt/alarms-history/` (ver DEPLOYMENT.md). El proceso arranca con `start_server.py`, que inicia el puente OPC UA (si USE_BRIDGE=1), el historiador y la API. Un solo proceso atiende todo; no hace falta Gunicorn ni múltiples workers.
 
 ## Ejemplos de Uso
 
@@ -325,13 +355,15 @@ Este script muestra ejemplos de:
 
 ## Notas
 
-- El monitor de alarmas se conecta **directamente al PLC vía OPC UA** y registra **todos** los cambios de estado automáticamente.
-- **No requiere el AMS Server** para funcionar - se conecta directamente al PLC.
+- En **modo puente** (USE_BRIDGE=1) el Server es el único cliente OPC UA al PLC; los Display se conectan por WebSocket al Server. El historiador recibe los datos del puente en el mismo proceso.
+- Sin puente, el monitor se conecta **directamente al PLC vía OPC UA** y registra todos los cambios de estado.
+- **No requiere el AMS Server** para funcionar — se conecta directamente al PLC (o actúa como puente).
 - La base de datos se crea automáticamente la primera vez que se ejecuta el servidor.
 - Los cambios de estado solo se registran si hay un cambio real (no se duplican estados iguales).
 - La API incluye documentación interactiva en `/docs` (Swagger UI) y `/redoc` (ReDoc).
 - Puedes ejecutar el monitor y la API por separado o juntos usando `start_server.py`.
 - El intervalo de lectura por defecto es 0.5 segundos (configurable en `POLL_INTERVAL`).
+- **Rendimiento del puente:** ver [BRIDGE_PERFORMANCE.md](BRIDGE_PERFORMANCE.md) para logs de diagnóstico ([ALARM], [ACQ], [WS], [PERF]) y cuellos de botella.
 
 ## Troubleshooting
 

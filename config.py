@@ -13,22 +13,27 @@ PLC_PORT: int = int(os.getenv("PLC_PORT", "4840"))
 PLC_USERNAME: str = os.getenv("PLC_USERNAME", "admin")
 PLC_PASSWORD: str = os.getenv("PLC_PASSWORD", "wago")
 OPCUA_NAMESPACE: int = int(os.getenv("OPCUA_NAMESPACE", "4"))
-# Mismo path que el AMS: Application._GlobalOPC (arrays arrDigitalValues, arrRealValues, arrAlarmsStates, etc.)
+# Mismo path que Display: Application.OPC_UA (array único arrRealValues para digital+analog, arrAlarmsStates, UI_arrInhibitInput)
 OPCUA_GLOBALVARS_BASE_PATH: str = os.getenv(
     "OPCUA_GLOBALVARS_BASE_PATH",
-    "|var|WAGO 750-8213 PFC200 G2 2ETH CAN.Application._GlobalOPC"
+    "|var|WAGO 750-8213 PFC200 G2 2ETH CAN.Application.OPC_UA"
 )
 OPCUA_ALARMS_BASE_PATH: str = os.getenv(
     "OPCUA_ALARMS_BASE_PATH",
-    "|var|WAGO 750-8213 PFC200 G2 2ETH CAN.Application._GlobalOPC"
+    OPCUA_GLOBALVARS_BASE_PATH
 )
 OPCUA_ALARM_ARRAY_NAME: str = os.getenv("OPCUA_ALARM_ARRAY_NAME", "arrAlarmsStates")
-# Eventos: mismo dispositivo GlobalOPC por defecto; en otros entornos puede ser GlobalAlarms (750-8210)
+# Inhibit: mismo array que escritura (lectura y escritura en UI_arrInhibitInput). Índice 0-based como arrAlarmsStates.
+OPCUA_INHIBIT_INPUT_ARRAY_NAME: str = os.getenv("OPCUA_INHIBIT_INPUT_ARRAY_NAME", "UI_arrInhibitInput")
+# Legacy: si se prefiere leer de un array de feedback distinto (arrInhibitFbkInt), configurar aquí
+OPCUA_INHIBIT_FBK_ARRAY_NAME: str = os.getenv("OPCUA_INHIBIT_FBK_ARRAY_NAME", OPCUA_INHIBIT_INPUT_ARRAY_NAME)
+# Eventos: mismo dispositivo por defecto
 OPCUA_EVENTS_BASE_PATH: str = os.getenv(
     "OPCUA_EVENTS_BASE_PATH",
-    "|var|WAGO 750-8213 PFC200 G2 2ETH CAN.Application._GlobalOPC"
+    OPCUA_GLOBALVARS_BASE_PATH
 )
 OPCUA_EVENTS_ARRAY_NAME: str = os.getenv("OPCUA_EVENTS_ARRAY_NAME", "arrEvents")
+# Array único de señales (digital + analog) como en Display
 OPCUA_ANALOG_ARRAY_NAME: str = os.getenv("OPCUA_ANALOG_ARRAY_NAME", "arrRealValues")
 USE_SIGNAL_ID_AS_INDEX: bool = os.getenv("USE_SIGNAL_ID_AS_INDEX", "true").lower() == "true"
 # Señal de estado del PLC Eaton en GlobalOPC (por si el PLC la renombra)
@@ -44,6 +49,54 @@ API_PORT: int = int(os.getenv("API_PORT", "8000"))
 
 # Configuración de reconexión
 RECONNECT_DELAY: int = int(os.getenv("RECONNECT_DELAY", "5"))
+RECONNECT_INITIAL_DELAY_SEC: float = float(os.getenv("RECONNECT_INITIAL_DELAY_SEC", "5.0"))
+RECONNECT_MAX_DELAY_SEC: float = float(os.getenv("RECONNECT_MAX_DELAY_SEC", "60.0"))
+OPCUA_CALL_TIMEOUT: float = float(os.getenv("OPCUA_CALL_TIMEOUT", "25.0"))
+
+# Puente WebSocket (paneles Display se conectan aquí en lugar del PLC)
+BRIDGE_WEBSOCKET_PORT: int = int(os.getenv("BRIDGE_WEBSOCKET_PORT", "8765"))
+BRIDGE_WEBSOCKET_SEND_INTERVAL: float = float(os.getenv("BRIDGE_WEBSOCKET_SEND_INTERVAL", "0.1"))
+BRIDGE_OPCUA_MIN_INTERVAL: float = float(os.getenv("BRIDGE_OPCUA_MIN_INTERVAL", "0.05"))
+# Path bombas: derivado de GlobalVars (Display: Application.GlobalFdDv)
+_def_pumps_base = OPCUA_GLOBALVARS_BASE_PATH.replace("._GlobalOPC", "").replace(".OPC_UA", "") + ".GlobalFdDv"
+OPCUA_PUMPS_BASE_PATH: str = os.getenv("OPCUA_PUMPS_BASE_PATH", _def_pumps_base)
+PUMP_STRUCTURES: tuple = (
+    "stHydrophorePump1", "stHydrophorePump2", "stBlackWaterOBDischargePump",
+    "stFuelTransferPump2", "stFuelTransferPump1", "stCleanOilPump", "stDirtyOilPump",
+    "stSanitaryPump1", "stSanitaryPump2", "stHotWaterCircPump1", "stHotWaterCircPump2",
+    "stGreyWaterPump1", "stGreyWaterPump2", "stDeckWasherPump", "stFirePump",
+    "stBilgePump", "stBlackWaterPump2",
+)
+PUMP_READ_FIELDS: tuple = ("udiTotalHours",)
+# Paneles que se conectan al puente (Mirage): IP -> watchdog_index para UI_arrSysWatchdog
+BRIDGE_STATION_CONFIG: dict = {}
+_stations_env = os.getenv("BRIDGE_STATIONS", "")
+if _stations_env:
+    for part in _stations_env.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        tokens = part.split(":")
+        if len(tokens) >= 2:
+            ip = tokens[0].strip()
+            try:
+                wd_idx = int(tokens[1].strip())
+                name = tokens[2].strip() if len(tokens) > 2 else ip
+                BRIDGE_STATION_CONFIG[ip] = {"name": name, "watchdog_index": wd_idx}
+            except (ValueError, IndexError):
+                pass
+if not BRIDGE_STATION_CONFIG:
+    # Valores por defecto Mirage (mismo que station_config en Display)
+    BRIDGE_STATION_CONFIG = {
+        "192.168.10.24": {"name": "HMI M.S.B.", "watchdog_index": 3},
+        "192.168.10.206": {"name": "HMI Bridge PC", "watchdog_index": 4},
+        "192.168.10.202": {"name": "HMI Watch Room", "watchdog_index": 5},
+        "192.168.10.198": {"name": "HMI Engine Room Lobby", "watchdog_index": 6},
+        "192.168.10.203": {"name": "HMI Crew Mess", "watchdog_index": 7},
+        "192.168.10.199": {"name": "HMI Chief Engineer Cabin", "watchdog_index": 8},
+        "192.168.10.205": {"name": "HMI Wheelhouse Nav", "watchdog_index": 9},
+        "192.168.10.207": {"name": "HMI Wing Station", "watchdog_index": 10},
+    }
 
 # Configuración de logging
 LOG_LEVEL: str = os.getenv("LOG_LEVEL", "INFO")

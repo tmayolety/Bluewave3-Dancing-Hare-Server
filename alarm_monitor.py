@@ -56,59 +56,13 @@ ALARMS_FILE = os.path.join(os.path.dirname(__file__), "alarms.json")
 # Archivo de eventos (catálogo)
 EVENTS_FILE = os.path.join(os.path.dirname(__file__), "events.json")
 
-# Arrays de terceros (mixtos digital/analógico) — mismos nombres de nodo que el AMS (Display)
+# Arrays de terceros (alineado con Display y plc_bridge: solo los 5 principales)
 THIRD_PARTY_ARRAYS = [
-    {
-        "key": "consilium",
-        "file": "consilium.json",
-        "node_name": "arrCONSILIUM",
-        "prefer_position": True
-    },
-    {
-        "key": "navigation",
-        "file": "navigation.json",
-        "node_name": "arrNMEA",
-        "prefer_position": True
-    },
-    {
-        "key": "asea",
-        "file": "asea.json",
-        "node_name": "arrASEA",
-        "prefer_position": True,
-        "use_sequential_when_no_position": True
-    },
-    {
-        "key": "aventics",
-        "file": "aventics.json",
-        "node_name": "arrME",
-        "prefer_position": True,
-        "use_sequential_when_no_position": True
-    },
-    {
-        "key": "murphy",
-        "file": "murphy.json",
-        "node_name": "arrGenerators",
-        "prefer_position": True,
-        "use_sequential_when_no_position": True
-    },
-    {
-        "key": "aliveSystems",
-        "file": "aliveSystems.json",
-        "node_name": "arrModbusSlavesStates",
-        "prefer_position": True
-    },
-    {
-        "key": "canopenStates",
-        "file": "canopen-states.json",
-        "node_name": "arrCanOpenStates",
-        "prefer_position": True
-    },
-    {
-        "key": "sysWatchdog",
-        "file": "sysWatchdog.json",
-        "node_name": "arrSysWatchdog",
-        "prefer_position": True
-    }
+    {"key": "consilium", "file": "consilium.json", "node_name": "arrCONSILIUM", "prefer_position": True},
+    {"key": "navigation", "file": "navigation.json", "node_name": "arrNMEA", "prefer_position": True},
+    {"key": "asea", "file": "asea.json", "node_name": "arrASEA", "prefer_position": True, "use_sequential_when_no_position": True},
+    {"key": "aventics", "file": "aventics.json", "node_name": "arrME", "prefer_position": True, "use_sequential_when_no_position": True},
+    {"key": "murphy", "file": "murphy.json", "node_name": "arrGenerators", "prefer_position": True, "use_sequential_when_no_position": True},
 ]
 
 # Alarma interna para estado de conexión PLC
@@ -995,35 +949,38 @@ class AlarmMonitor:
             return False
         description = str(cfg.get("description") or "").strip()
         return description.lower() == "spare"
-    
-    async def process_alarm_update(self, alarms: Dict[str, int]):
+
+    def _process_alarm_update_sync(self, alarms: Dict[str, int]) -> tuple:
         """
-        Procesa una actualización de alarmas desde el PLC.
-        
-        Args:
-            alarms: Diccionario con formato { "alarm_id": state }
+        Parte bloqueante de process_alarm_update (DB + cache). Se ejecuta en executor
+        para no bloquear el event loop y permitir que el WebSocket del bridge
+        complete handshakes con los Display.
+        Devuelve (changes_count, elapsed).
         """
+        if not alarms:
+            return (0, 0.0)
+        t0 = time.time()
         changes_count = 0
-        
+        state_names = {
+            0: "NO_ACTIVE",
+            1: "ACTIVE",
+            2: "ACKNOWLEDGED",
+            3: "RESET",
+            4: "ACKNOWLEDGED_RESET"
+        }
+
         for alarm_id, new_state in alarms.items():
             try:
                 if self._is_spare_alarm(alarm_id):
-                    # Mantener cache sincronizado pero no guardar en histórico
                     self.last_alarm_states[alarm_id] = new_state
                     continue
 
-                # Obtener el estado anterior desde el cache
                 previous_state = self.last_alarm_states.get(alarm_id)
-                
-                # Si no tenemos estado previo, intentar obtenerlo de la BD
                 if previous_state is None:
                     previous_state = self.db.get_alarm_last_state(alarm_id)
                     if previous_state is not None:
                         self.last_alarm_states[alarm_id] = previous_state
-                
-                # Reglas de guardado:
-                # - Solo en el primer snapshot global (arranque): guardar estados 1 (ACTIVE) y 3 (RESET)
-                # - Luego: guardar cualquier cambio de estado excepto a None
+
                 should_insert = False
                 if previous_state is None:
                     if (not self.initial_alarm_snapshot_done) and new_state in (1, 3):
@@ -1038,31 +995,41 @@ class AlarmMonitor:
                         state=new_state,
                         previous_state=previous_state
                     )
-                    
                     if success:
                         changes_count += 1
-                        state_names = {
-                            0: "NO_ACTIVE",
-                            1: "ACTIVE",
-                            2: "ACKNOWLEDGED",
-                            3: "RESET",
-                            4: "ACKNOWLEDGED_RESET"
-                        }
-                        prev_name = state_names.get(previous_state, str(previous_state))
-                        new_name = state_names.get(new_state, str(new_state))
-                        logger.info(f"📝 Alarma {alarm_id}: {prev_name}({previous_state}) → {new_name}({new_state})")
-                    
-                # Actualizar cache aunque no se inserte (para mantener sincronizado)
+                        if changes_count <= 15:
+                            prev_name = state_names.get(previous_state, str(previous_state))
+                            new_name = state_names.get(new_state, str(new_state))
+                            logger.info(f"📝 Alarma {alarm_id}: {prev_name}({previous_state}) → {new_name}({new_state})")
+
                 self.last_alarm_states[alarm_id] = new_state
-            
             except Exception as e:
                 logger.error(f"❌ Error procesando alarma {alarm_id}: {e}")
-        
-        if changes_count > 0:
-            logger.info(f"✅ Registrados {changes_count} cambios de estado de alarmas")
 
         if alarms and not self.initial_alarm_snapshot_done:
             self.initial_alarm_snapshot_done = True
+
+        return (changes_count, time.time() - t0)
+
+    async def process_alarm_update(self, alarms: Dict[str, int]):
+        """
+        Procesa una actualización de alarmas desde el PLC. El trabajo pesado (DB + cache)
+        se ejecuta en un executor para no bloquear el event loop y evitar que los
+        Display no puedan completar el handshake WebSocket con el bridge.
+        """
+        if not alarms:
+            return
+        loop = asyncio.get_running_loop()
+        changes_count, elapsed = await loop.run_in_executor(
+            None, self._process_alarm_update_sync, alarms
+        )
+        if changes_count > 0:
+            logger.info(f"✅ Registrados {changes_count} cambios de estado de alarmas")
+        if len(alarms) >= 50 or elapsed >= 0.2:
+            logger.info(
+                "[PERF] process_alarm_update: %d alarmas, %d cambios, %.3fs (%.0f alarmas/s)",
+                len(alarms), changes_count, elapsed, len(alarms) / elapsed if elapsed > 0 else 0
+            )
 
     async def process_event_update(self, events: Dict[str, int]):
         """
@@ -1190,7 +1157,21 @@ class AlarmMonitor:
                     await asyncio.sleep(RECONNECT_DELAY)
                 else:
                     await asyncio.sleep(self.poll_interval)
-    
+
+    def import_catalogs_only(self):
+        """
+        Solo importa catálogos en la BD (señales, alarmas, eventos).
+        Usado cuando el puente (plc_bridge) es el único cliente OPC UA:
+        el bridge llamará a process_alarm_update y process_event_update.
+        """
+        logger.info("📚 Importando catálogos (modo historiador, sin conexión PLC)...")
+        self._import_signals_catalog()
+        self._import_alarms_catalog()
+        self._ensure_plc_connection_alarm_catalog()
+        self._import_events_catalog()
+        self._ensure_eaton_connection_alarm_catalog()
+        logger.info("✅ Catálogos listos para recibir datos del puente")
+
     async def start(self):
         """Inicia el monitor de alarmas"""
         self.running = True
