@@ -784,6 +784,26 @@ class PLCBridge:
                 signals[signal_id] = 0
         return signals
 
+    def _write_server_watchdog_via_array_sync(self, client: Client, value: bool) -> bool:
+        """Escribe solo el bit del Server (índice 2) leyendo el array completo, modificando [2] y reescribiendo el array.
+        Muchos PLCs solo aceptan escritura sobre la variable array completa, no en nodos hijo Array[i]."""
+        if not ARR_SYS_WATCHDOG_NODE or not client:
+            return False
+        try:
+            array_node = client.get_node(ARR_SYS_WATCHDOG_NODE)
+            array_values = array_node.get_value()
+            if not isinstance(array_values, (list, tuple)):
+                return False
+            arr = list(array_values)
+            while len(arr) <= SERVER_WATCHDOG_INDEX:
+                arr.append(False)
+            arr[SERVER_WATCHDOG_INDEX] = bool(value)
+            array_node.set_value(ua.Variant(arr, ua.VariantType.Boolean))
+            return True
+        except Exception as e:
+            logger.warning("⚠️ Server watchdog (write array) failed: %s", e)
+            return False
+
     async def _read_sys_watchdog_array_async(self) -> Dict[str, int]:
         """Lee UI_arrSysWatchdog y retorna {15001: 0|1, 15002: ..., ...} para mostrar estado PLC/paneles en Network.vue."""
         signals: Dict[str, int] = {}
@@ -1396,20 +1416,20 @@ class PLCBridge:
 
     async def _watchdog_loop(self):
         """Escribe UI_arrSysWatchdog[index] para cada estación conectada (toggle cada 1s) y el propio Server en índice 2.
-        El watchdog del Server (índice 2) se escribe con self.client y _opcua_call, igual que el Display, para que
-        el PLC reciba la escritura; los paneles pueden usar command_client."""
+        El watchdog del Server se escribe leyendo el array completo, poniendo [2]=toggle y reescribiendo el array
+        (muchos PLCs solo aceptan escritura en la variable array completa). Paneles siguen por command_client."""
         while self.running:
             await asyncio.sleep(1)
             if not self.connection_status:
                 continue
             updates = []
-            # Siempre escribir watchdog del propio Server (Historical Data Server) en índice 2 (0-based) → señal 15003
+            # Toggle del Server (índice 2 → 15003) cada segundo
             self.watchdog_toggle[SERVER_WATCHDOG_INDEX] = not self.watchdog_toggle.get(SERVER_WATCHDOG_INDEX, False)
-            node_id_server = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{UI_ARR_SYS_WATCHDOG}[{SERVER_WATCHDOG_INDEX}]"
             server_val = self.watchdog_toggle[SERVER_WATCHDOG_INDEX]
+            node_id_server = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{UI_ARR_SYS_WATCHDOG}[{SERVER_WATCHDOG_INDEX}]"
             updates.append((node_id_server, server_val))
             if not getattr(self, "_server_watchdog_logged", False):
-                logger.info("💓 Server watchdog: escribiendo UI_arrSysWatchdog[%s] (15003) con self.client cada 1s", SERVER_WATCHDOG_INDEX)
+                logger.info("💓 Server watchdog: read-modify-write array UI_arrSysWatchdog[2] (15003) cada 1s")
                 self._server_watchdog_logged = True
             async with self.websocket_lock:
                 stations = set(self.station_by_websocket.values())
@@ -1420,25 +1440,18 @@ class PLCBridge:
                 wd_idx = cfg.get("watchdog_index")
                 if wd_idx is None:
                     continue
-                # Config usa índice 1-based (4-11); array OPC UA es 0-based (3-10)
                 array_idx = wd_idx - 1
                 self.watchdog_toggle[wd_idx] = not self.watchdog_toggle.get(wd_idx, False)
                 node_id = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{UI_ARR_SYS_WATCHDOG}[{array_idx}]"
                 updates.append((node_id, self.watchdog_toggle[wd_idx]))
-            # Escribir watchdog del Server con self.client + _opcua_call (mismo camino que Display) para que el PLC lo aplique
+            # Server: leer array, poner [2]=server_val, escribir array completo (PLC suele requerir escritura en variable completa)
             if self.client:
-                def write_server_wd(nid=node_id_server, v=server_val):
-                    try:
-                        node = self.client.get_node(nid)
-                        node.set_value(ua.Variant(v, ua.VariantType.Boolean))
-                        return True
-                    except Exception as e:
-                        logger.warning("⚠️ Server watchdog write failed for %s: %s", nid, e)
-                        return False
                 try:
-                    await self._opcua_call(write_server_wd)
+                    await self._opcua_call(
+                        lambda: self._write_server_watchdog_via_array_sync(self.client, server_val)
+                    )
                 except Exception as e:
-                    logger.warning("⚠️ Server watchdog _opcua_call failed: %s", e)
+                    logger.warning("⚠️ Server watchdog (array) _opcua_call failed: %s", e)
             # Panel watchdogs: command_client o fallback self.client
             panel_updates = [u for u in updates if u[0] != node_id_server]
             if not panel_updates:
