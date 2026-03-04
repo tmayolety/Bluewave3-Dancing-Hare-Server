@@ -1433,6 +1433,13 @@ class PLCBridge:
                 self._server_watchdog_logged = True
             async with self.websocket_lock:
                 stations = set(self.station_by_websocket.values())
+            # Log periódico (cada ~30 s) para depurar: qué paneles ve el bridge como conectados
+            if not getattr(self, "_watchdog_panels_log_count", None):
+                self._watchdog_panels_log_count = 0
+            self._watchdog_panels_log_count += 1
+            if self._watchdog_panels_log_count % 30 == 1 and stations:
+                names = [BRIDGE_STATION_CONFIG.get(s, {}).get("name", s) for s in sorted(stations)]
+                logger.info("💓 Watchdog paneles: escribiendo para %s → %s", sorted(stations), names)
             for station_id in stations:
                 cfg = BRIDGE_STATION_CONFIG.get(station_id)
                 if not cfg:
@@ -2082,7 +2089,9 @@ class PLCBridge:
         if client_ip == "127.0.0.1" and hasattr(websocket, "request_headers"):
             for h in ("X-Real-IP", "X-Forwarded-For", "X-Client-IP"):
                 if h in websocket.request_headers:
-                    real_ip = websocket.request_headers[h]
+                    raw = websocket.request_headers[h].strip()
+                    # X-Forwarded-For puede ser "client, proxy1, proxy2"; tomar la primera IP (cliente real)
+                    real_ip = raw.split(",")[0].strip() if raw else client_ip
                     break
         station_id = real_ip
         station_name = "Unknown"
@@ -2155,6 +2164,7 @@ class PLCBridge:
             ping_timeout=10,
         ):
             logger.info(f"✅ Bridge WebSocket: ws://0.0.0.0:{BRIDGE_WEBSOCKET_PORT}")
+            logger.info("   (Watchdogs paneles = verde solo para IPs con WebSocket activo a este puente; ver log «Watchdog paneles: escribiendo para»)")
             await self._shutdown.wait()
 
     def stop(self):
