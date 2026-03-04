@@ -2169,7 +2169,8 @@ class PLCBridge:
         ):
             logger.info(f"✅ Bridge WebSocket: ws://0.0.0.0:{BRIDGE_WEBSOCKET_PORT}")
             if BRIDGE_STATION_CONFIG:
-                idx_line = ", ".join(f"{ip}→{c.get('watchdog_index')} ({c.get('name', ip)})" for ip, c in sorted(BRIDGE_STATION_CONFIG.items(), key=lambda x: (x[1].get("watchdog_index") or 0, x[0]))
+                parts = sorted(BRIDGE_STATION_CONFIG.items(), key=lambda x: (x[1].get('watchdog_index') or 0, x[0]))
+                idx_line = ", ".join(f"{ip}→{c.get('watchdog_index')} ({c.get('name', ip)})" for ip, c in parts)
                 logger.info(f"   BRIDGE_STATIONS índices (4-11=paneles): {idx_line}")
             logger.info("   (Watchdogs paneles = verde solo para IPs con WebSocket activo a este puente; ver log «Watchdog paneles: escribiendo para»)")
             await self._shutdown.wait()
