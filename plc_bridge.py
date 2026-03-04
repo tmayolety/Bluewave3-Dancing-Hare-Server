@@ -57,7 +57,12 @@ ARR_ALARM_STRUCT_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.UI
 # Inhibit: mismo array que escritura (UI_arrInhibitInput)
 ARR_INHIBIT_INPUT_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{OPCUA_INHIBIT_INPUT_ARRAY_NAME}"
 ARR_INHIBIT_FBK_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{OPCUA_INHIBIT_FBK_ARRAY_NAME}"
+# Array de límites en el PLC: lectura y escritura. Estructura [signal_id].rHH, rH, rL, rLL, rMin, rMax
+ARR_LIMITS_CFG_NAME = "arrLimitsCfg"
+# Nombre legacy por si el PLC sigue exponiendo el mismo array con otro nombre
 ARR_LIMITS_REQ_CFG_NAME = "UI_arrLimitsInputCfg"
+# Cada cuántos ciclos de adquisición se leen los límites del PLC para actualizar signals.json
+LIMITS_SYNC_INTERVAL_CYCLES = 50
 # Watchdog PLC y paneles: mismo array donde escribimos (UI_arrSysWatchdog). Índice i → signal_id 15001+i.
 UI_ARR_SYS_WATCHDOG = "UI_arrSysWatchdog"
 ARR_SYS_WATCHDOG_NODE = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{UI_ARR_SYS_WATCHDOG}"
@@ -450,6 +455,7 @@ class PLCBridge:
         self.acquisition_cycle_count = 0
         self._first_cycle_done = False
         self.opcua_type_cache: Dict[str, Any] = {}
+        self.signals_file_lock = asyncio.Lock()
 
         self.active_websockets: set = set()
         self.websocket_lock = asyncio.Lock()
@@ -709,6 +715,95 @@ class PLCBridge:
                     item["limits"] = entry["limits"]
                 out[entry["id"]] = item
         return out
+
+    async def _read_arr_limits_cfg_async(self) -> Dict[str, dict]:
+        """
+        Lee límites (rMin, rMax, rHH, rH, rL, rLL) desde arrLimitsCfg[signal_id] en el PLC
+        solo para señales analógicas. Retorna {signal_id: {"min": v, "max": v, "HH": v, ...}}.
+        """
+        out: Dict[str, dict] = {}
+        if not self.connection_status or not self.client:
+            return out
+        analog_ids = [
+            entry["id"]
+            for entry in self.real_values_index_map.values()
+            if entry.get("type") == "analog"
+        ]
+        if not analog_ids:
+            return out
+        fields_oplc = ["rMin", "rMax", "rHH", "rH", "rL", "rLL"]
+        keys_json = ["min", "max", "HH", "H", "L", "LL"]
+
+        def read_all():
+            result = {}
+            for signal_id in analog_ids:
+                try:
+                    idx = int(signal_id)
+                except (ValueError, TypeError):
+                    continue
+                base = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{ARR_LIMITS_CFG_NAME}[{idx}]"
+                row = {}
+                for opc_f, kj in zip(fields_oplc, keys_json):
+                    nid = f"{base}.{opc_f}"
+                    try:
+                        node = self.client.get_node(nid)
+                        val = node.get_value()
+                        v = _coerce_float(val)
+                        if v is not None:
+                            row[kj] = v
+                    except Exception as e:
+                        logger.debug("limits read %s: %s", nid, e)
+                if row:
+                    result[signal_id] = row
+            return result
+
+        try:
+            data = await self._opcua_call(read_all)
+            if data:
+                return data
+        except Exception as e:
+            logger.debug("_read_arr_limits_cfg: %s", e)
+        return out
+
+    async def _update_signals_json_limits(self, updates_by_id: dict) -> None:
+        """Persiste límites en signals.json y actualiza real_values_index_map y signals_config."""
+        if not updates_by_id:
+            return
+        async with self.signals_file_lock:
+            current = load_signals_config(SIGNALS_FILE)
+            changed = False
+            for signal_id, update in updates_by_id.items():
+                cfg = current.get(signal_id)
+                if not isinstance(cfg, dict):
+                    continue
+                for key, value in update.items():
+                    if value is None:
+                        continue
+                    if cfg.get(key) != value:
+                        cfg[key] = value
+                        changed = True
+            if not changed:
+                return
+            try:
+                with open(SIGNALS_FILE, "w", encoding="utf-8") as f:
+                    json.dump(current, f, indent=2, ensure_ascii=False)
+                self.signals_config = current
+                for entry in self.real_values_index_map.values():
+                    sid = entry.get("id")
+                    if sid not in updates_by_id:
+                        continue
+                    cfg = current.get(sid, {})
+                    entry["limits"] = {
+                        "Min": _coerce_float(cfg.get("min")),
+                        "Max": _coerce_float(cfg.get("max")),
+                        "HH": _coerce_float(cfg.get("HH")),
+                        "H": _coerce_float(cfg.get("H")),
+                        "L": _coerce_float(cfg.get("L")),
+                        "LL": _coerce_float(cfg.get("LL")),
+                    }
+                logger.info("💾 signals.json actualizado con límites desde PLC (%d señales)", len(updates_by_id))
+            except Exception as e:
+                logger.warning("⚠️ Error guardando signals.json: %s", e)
 
     async def _read_alarm_array(self) -> Dict[str, int]:
         out = {}
@@ -1350,6 +1445,15 @@ class PLCBridge:
                 if cycle % max(1, int(ALARM_DELAY_POLL_INTERVAL / POLL_INTERVAL)) == 0:
                     await self._read_alarm_config_snapshot()
 
+                # Límites desde arrLimitsCfg: cada LIMITS_SYNC_INTERVAL_CYCLES para no sobrecargar el PLC
+                if cycle % LIMITS_SYNC_INTERVAL_CYCLES == 0:
+                    try:
+                        limits_from_plc = await self._read_arr_limits_cfg_async()
+                        if limits_from_plc:
+                            await self._update_signals_json_limits(limits_from_plc)
+                    except Exception as e:
+                        logger.debug("sync limits from PLC: %s", e)
+
                 if not self._first_cycle_done and (signals_from_plc or alarms):
                     n_sig = len(signals_from_plc) if signals_from_plc else 0
                     n_al = len(alarms) if alarms else 0
@@ -1642,7 +1746,7 @@ class PLCBridge:
             return None
 
     async def _write_signal_limits(self, signal_id: str, updates: dict) -> dict:
-        """Escribe límites HH/H/L/LL en UI_arrLimitsInputCfg[signal_id] y UI_xReqUpdateLimits."""
+        """Escribe límites en arrLimitsCfg[signal_id].rHH, rH, rL, rLL, rMin, rMax (lectura/escritura directa)."""
         if not self.connection_status or not self.client:
             return {"success": False, "error": "no_connection"}
         cfg = self.signals_config.get(str(signal_id))
@@ -1652,14 +1756,13 @@ class PLCBridge:
             index = int(signal_id)
         except (ValueError, TypeError):
             return {"success": False, "error": "invalid_id"}
-        field_map = {"HH": "rHH", "H": "rH", "L": "rL", "LL": "rLL"}
+        field_map = {"min": "rMin", "max": "rMax", "HH": "rHH", "H": "rH", "L": "rL", "LL": "rLL"}
         write_updates = {field_map[k]: v for k, v in updates.items() if k in field_map and v is not None}
         if not write_updates:
             return {"success": False, "error": "no_values"}
-        if not await self._write_globalvar("UI_iLimitsIdReq", index):
-            return {"success": False, "error": "write_id_failed"}
+        base = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{ARR_LIMITS_CFG_NAME}[{index}]"
         for opc_field, value in write_updates.items():
-            nid = f"ns={OPCUA_NAMESPACE};s={OPCUA_GLOBALVARS_BASE_PATH}.{ARR_LIMITS_REQ_CFG_NAME}[{index}].{opc_field}"
+            nid = f"{base}.{opc_field}"
             val = _coerce_float(value)
             if val is None:
                 continue
@@ -1677,16 +1780,8 @@ class PLCBridge:
                     return False
 
             if not await self._opcua_call(write_node):
-                await self._write_globalvar("UI_iLimitsIdReq", 0)
                 return {"success": False, "error": "write_limits_failed"}
-        if not await self._write_globalvar("UI_xReqUpdateLimits", True):
-            await self._write_globalvar("UI_iLimitsIdReq", 0)
-            return {"success": False, "error": "write_flag_failed"}
-        for _ in range(15):
-            await asyncio.sleep(0.2)
-            flag = await self._read_globalvar_value("UI_xReqUpdateLimits")
-            if flag is False:
-                return {"success": True}
+        await self._update_signals_json_limits({str(signal_id): updates})
         return {"success": True}
 
     async def _write_inhibit(self, alarm_id: str, value: int) -> bool:
@@ -1871,9 +1966,11 @@ class PLCBridge:
                 await self._write_globalvar(UI_I_REQ_ACTIVE_STATION, station_val)
             return
 
-        limit_keys = ["limitHH", "limitH", "limitL", "limitLL", "HH", "H", "L", "LL"]
+        limit_keys = ["limitHH", "limitH", "limitL", "limitLL", "HH", "H", "L", "LL", "min", "max", "rangeMin", "rangeMax"]
         if signal_id is not None and any(k in command for k in limit_keys):
             updates = {}
+            updates["min"] = _coerce_float(command.get("rangeMin") or command.get("min"))
+            updates["max"] = _coerce_float(command.get("rangeMax") or command.get("max"))
             updates["HH"] = _coerce_float(command.get("limitHH") or command.get("HH"))
             updates["H"] = _coerce_float(command.get("limitH") or command.get("H"))
             updates["L"] = _coerce_float(command.get("limitL") or command.get("L"))

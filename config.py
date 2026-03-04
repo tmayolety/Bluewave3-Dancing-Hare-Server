@@ -69,8 +69,8 @@ PUMP_STRUCTURES: tuple = (
 )
 PUMP_READ_FIELDS: tuple = ("udiTotalHours",)
 # Paneles que se conectan al puente (Mirage): IP -> watchdog_index para UI_arrSysWatchdog
-# Índices 1-based: 1=PLC1, 2=PLC2, 3=Server (lo escribe el bridge); 4-11=paneles (igual que Display station_config).
-# Formato BRIDGE_STATIONS: "IP:watchdog_index:nombre" separados por coma. Ej: 192.168.10.24:4:HMI M.S.B.,192.168.10.206:5:HMI Bridge PC,...
+# watchdog_index 4-11 = paneles (15004-15011). 3 = Server (lo escribe el bridge). El PLC usa índices 1-based en NodeId (plc_bridge.py WATCHDOG_NODEID_INDEX_1BASED).
+# Formato BRIDGE_STATIONS: "IP:watchdog_index:nombre" separados por coma. Ej: 192.168.10.24:4:HMI M.S.B.,...
 BRIDGE_STATION_CONFIG: dict = {}
 _stations_env = os.getenv("BRIDGE_STATIONS", "")
 if _stations_env:
@@ -87,7 +87,7 @@ if _stations_env:
                 BRIDGE_STATION_CONFIG[ip] = {"name": name, "watchdog_index": wd_idx}
             except (ValueError, IndexError):
                 pass
-    # Normalizar índices para que array PLC (0-based) quede: 0=PLC1, 1=PLC2, 2=Server, 3=MSB, 4..7=paneles (4→idx3, 7→idx6 ER, 8→idx7 Crew)
+    # Normalizar 3-10 → 4-11 para que coincida con Display y con escritura en PLC (NodeId 1-based: [4]=MSB, [7]=ER, [8]=Crew)
     if BRIDGE_STATION_CONFIG:
         idxs = [c.get("watchdog_index") for c in BRIDGE_STATION_CONFIG.values() if c.get("watchdog_index") is not None]
         if not idxs:

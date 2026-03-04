@@ -221,21 +221,24 @@ sudo nano /etc/alarms-history.env
 ```
 
 **Formato de BRIDGE_STATIONS:**  
-`IP:watchdog_index:nombre` para cada panel, separados por comas (sin espacios). El **watchdog_index** es 1-based y debe coincidir con **Display** (`Bluewave3-Mirage-Display/backend/station_config.py`): **4–11** para los 8 paneles. El índice 3 = Historical Data Server lo escribe el bridge automáticamente (no se pone en BRIDGE_STATIONS). Array en PLC: 0=15001 PLC1, 1=15002 PLC2, 2=15003 Server, 3–10=15004–15011 paneles.
+`IP:watchdog_index:nombre` para cada panel, separados por comas (sin espacios). El **watchdog_index** debe ser **4–11** para los 8 paneles (igual que en Display `station_config.py`). El slot 3 = Historical Data Server lo escribe el bridge automáticamente (no se pone en BRIDGE_STATIONS). Señales en PLC: 15001=PLC1, 15002=PLC2, 15003=Server, 15004–15011=paneles (MSB, Bridge PC, Watch Room, ER Lobby, Crew Mess, Chief Eng Cabin, WH Nav, Wing Station).
 
-**Ejemplo correcto (Mirage, mismos índices y nombres que Display):**
+**Ejemplo correcto (índices 4–11):**
 ```bash
 BRIDGE_STATIONS="192.168.10.24:4:HMI M.S.B.,192.168.10.206:5:HMI Bridge PC,192.168.10.202:6:HMI Watch Room,192.168.10.198:7:HMI Engine Room Lobby,192.168.10.203:8:HMI Crew Mess,192.168.10.199:9:HMI Chief Engineer Cabin,192.168.10.205:10:HMI Wheelhouse Nav,192.168.10.207:11:HMI Wing Station"
 ```
 
-**Incorrecto (indices 3–10):** usar `24:3`, `206:4`, …, `207:10` hace que MSB escriba en el slot del Server (15003) y los demás queden desplazados; en Network.vue los colores no coincidirán con las señales correctas.
+**Incorrecto (índices 3–10):** usar `24:3`, `206:4`, …, `207:10` hace que MSB escriba en el slot del Server (15003) y los demás queden desplazados. Si tu env ya tiene 3–10, en `config.py` hay normalización que los convierte a 4–11; aun así se recomienda poner **4–11** en `/etc/alarms-history.env` para evitar confusiones.
+
+**Índices en el PLC (OPC UA) – importante:**  
+El servidor OPC UA del PLC (WAGO) usa **índices 1-based** en el NodeId al escribir elementos del array `UI_arrSysWatchdog`: `[1]`=15001, `[2]`=15002, `[3]`=Server, `[4]`=MSB, `[5]`–`[11]`=resto de paneles. Por eso el Server escribe con el `watchdog_index` tal cual (4, 5, … 11), no restando 1. En `plc_bridge.py` esto se controla con **`WATCHDOG_NODEID_INDEX_1BASED = True`**; no cambiar a `False` salvo que el PLC use índices 0-based en el NodeId (se verían los verdes en slots incorrectos).
 
 Tras editar, reiniciar el servicio para que cargue la nueva configuración:
 ```bash
 sudo systemctl restart alarms-history
 ```
 
-**Si tenías indices 3–10** (p. ej. `24:3:MSWD,...,207:10:Wing Station`), sustituir por **4–11** y reiniciar; así coinciden con Display y con la señal 15003 (Server) que escribe el bridge.
+**Si tu env tiene 3–10:** puedes dejarlo; `config.py` los normaliza a 4–11. Para que todo coincida con Display y con el PLC (1-based), lo más claro es usar **4–11** en el env.
 
 **Comprobar que se cargó:**  
 En los logs deberías ver al conectar un panel algo como `WebSocket conectado: 192.168.10.24 (HMI M.S.B.)`. Si una IP no está en BRIDGE_STATIONS, el Server igual acepta la conexión pero no escribirá su watchdog en el PLC.
