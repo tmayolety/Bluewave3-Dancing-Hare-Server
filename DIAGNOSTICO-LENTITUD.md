@@ -20,7 +20,7 @@ cd /opt/alarms-history && ./venv/bin/python3 test_modbus_latency.py
 - **Conexión > 500 ms** o **lectura > 200 ms**: problema de red o PLC (firewall, latencia, PLC sobrecargado).
 - **Conexión y lectura < 100 ms**: el PLC responde bien; el cuello de botella está en nuestro ciclo (polling o envío WebSocket).
 
-Ajustar IP/puertos si el test se ejecuta en otro equipo: `PLC_IP=192.168.10.101 MODBUS_ALARM_PORT=503 python3 test_modbus_latency.py`.
+Ajustar IP/puertos si el test se ejecuta en otro equipo: `PLC_IP=192.168.10.123 MODBUS_ALARM_PORT=503 python3 test_modbus_latency.py`.
 
 ## 2. Revisar logs del bridge en el Server
 

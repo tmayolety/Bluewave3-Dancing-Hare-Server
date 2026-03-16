@@ -1,6 +1,6 @@
 # Comprobación de arquitectura: puente + Display (Mirage)
 
-Lista de lo necesario para el cambio de arquitectura (Server = único cliente OPC UA, paneles Display leen del Server; 192.168.10.24 fallback a PLC directo).
+Lista de lo necesario para el cambio de arquitectura (Server = único cliente OPC UA, paneles Display leen del Server; 192.168.10.200 fallback a PLC directo).
 
 ## Server (puente)
 
@@ -39,12 +39,12 @@ Lista de lo necesario para el cambio de arquitectura (Server = único cliente OP
 ## Display (Mirage)
 
 ### Conexión al puente
-- [x] BRIDGE_WS_URL por defecto (p. ej. ws://192.168.10.98:8765)
+- [x] BRIDGE_WS_URL por defecto (p. ej. ws://192.168.10.89:8765)
 - [x] backend/ws_proxy.py: proxy localhost:8765 → puente
 - [x] server.py __main__: si use_bridge() → run_proxy; si devuelve "direct" (fallback) → servidor OPC UA directo
 
-### Fallback (192.168.10.24 — HMI M.S.B.)
-- [x] FALLBACK_PANEL_IP = 192.168.10.24
+### Fallback (192.168.10.200 — HMI M.S.B.)
+- [x] FALLBACK_PANEL_IP = 192.168.10.200
 - [x] Si el puente no está al arrancar → modo PLC directo
 - [x] Si en modo proxy el puente se cae → lógica de recuperación / PLC directo en panel de fallback
 

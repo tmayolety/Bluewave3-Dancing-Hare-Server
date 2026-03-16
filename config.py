@@ -10,8 +10,8 @@ DATABASE_PATH: str = os.getenv("DATABASE_PATH", "alarms_history.db")
 RUNTIME_CONFIG_DB_PATH: str = os.getenv("RUNTIME_CONFIG_DB_PATH", "alarm_runtime.db")
 
 # Configuración del PLC (primario y respaldo para failover)
-PLC_IP: str = os.getenv("PLC_IP", "192.168.10.101")
-PLC_PRIMARY_IP: str = os.getenv("PLC_PRIMARY_IP", os.getenv("PLC_IP", "192.168.10.101"))
+PLC_IP: str = os.getenv("PLC_IP", "192.168.10.123")
+PLC_PRIMARY_IP: str = os.getenv("PLC_PRIMARY_IP", os.getenv("PLC_IP", "192.168.10.123"))
 PLC_BACKUP_IP: Optional[str] = (os.getenv("PLC_BACKUP_IP", "192.168.10.102") or "").strip() or None
 # Lista de IPs a intentar en orden: primero primario, luego respaldo (si está definido)
 PLC_IPS: list = [PLC_PRIMARY_IP] + ([PLC_BACKUP_IP] if PLC_BACKUP_IP else [])
@@ -125,9 +125,9 @@ if _stations_env:
                         BRIDGE_STATION_CONFIG[ip] = {**cfg, "watchdog_index": w + 1}
 if not BRIDGE_STATION_CONFIG:
     # Valores por defecto Mirage (mismo que station_config en Display). Índices 4-11 = paneles.
-    # Panel de fallback a PLC directo: 192.168.10.24 (MSWD).
+    # Panel de fallback a PLC directo: 192.168.10.200 (MSWD).
     BRIDGE_STATION_CONFIG = {
-        "192.168.10.24": {"name": "MSWD", "watchdog_index": 4},
+        "192.168.10.200": {"name": "MSWD", "watchdog_index": 4},
         "192.168.10.198": {"name": "ER Lobby", "watchdog_index": 5},
         "192.168.10.199": {"name": "Chief Eng Cabin", "watchdog_index": 6},
         "192.168.10.202": {"name": "WATCHROOM", "watchdog_index": 7},

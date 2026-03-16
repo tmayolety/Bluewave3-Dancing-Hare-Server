@@ -92,7 +92,7 @@ Para que el PLC solo soporte una conexión OPC UA y los paneles Display se conec
 
 ```bash
 export USE_BRIDGE=1
-export BRIDGE_STATIONS="192.168.10.24:4:HMI M.S.B.,192.168.10.206:5:HMI Bridge PC"  # IP:watchdog_index:nombre (4-11=paneles; 3=Server, lo escribe el bridge)
+export BRIDGE_STATIONS="192.168.10.200:4:HMI M.S.B.,192.168.10.206:5:HMI Bridge PC"  # IP:watchdog_index:nombre (4-11=paneles; 3=Server, lo escribe el bridge)
 python start_server.py
 ```
 
@@ -100,7 +100,7 @@ python start_server.py
 - **BRIDGE_STATIONS**: lista de paneles (IP, índice de watchdog en `UI_arrSysWatchdog`, nombre). El puente escribe el watchdog por cada panel conectado.  
   **Dónde configurarlo:** en el PC del Server, fichero **`/etc/alarms-history.env`** (o al ejecutar `07-setup-env.sh` de los scripts de despliegue). Formato: `IP:watchdog_index:nombre` separados por comas. Ver [DEPLOYMENT.md](DEPLOYMENT.md) sección "Modo puente: BRIDGE_STATIONS".
 
-En Mirage, el panel de fallback a PLC directo cuando el Server no está es el HMI M.S.B. (192.168.10.24, watchdog_index 4). Configurar ese panel en Display para que lea del Server y, si el Server no está disponible, conecte directamente al PLC. Los índices en BRIDGE_STATIONS deben ser **4–11** (igual que en Display `station_config.py`). El PLC (WAGO OPC UA) usa índices **1-based** en el NodeId del array; en DEPLOYMENT.md sección "Modo puente" se explica y la constante `WATCHDOG_NODEID_INDEX_1BASED` en `plc_bridge.py`.
+En Mirage, el panel de fallback a PLC directo cuando el Server no está es el HMI M.S.B. (192.168.10.200, watchdog_index 4). Configurar ese panel en Display para que lea del Server y, si el Server no está disponible, conecte directamente al PLC. Los índices en BRIDGE_STATIONS deben ser **4–11** (igual que en Display `station_config.py`). El PLC (WAGO OPC UA) usa índices **1-based** en el NodeId del array; en DEPLOYMENT.md sección "Modo puente" se explica y la constante `WATCHDOG_NODEID_INDEX_1BASED` en `plc_bridge.py`.
 
 ### 3. Configurar Conexión al PLC
 
@@ -327,7 +327,7 @@ export RECONNECT_DELAY="5"
 export BRIDGE_WEBSOCKET_PORT="8765"
 export BRIDGE_WEBSOCKET_SEND_INTERVAL="0.1"
 export BRIDGE_OPCUA_MIN_INTERVAL="0.05"
-export BRIDGE_STATIONS="192.168.10.24:4:HMI M.S.B.,192.168.10.206:5:HMI Bridge PC"
+export BRIDGE_STATIONS="192.168.10.200:4:HMI M.S.B.,192.168.10.206:5:HMI Bridge PC"
 
 # Logging
 export LOG_LEVEL="INFO"

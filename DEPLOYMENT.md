@@ -209,7 +209,7 @@ export ANALOG_POLL_INTERVAL_SEC="60"
 
 ### 2. Modo puente: BRIDGE_STATIONS y `/etc/alarms-history.env`
 
-**Importante:** El **Server** (este equipo, donde corre `alarms-history`) es el **único** que escribe watchdogs al PLC: el suyo (Historical Data Server) y **uno por cada panel que tenga una conexión WebSocket activa** a este Server. Si un panel no se conecta a este Server (o apunta a otro host en `BRIDGE_WS_URL`), el Server no escribirá su watchdog y ese panel saldrá **rojo** en Network. Por tanto, en **todos** los paneles Display debe configurarse **BRIDGE_WS_URL** con la **IP de este Server** (ej. `ws://192.168.10.98:8765` si el Server es mirage en .98).
+**Importante:** El **Server** (este equipo, donde corre `alarms-history`) es el **único** que escribe watchdogs al PLC: el suyo (Historical Data Server) y **uno por cada panel que tenga una conexión WebSocket activa** a este Server. Si un panel no se conecta a este Server (o apunta a otro host en `BRIDGE_WS_URL`), el Server no escribirá su watchdog y ese panel saldrá **rojo** en Network. Por tanto, en **todos** los paneles Display debe configurarse **BRIDGE_WS_URL** con la **IP de este Server** (ej. `ws://192.168.10.89:8765` si el Server es mirage en .98).
 
 Cuando el Server corre en **modo puente** (`USE_BRIDGE=1`), la lista de paneles se configura con **BRIDGE_STATIONS**. El servicio systemd carga las variables desde **`/etc/alarms-history.env`**.
 
@@ -225,7 +225,7 @@ sudo nano /etc/alarms-history.env
 
 **Ejemplo correcto (índices 4–11):**
 ```bash
-BRIDGE_STATIONS="192.168.10.24:4:HMI M.S.B.,192.168.10.206:5:HMI Bridge PC,192.168.10.202:6:HMI Watch Room,192.168.10.198:7:HMI Engine Room Lobby,192.168.10.203:8:HMI Crew Mess,192.168.10.199:9:HMI Chief Engineer Cabin,192.168.10.205:10:HMI Wheelhouse Nav,192.168.10.207:11:HMI Wing Station"
+BRIDGE_STATIONS="192.168.10.200:4:HMI M.S.B.,192.168.10.206:5:HMI Bridge PC,192.168.10.202:6:HMI Watch Room,192.168.10.198:7:HMI Engine Room Lobby,192.168.10.203:8:HMI Crew Mess,192.168.10.199:9:HMI Chief Engineer Cabin,192.168.10.205:10:HMI Wheelhouse Nav,192.168.10.207:11:HMI Wing Station"
 ```
 
 **Incorrecto (índices 3–10):** usar `24:3`, `206:4`, …, `207:10` hace que MSB escriba en el slot del Server (15003) y los demás queden desplazados. Si tu env ya tiene 3–10, en `config.py` hay normalización que los convierte a 4–11; aun así se recomienda poner **4–11** en `/etc/alarms-history.env` para evitar confusiones.
@@ -241,7 +241,7 @@ sudo systemctl restart alarms-history
 **Si tu env tiene 3–10:** puedes dejarlo; `config.py` los normaliza a 4–11. Para que todo coincida con Display y con el PLC (1-based), lo más claro es usar **4–11** en el env.
 
 **Comprobar que se cargó:**  
-En los logs deberías ver al conectar un panel algo como `WebSocket conectado: 192.168.10.24 (HMI M.S.B.)`. Si una IP no está en BRIDGE_STATIONS, el Server igual acepta la conexión pero no escribirá su watchdog en el PLC.
+En los logs deberías ver al conectar un panel algo como `WebSocket conectado: 192.168.10.200 (HMI M.S.B.)`. Si una IP no está en BRIDGE_STATIONS, el Server igual acepta la conexión pero no escribirá su watchdog en el PLC.
 
 ### 3. Verificar Conexión al PLC
 

@@ -38,7 +38,7 @@ En `07-setup-env.sh` se pregunta si usar **modo puente** (recomendado). Si elige
 - El Server es el único cliente OPC UA al PLC.
 - Los paneles Display se conectan a este Server por WebSocket (puerto 8765).
 - Debes indicar los paneles en formato: `IP:watchdog_index:nombre`  
-  Ejemplo: `192.168.10.24:3:HMI M.S.B.,192.168.10.206:4:HMI Bridge PC`
+  Ejemplo: `192.168.10.200:3:HMI M.S.B.,192.168.10.206:4:HMI Bridge PC`
 
 Por defecto el Server usa el path OPC UA de Mirage (Application.OPC_UA, 750-8213 2ETH CAN). Si tu PLC es otro, edita `/etc/alarms-history.env` y define `OPCUA_GLOBALVARS_BASE_PATH` (y si aplica `OPCUA_ALARMS_BASE_PATH`, `OPCUA_EVENTS_BASE_PATH`).
 
