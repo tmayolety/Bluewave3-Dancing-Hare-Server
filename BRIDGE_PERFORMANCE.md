@@ -97,6 +97,6 @@ python start_server.py
 python start_server.py 2>&1 | grep "\[ALARM\]"
 ```
 
-## Diferencias con Maraya (PLC)
+## Diferencias con Mirage (PLC)
 
-En **Mirage** el PLC usa un **array único arrRealValues** (digital + analog); no hay arrDigitalValues ni arrRawValues separados. El inhibit se lee y escribe en **UI_arrInhibitInput**. Los arrays de terceros son los 5 principales (consilium, navigation, asea, aventics, murphy). El path OPC UA por defecto es `Application.OPC_UA`.
+En **Mirage** el PLC usa un **array único arrRealValues** (digital + analog); no hay arrDigitalValues ni arrRawValues separados. El inhibit se lee y escribe en **UI_arrInhibitInput**. Solo se usan alarms, signals, events y devices; THIRD_PARTY_ARRAYS puede estar vacío. El path OPC UA por defecto es `Application.OPC_UA`.

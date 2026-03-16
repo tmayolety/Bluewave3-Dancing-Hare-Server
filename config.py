@@ -6,38 +6,46 @@ from typing import Optional
 
 # Configuración de base de datos
 DATABASE_PATH: str = os.getenv("DATABASE_PATH", "alarms_history.db")
+# Runtime config de alarmas (separado del histórico para evitar bloqueos)
+RUNTIME_CONFIG_DB_PATH: str = os.getenv("RUNTIME_CONFIG_DB_PATH", "alarm_runtime.db")
 
-# Configuración del PLC (OPC UA)
-PLC_IP: str = os.getenv("PLC_IP", "192.168.10.102")
-PLC_PORT: int = int(os.getenv("PLC_PORT", "4840"))
-PLC_USERNAME: str = os.getenv("PLC_USERNAME", "admin")
-PLC_PASSWORD: str = os.getenv("PLC_PASSWORD", "wago")
-OPCUA_NAMESPACE: int = int(os.getenv("OPCUA_NAMESPACE", "4"))
-# Mismo path que Display: Application.OPC_UA (array único arrRealValues para digital+analog, arrAlarmsStates, UI_arrInhibitInput)
-OPCUA_GLOBALVARS_BASE_PATH: str = os.getenv(
-    "OPCUA_GLOBALVARS_BASE_PATH",
-    "|var|WAGO 750-8213 PFC200 G2 2ETH CAN.Application.OPC_UA"
-)
-OPCUA_ALARMS_BASE_PATH: str = os.getenv(
-    "OPCUA_ALARMS_BASE_PATH",
-    OPCUA_GLOBALVARS_BASE_PATH
-)
-OPCUA_ALARM_ARRAY_NAME: str = os.getenv("OPCUA_ALARM_ARRAY_NAME", "arrAlarmsStates")
-# Inhibit: mismo array que escritura (lectura y escritura en UI_arrInhibitInput). Índice 0-based como arrAlarmsStates.
-OPCUA_INHIBIT_INPUT_ARRAY_NAME: str = os.getenv("OPCUA_INHIBIT_INPUT_ARRAY_NAME", "UI_arrInhibitInput")
-# Legacy: si se prefiere leer de un array de feedback distinto (arrInhibitFbkInt), configurar aquí
-OPCUA_INHIBIT_FBK_ARRAY_NAME: str = os.getenv("OPCUA_INHIBIT_FBK_ARRAY_NAME", OPCUA_INHIBIT_INPUT_ARRAY_NAME)
-# Eventos: mismo dispositivo por defecto
-OPCUA_EVENTS_BASE_PATH: str = os.getenv(
-    "OPCUA_EVENTS_BASE_PATH",
-    OPCUA_GLOBALVARS_BASE_PATH
-)
-OPCUA_EVENTS_ARRAY_NAME: str = os.getenv("OPCUA_EVENTS_ARRAY_NAME", "arrEvents")
-# Array único de señales (digital + analog) como en Display
-OPCUA_ANALOG_ARRAY_NAME: str = os.getenv("OPCUA_ANALOG_ARRAY_NAME", "arrRealValues")
+# Configuración del PLC (primario y respaldo para failover)
+PLC_IP: str = os.getenv("PLC_IP", "192.168.10.101")
+PLC_PRIMARY_IP: str = os.getenv("PLC_PRIMARY_IP", os.getenv("PLC_IP", "192.168.10.101"))
+PLC_BACKUP_IP: Optional[str] = (os.getenv("PLC_BACKUP_IP", "192.168.10.102") or "").strip() or None
+# Lista de IPs a intentar en orden: primero primario, luego respaldo (si está definido)
+PLC_IPS: list = [PLC_PRIMARY_IP] + ([PLC_BACKUP_IP] if PLC_BACKUP_IP else [])
+
+# Modbus TCP: puerto 502 señales; 503 dedicado a alarmas
+MODBUS_PLC_PORT: int = int(os.getenv("MODBUS_PLC_PORT", os.getenv("PLC_PORT", "502")))
+MODBUS_ALARM_PORT: int = int(os.getenv("MODBUS_ALARM_PORT", "503"))
+MODBUS_SLAVE_ID: int = int(os.getenv("MODBUS_SLAVE_ID", "1"))
+# Timeout por petición Modbus (lectura/escritura). 1.0 = máximo 1s de espera por ciclo cuando el PLC no responde (evita picos de 3s).
+MODBUS_TIMEOUT: float = float(os.getenv("MODBUS_TIMEOUT", "1.0"))
+# Timeout para connect() al PLC; más corto que antes para no bloquear ciclos cuando el PLC está caído.
+MODBUS_CONNECT_TIMEOUT: float = float(os.getenv("MODBUS_CONNECT_TIMEOUT", "2.0"))
+# Direcciones base si signals.json no tiene "address": digital = base + (position-1)//16, bit = (position-1)%16; analog = 2 regs por señal
+MODBUS_INPUT_BASE: int = int(os.getenv("MODBUS_INPUT_BASE", "0"))
+MODBUS_ANALOG_BASE: int = int(os.getenv("MODBUS_ANALOG_BASE", "500"))
+MODBUS_ALARM_BASE: int = int(os.getenv("MODBUS_ALARM_BASE", "0"))
+MODBUS_ALARM_COUNT: int = int(os.getenv("MODBUS_ALARM_COUNT", "511"))
+MODBUS_MAX_CHUNK_SIZE: int = int(os.getenv("MODBUS_MAX_CHUNK_SIZE", "125"))
+# Cuántos chunks de señales leer en paralelo (1 = secuencial, estable como QModMaster; 2–4 = más rápido si el PLC lo tolera).
+MODBUS_SIGNAL_CHUNKS_CONCURRENCY: int = max(1, min(int(os.getenv("MODBUS_SIGNAL_CHUNKS_CONCURRENCY", "1")), 8))
+# Float 32-bit (dos words): True = little-endian (LSW primero, como QModMaster "Little"), False = big-endian
+MODBUS_FLOAT_LITTLE_ENDIAN: bool = os.getenv("MODBUS_FLOAT_LITTLE_ENDIAN", "true").lower() == "true"
+# Holding: inhibit, watchdog, pushbuttons (offsets respecto a una base si el PLC los agrupa)
+MODBUS_HOLDING_INHIBIT_BASE: int = int(os.getenv("MODBUS_HOLDING_INHIBIT_BASE", "1000"))
+# Holding 1000 en puerto 503: bit 0 = MUTE, bit 1 = Unattended, bit 2 = Engineer Alarm
+MODBUS_ALARM_HOLDING_MUTE: int = int(os.getenv("MODBUS_ALARM_HOLDING_MUTE", "1000"))
+# Input 1000/1001 puerto 503: 1000 = estado, 1001 = timer Unattended (ms)
+MODBUS_ALARM_HOLDING_TIMER_MS: int = int(os.getenv("MODBUS_ALARM_HOLDING_TIMER_MS", "1001"))
+MODBUS_HOLDING_WATCHDOG_BASE: int = int(os.getenv("MODBUS_HOLDING_WATCHDOG_BASE", "1100"))
+MODBUS_HOLDING_PB_ALARMS_BASE: int = int(os.getenv("MODBUS_HOLDING_PB_ALARMS_BASE", "1200"))
+
+PLC_PORT: int = MODBUS_PLC_PORT  # alias (p. ej. env PLC_PORT)
+
 USE_SIGNAL_ID_AS_INDEX: bool = os.getenv("USE_SIGNAL_ID_AS_INDEX", "true").lower() == "true"
-# Señal de estado del PLC Eaton en GlobalOPC (por si el PLC la renombra)
-OPCUA_EATON_STATE_SIGNAL: str = os.getenv("OPCUA_EATON_STATE_SIGNAL", "iPlcEatonState")
 
 # Configuración de lectura
 POLL_INTERVAL: float = float(os.getenv("POLL_INTERVAL", "0.5"))  # Intervalo de lectura en segundos
@@ -47,19 +55,29 @@ ANALOG_POLL_INTERVAL_SEC: float = float(os.getenv("ANALOG_POLL_INTERVAL_SEC", "6
 API_HOST: str = os.getenv("API_HOST", "0.0.0.0")
 API_PORT: int = int(os.getenv("API_PORT", "8000"))
 
-# Configuración de reconexión
+# Retención histórico: borrar datos con más de N días (purga automática cada 24h)
+HISTORY_RETENTION_DAYS: int = int(os.getenv("HISTORY_RETENTION_DAYS", "90"))
+PURGE_INTERVAL_HOURS: float = float(os.getenv("PURGE_INTERVAL_HOURS", "24"))
+
+# Configuración de reconexión (valores bajos para restablecer rápido al reconectar cable/red)
 RECONNECT_DELAY: int = int(os.getenv("RECONNECT_DELAY", "5"))
-RECONNECT_INITIAL_DELAY_SEC: float = float(os.getenv("RECONNECT_INITIAL_DELAY_SEC", "5.0"))
-RECONNECT_MAX_DELAY_SEC: float = float(os.getenv("RECONNECT_MAX_DELAY_SEC", "60.0"))
-OPCUA_CALL_TIMEOUT: float = float(os.getenv("OPCUA_CALL_TIMEOUT", "25.0"))
+RECONNECT_INITIAL_DELAY_SEC: float = float(os.getenv("RECONNECT_INITIAL_DELAY_SEC", "2.0"))
+RECONNECT_MAX_DELAY_SEC: float = float(os.getenv("RECONNECT_MAX_DELAY_SEC", "20.0"))
 
 # Puente WebSocket (paneles Display se conectan aquí en lugar del PLC)
 BRIDGE_WEBSOCKET_PORT: int = int(os.getenv("BRIDGE_WEBSOCKET_PORT", "8765"))
-BRIDGE_WEBSOCKET_SEND_INTERVAL: float = float(os.getenv("BRIDGE_WEBSOCKET_SEND_INTERVAL", "0.1"))
-BRIDGE_OPCUA_MIN_INTERVAL: float = float(os.getenv("BRIDGE_OPCUA_MIN_INTERVAL", "0.05"))
-# Path bombas: derivado de GlobalVars (Display: Application.GlobalFdDv)
-_def_pumps_base = OPCUA_GLOBALVARS_BASE_PATH.replace("._GlobalOPC", "").replace(".OPC_UA", "") + ".GlobalFdDv"
-OPCUA_PUMPS_BASE_PATH: str = os.getenv("OPCUA_PUMPS_BASE_PATH", _def_pumps_base)
+BRIDGE_WEBSOCKET_SEND_INTERVAL: float = float(os.getenv("BRIDGE_WEBSOCKET_SEND_INTERVAL", "0.15"))
+# Seguridad anti-congelación visual: si un cliente pasa este tiempo sin deltas,
+# se fuerza una resincronización completa para mantener sensación de tiempo real.
+BRIDGE_MAX_STALE_SEC: float = float(os.getenv("BRIDGE_MAX_STALE_SEC", "0.5"))
+# Enviar snapshot completo cada N ciclos de envío WS (0 = desactivado; solo full en ciclo 1, resync cada 20 y por BRIDGE_MAX_STALE_SEC).
+BRIDGE_FULL_SNAPSHOT_EVERY_N_CYCLES: int = int(os.getenv("BRIDGE_FULL_SNAPSHOT_EVERY_N_CYCLES", "0"))
+# Resincronización de deltas (cada N ciclos de envío se envían todas las señales/alarmas).
+# Valores bajos = más fluido pero más tráfico; 20 con send_interval=0.15 ≈ cada 3s.
+DIGITAL_RESYNC_INTERVAL_CYCLES: int = int(os.getenv("DIGITAL_RESYNC_INTERVAL_CYCLES", "20"))
+ALARM_RESYNC_INTERVAL_CYCLES: int = int(os.getenv("ALARM_RESYNC_INTERVAL_CYCLES", "20"))
+
+# Bombas (con Modbus se pueden mapear por dirección si el PLC las expone)
 PUMP_STRUCTURES: tuple = (
     "stHydrophorePump1", "stHydrophorePump2", "stBlackWaterOBDischargePump",
     "stFuelTransferPump2", "stFuelTransferPump1", "stCleanOilPump", "stDirtyOilPump",
@@ -68,9 +86,8 @@ PUMP_STRUCTURES: tuple = (
     "stBilgePump", "stBlackWaterPump2",
 )
 PUMP_READ_FIELDS: tuple = ("udiTotalHours",)
-# Paneles que se conectan al puente (Mirage): IP -> watchdog_index para UI_arrSysWatchdog
-# watchdog_index 4-11 = paneles (15004-15011). 3 = Server (lo escribe el bridge). El PLC usa índices 1-based en NodeId (plc_bridge.py WATCHDOG_NODEID_INDEX_1BASED).
-# Formato BRIDGE_STATIONS: "IP:watchdog_index:nombre" separados por coma. Ej: 192.168.10.24:4:HMI M.S.B.,...
+# Paneles que se conectan al puente: IP -> watchdog_index (4-11). 3 = Server.
+# Formato BRIDGE_STATIONS: "IP:watchdog_index:nombre" separados por coma.
 BRIDGE_STATION_CONFIG: dict = {}
 _stations_env = os.getenv("BRIDGE_STATIONS", "")
 if _stations_env:
@@ -107,16 +124,17 @@ if _stations_env:
                     if w is not None and w >= 6:
                         BRIDGE_STATION_CONFIG[ip] = {**cfg, "watchdog_index": w + 1}
 if not BRIDGE_STATION_CONFIG:
-    # Valores por defecto Mirage (mismo que station_config en Display). Índices 1-based: 4-11 = paneles.
+    # Valores por defecto Mirage (mismo que station_config en Display). Índices 4-11 = paneles.
+    # Panel de fallback a PLC directo: 192.168.10.24 (MSWD).
     BRIDGE_STATION_CONFIG = {
-        "192.168.10.24": {"name": "HMI M.S.B.", "watchdog_index": 4},
-        "192.168.10.206": {"name": "HMI Bridge PC", "watchdog_index": 5},
-        "192.168.10.202": {"name": "HMI Watch Room", "watchdog_index": 6},
-        "192.168.10.198": {"name": "HMI Engine Room Lobby", "watchdog_index": 7},
-        "192.168.10.203": {"name": "HMI Crew Mess", "watchdog_index": 8},
-        "192.168.10.199": {"name": "HMI Chief Engineer Cabin", "watchdog_index": 9},
-        "192.168.10.205": {"name": "HMI Wheelhouse Nav", "watchdog_index": 10},
-        "192.168.10.207": {"name": "HMI Wing Station", "watchdog_index": 11},
+        "192.168.10.24": {"name": "MSWD", "watchdog_index": 4},
+        "192.168.10.198": {"name": "ER Lobby", "watchdog_index": 5},
+        "192.168.10.199": {"name": "Chief Eng Cabin", "watchdog_index": 6},
+        "192.168.10.202": {"name": "WATCHROOM", "watchdog_index": 7},
+        "192.168.10.203": {"name": "Crew Mess", "watchdog_index": 8},
+        "192.168.10.205": {"name": "WH NAV", "watchdog_index": 9},
+        "192.168.10.206": {"name": "Bridge Console BW3", "watchdog_index": 10},
+        "192.168.10.207": {"name": "Wing Station", "watchdog_index": 11},
     }
 
 # Configuración de logging

@@ -1,0 +1,1032 @@
+{
+  "2036": {
+    "description": "ASEA_M_TIKCS",
+    "address": 700,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2037": {
+    "description": "ASEA_M_KVA_CAP",
+    "address": 701,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2038": {
+    "description": "ASEA_M_SYS_STATS",
+    "address": 702,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2039": {
+    "description": "ASEA_M_CONV_POWER",
+    "address": 703,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2040": {
+    "description": "ASEA_M_CONV_LOAD",
+    "address": 704,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2041": {
+    "description": "ASEA_M_CONV_PERCENT",
+    "address": 705,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2042": {
+    "description": "ASEA_M_CONV_OUT_Hz",
+    "address": 706,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2043": {
+    "description": "ASEA_M_CONV_OUT_VAB",
+    "address": 707,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2044": {
+    "description": "ASEA_M_CONV_OUT_VBC",
+    "address": 708,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2045": {
+    "description": "ASEA_M_CONV_OUT_VCA",
+    "address": 709,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2046": {
+    "description": "ASEA_M_CONV_OUT_VA_N",
+    "address": 710,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2047": {
+    "description": "ASEA_M_CONV_OUT_VB_N",
+    "address": 711,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2048": {
+    "description": "ASEA_M_CONV_OUT_VC_N",
+    "address": 712,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2049": {
+    "description": "ASEA_M_CONV_OUT_I_A",
+    "address": 713,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2050": {
+    "description": "ASEA_M_CONV_OUT_I_B",
+    "address": 714,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2051": {
+    "description": "ASEA_M_CONV_OUT_I_C",
+    "address": 715,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2052": {
+    "description": "ASEA_M_CONV_OUT_KW_A",
+    "address": 716,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2053": {
+    "description": "ASEA_M_CONV_OUT_KW_B",
+    "address": 717,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2054": {
+    "description": "ASEA_M_CONV_OUT_KW_C",
+    "address": 718,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2055": {
+    "description": "ASEA_M_CONV_OUT_KVA_A",
+    "address": 719,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2056": {
+    "description": "ASEA_M_CONV_OUT_KVA_B",
+    "address": 720,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2057": {
+    "description": "ASEA_M_CONV_OUT_KVA_C",
+    "address": 721,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2058": {
+    "description": "ASEA_M_CONV_OUT_A_PERCENT",
+    "address": 722,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2059": {
+    "description": "ASEA_M_CONV_OUT_B_PERCENT",
+    "address": 723,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2060": {
+    "description": "ASEA_M_CONV_OUT_C_PERCENT",
+    "address": 724,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2061": {
+    "description": "ASEA_M_CONV_OUT_A_PF",
+    "address": 725,
+    "scale": 100,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2062": {
+    "description": "ASEA_M_CONV_OUT_B_PF",
+    "address": 726,
+    "scale": 100,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2063": {
+    "description": "ASEA_M_CONV_OUT_C_PF",
+    "address": 727,
+    "scale": 100,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2064": {
+    "description": "ASEA_M_SHORE_IN_VAB",
+    "address": 728,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2065": {
+    "description": "ASEA_M_SHORE_IN_VBC",
+    "address": 729,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2066": {
+    "description": "ASEA_M_SHORE_IN_VCA",
+    "address": 730,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2067": {
+    "description": "ASEA_M_SHORE_IN_I_A",
+    "address": 731,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2068": {
+    "description": "ASEA_M_SHORE_IN_I_B",
+    "address": 732,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2069": {
+    "description": "ASEA_M_SHORE_IN_I_C",
+    "address": 733,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2070": {
+    "description": "ASEA_M_SHORE_KW_A",
+    "address": 734,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2071": {
+    "description": "ASEA_M_SHORE_KW_B",
+    "address": 735,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2072": {
+    "description": "ASEA_M_SHORE_KW_C",
+    "address": 736,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2073": {
+    "description": "ASEA_M_SHORE_KVA_A",
+    "address": 737,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2074": {
+    "description": "ASEA_M_SHORE_KVA_B",
+    "address": 738,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2075": {
+    "description": "ASEA_M_SHORE_KVA_C",
+    "address": 739,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2076": {
+    "description": "ASEA_M_SHORE_A_PERCENT",
+    "address": 740,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2077": {
+    "description": "ASEA_M_SHORE_B_PERCENT",
+    "address": 741,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2078": {
+    "description": "ASEA_M_SHORE_C_PERCENT",
+    "address": 742,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2079": {
+    "description": "ASEA_M_STATE_OF_SHIP_BUS",
+    "address": 743,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2080": {
+    "description": "ASEA_M_LAST_TRASFER_STATUS",
+    "address": 744,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2081": {
+    "description": "ASEA_M_LAST_FAILURE_CODE",
+    "address": 745,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2082": {
+    "description": "ASEA_M_ACTIVE_FAILURE_CODE",
+    "address": 746,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2083": {
+    "description": "ASEA_M_RAM_RESET",
+    "address": 747,
+    "scale": "",
+    "type": "digital",
+    "Group": "ASEA",
+    "bit": 0
+  },
+  "2084": {
+    "description": "ASEA_M_IN_CONTACTOR",
+    "address": 748,
+    "scale": "",
+    "type": "digital",
+    "Group": "ASEA",
+    "bit": 0
+  },
+  "2085": {
+    "description": "ASEA_M_OUT_CONTACTOR",
+    "address": 749,
+    "scale": "",
+    "type": "digital",
+    "Group": "ASEA",
+    "bit": 0
+  },
+  "2086": {
+    "description": "ASEA_M_EXT_CB_STATS",
+    "address": 750,
+    "scale": "",
+    "type": "digital",
+    "Group": "ASEA",
+    "bit": 0
+  },
+  "2087": {
+    "description": "ASEA_M_G1_CB_STATS",
+    "address": 751,
+    "scale": "",
+    "type": "digital",
+    "Group": "ASEA",
+    "bit": 0
+  },
+  "2088": {
+    "description": "ASEA_M_G2_CB_STATS",
+    "address": 752,
+    "scale": "",
+    "type": "digital",
+    "Group": "ASEA",
+    "bit": 0
+  },
+  "2089": {
+    "description": "ASEA_M_G3_CB_STATS",
+    "address": 753,
+    "scale": "",
+    "type": "digital",
+    "Group": "ASEA",
+    "bit": 0
+  },
+  "2090": {
+    "description": "ASEA_M_G4_CB_STATS",
+    "address": 754,
+    "scale": "",
+    "type": "digital",
+    "Group": "ASEA",
+    "bit": 0
+  },
+  "2091": {
+    "description": "ASEA_M_ALARM_STATS",
+    "address": 755,
+    "scale": "",
+    "type": "digital",
+    "Group": "ASEA",
+    "bit": 0
+  },
+  "2092": {
+    "description": "ASEA_M_SHORE_CORD_ALARM",
+    "address": 756,
+    "scale": "",
+    "type": "digital",
+    "Group": "ASEA",
+    "bit": 0
+  },
+  "2093": {
+    "description": "ASEA_M_OVERTEMP_ALARM",
+    "address": 757,
+    "scale": "",
+    "type": "digital",
+    "Group": "ASEA",
+    "bit": 0
+  },
+  "2094": {
+    "description": "ASEA_S_TIKCS",
+    "address": 758,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2095": {
+    "description": "ASEA_S_KVA_CAP",
+    "address": 759,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2096": {
+    "description": "ASEA_S_SYS_STATS",
+    "address": 760,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2097": {
+    "description": "ASEA_S_CONV_POWER",
+    "address": 761,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2098": {
+    "description": "ASEA_S_CONV_LOAD",
+    "address": 762,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2099": {
+    "description": "ASEA_S_CONV_PERCENT",
+    "address": 763,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2100": {
+    "description": "ASEA_S_CONV_OUT_Hz",
+    "address": 764,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2101": {
+    "description": "ASEA_S_CONV_OUT_VAB",
+    "address": 765,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2102": {
+    "description": "ASEA_S_CONV_OUT_VBC",
+    "address": 766,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2103": {
+    "description": "ASEA_S_CONV_OUT_VCA",
+    "address": 767,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2104": {
+    "description": "ASEA_S_CONV_OUT_VA_N",
+    "address": 768,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2105": {
+    "description": "ASEA_S_CONV_OUT_VB_N",
+    "address": 769,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2106": {
+    "description": "ASEA_S_CONV_OUT_VC_N",
+    "address": 770,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2107": {
+    "description": "ASEA_S_CONV_OUT_I_A",
+    "address": 771,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2108": {
+    "description": "ASEA_S_CONV_OUT_I_B",
+    "address": 772,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2109": {
+    "description": "ASEA_S_CONV_OUT_I_C",
+    "address": 773,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2110": {
+    "description": "ASEA_S_CONV_OUT_KW_A",
+    "address": 774,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2111": {
+    "description": "ASEA_S_CONV_OUT_KW_B",
+    "address": 775,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2112": {
+    "description": "ASEA_S_CONV_OUT_KW_C",
+    "address": 776,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2113": {
+    "description": "ASEA_S_CONV_OUT_KVA_A",
+    "address": 777,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2114": {
+    "description": "ASEA_S_CONV_OUT_KVA_B",
+    "address": 778,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2115": {
+    "description": "ASEA_S_CONV_OUT_KVA_C",
+    "address": 779,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2116": {
+    "description": "ASEA_S_CONV_OUT_A_PERCENT",
+    "address": 780,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2117": {
+    "description": "ASEA_S_CONV_OUT_B_PERCENT",
+    "address": 781,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2118": {
+    "description": "ASEA_S_CONV_OUT_C_PERCENT",
+    "address": 782,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2119": {
+    "description": "ASEA_S_CONV_OUT_A_PF",
+    "address": 783,
+    "scale": 100,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2120": {
+    "description": "ASEA_S_CONV_OUT_B_PF",
+    "address": 784,
+    "scale": 100,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2121": {
+    "description": "ASEA_S_CONV_OUT_C_PF",
+    "address": 785,
+    "scale": 100,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2122": {
+    "description": "ASEA_S_SHORE_IN_VAB",
+    "address": 786,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2123": {
+    "description": "ASEA_S_SHORE_IN_VBC",
+    "address": 787,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2124": {
+    "description": "ASEA_S_SHORE_IN_VCA",
+    "address": 788,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2125": {
+    "description": "ASEA_S_SHORE_IN_I_A",
+    "address": 789,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2126": {
+    "description": "ASEA_S_SHORE_IN_I_B",
+    "address": 790,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2127": {
+    "description": "ASEA_S_SHORE_IN_I_C",
+    "address": 791,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2128": {
+    "description": "ASEA_S_SHORE_KW_A",
+    "address": 792,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2129": {
+    "description": "ASEA_S_SHORE_KW_B",
+    "address": 793,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2130": {
+    "description": "ASEA_S_SHORE_KW_C",
+    "address": 794,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2131": {
+    "description": "ASEA_S_SHORE_KVA_A",
+    "address": 795,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2132": {
+    "description": "ASEA_S_SHORE_KVA_B",
+    "address": 796,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2133": {
+    "description": "ASEA_S_SHORE_KVA_C",
+    "address": 797,
+    "scale": 10,
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2134": {
+    "description": "ASEA_S_SHORE_A_PERCENT",
+    "address": 798,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2135": {
+    "description": "ASEA_S_SHORE_B_PERCENT",
+    "address": 799,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2136": {
+    "description": "ASEA_S_SHORE_C_PERCENT",
+    "address": 800,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2137": {
+    "description": "ASEA_S_STATE_OF_SHIP_BUS",
+    "address": 801,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2138": {
+    "description": "ASEA_S_LAST_TRASFER_STATUS",
+    "address": 802,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2139": {
+    "description": "ASEA_S_LAST_FAILURE_CODE",
+    "address": 803,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2140": {
+    "description": "ASEA_S_ACTIVE_FAILURE_CODE",
+    "address": 804,
+    "scale": "",
+    "type": "analog",
+    "Group": "ASEA"
+  },
+  "2141": {
+    "description": "ASEA_S_RAM_RESET",
+    "address": 805,
+    "scale": "",
+    "type": "digital",
+    "Group": "ASEA",
+    "bit": 0
+  },
+  "2142": {
+    "description": "ASEA_S_ALARM_STATS",
+    "address": 806,
+    "scale": "",
+    "type": "digital",
+    "Group": "ASEA",
+    "bit": 0
+  },
+  "2143": {
+    "description": "ASEA_S_SHORE_CORD_ALARM",
+    "address": 807,
+    "scale": "",
+    "type": "digital",
+    "Group": "ASEA",
+    "bit": 0
+  },
+  "2144": {
+    "description": "ASEA_S_OVERTEMP_ALARM",
+    "address": 808,
+    "scale": "",
+    "type": "digital",
+    "Group": "ASEA",
+    "bit": 0
+  },
+  "3000": {
+    "description": "PS_V_GEN_L1_L2",
+    "address": 600,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3001": {
+    "description": "PS_V_GEN_L2_L3",
+    "address": 601,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3002": {
+    "description": "PS_V_GEN_L3_L1",
+    "address": 602,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3003": {
+    "description": "PS_F_GEN_L1",
+    "address": 603,
+    "scale": 100,
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3004": {
+    "description": "PS_I_GEN_L1",
+    "address": 604,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3005": {
+    "description": "PS_I_GEN_L2",
+    "address": 605,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3006": {
+    "description": "PS_I_GEN_L3",
+    "address": 606,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3007": {
+    "description": "PS_F_L3",
+    "address": 607,
+    "scale": 100,
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3008": {
+    "description": "PS_P_GEN_L1",
+    "address": 608,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3009": {
+    "description": "PS_P_GEN_L2",
+    "address": 609,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3010": {
+    "description": "PS_P_GEN_L3",
+    "address": 610,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3011": {
+    "description": "PS_P_GEN_TOTAL",
+    "address": 611,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3012": {
+    "description": "PS_S_GEN_TOTAL",
+    "address": 612,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3013": {
+    "description": "PS_P_GEN_AVAILABLE",
+    "address": 613,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3014": {
+    "description": "PS_BB_V_L1_L2",
+    "address": 614,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3015": {
+    "description": "PS_BB_V_L2_L3",
+    "address": 615,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3016": {
+    "description": "PS_BB_V_L3_L1",
+    "address": 616,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3017": {
+    "description": "PS_BB_F_L1",
+    "address": 617,
+    "scale": 100,
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3018": {
+    "description": "SB_V_GEN_L1_L2",
+    "address": 618,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3019": {
+    "description": "SB_V_GEN_L2_L3",
+    "address": 619,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3020": {
+    "description": "SB_V_GEN_L3_L1",
+    "address": 620,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3021": {
+    "description": "SB_F_GEN_L1",
+    "address": 621,
+    "scale": 100,
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3022": {
+    "description": "SB_I_GEN_L1",
+    "address": 622,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3023": {
+    "description": "SB_I_GEN_L2",
+    "address": 623,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3024": {
+    "description": "SB_I_GEN_L3",
+    "address": 624,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3025": {
+    "description": "SB_F_L3",
+    "address": 625,
+    "scale": 100,
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3026": {
+    "description": "SB_P_GEN_L1",
+    "address": 626,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3027": {
+    "description": "SB_P_GEN_L2",
+    "address": 627,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3028": {
+    "description": "SB_P_GEN_L3",
+    "address": 628,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3029": {
+    "description": "SB_P_GEN_TOTAL",
+    "address": 629,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3030": {
+    "description": "SB_S_GEN_TOTAL",
+    "address": 630,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3031": {
+    "description": "SB_P_GEN_AVAILABLE",
+    "address": 631,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3032": {
+    "description": "SB_BB_V_L1_L2",
+    "address": 632,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3033": {
+    "description": "SB_BB_V_L2_L3",
+    "address": 633,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3034": {
+    "description": "SB_BB_V_L3_L1",
+    "address": 634,
+    "scale": "",
+    "type": "analog",
+    "Group": "DEIF"
+  },
+  "3035": {
+    "description": "SB_BB_F_L1",
+    "address": 635,
+    "scale": 100,
+    "type": "analog",
+    "Group": "DEIF"
+  }
+}

@@ -4,8 +4,8 @@ Maneja la creación de tablas y operaciones de base de datos.
 """
 import sqlite3
 import logging
-from datetime import datetime
-from typing import Optional, List, Dict, Any
+from datetime import datetime, timedelta
+from typing import Optional, List, Dict, Any, Tuple
 from contextlib import contextmanager
 
 logger = logging.getLogger(__name__)
@@ -249,6 +249,58 @@ class Database:
         except Exception as e:
             logger.error(f"❌ Error obteniendo último estado de alarma {alarm_id}: {e}")
             return None
+
+    def get_alarm_last_states_batch(self, alarm_ids: List[str]) -> Dict[str, int]:
+        """
+        Obtiene el último estado de varias alarmas en una sola consulta.
+        Returns:
+            Dict alarm_id -> state (solo para alarmas que tienen al menos un registro).
+        """
+        if not alarm_ids:
+            return {}
+        try:
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+                placeholders = ",".join("?" * len(alarm_ids))
+                # Último registro por alarm_id (compatible con SQLite sin window functions)
+                cursor.execute(f"""
+                    SELECT h1.alarm_id, h1.state
+                    FROM alarms_history h1
+                    INNER JOIN (
+                        SELECT alarm_id, MAX(timestamp) AS ts
+                        FROM alarms_history
+                        WHERE alarm_id IN ({placeholders})
+                        GROUP BY alarm_id
+                    ) last ON h1.alarm_id = last.alarm_id AND h1.timestamp = last.ts
+                """, alarm_ids)
+                return {row[0]: row[1] for row in cursor.fetchall()}
+        except Exception as e:
+            logger.error(f"❌ Error obteniendo últimos estados (batch): {e}")
+            return {}
+
+    def insert_alarm_state_changes_batch(
+        self, changes: List[Tuple[str, int, Optional[int]]]
+    ) -> int:
+        """
+        Inserta muchos cambios de estado en una sola transacción.
+        changes: lista de (alarm_id, state, previous_state).
+        Returns:
+            Número de filas insertadas.
+        """
+        if not changes:
+            return 0
+        try:
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.executemany("""
+                    INSERT INTO alarms_history (alarm_id, state, previous_state, timestamp)
+                    VALUES (?, ?, ?, CURRENT_TIMESTAMP)
+                """, [(a, s, p) for a, s, p in changes])
+                conn.commit()
+                return len(changes)
+        except Exception as e:
+            logger.error(f"❌ Error insertando cambios de estado (batch): {e}")
+            return 0
 
     def insert_signal_catalog(self, signal_id: str, signal_name: str = None,
                               description: str = None, group_name: str = None,
@@ -562,10 +614,11 @@ class Database:
                         h.timestamp
                     FROM alarms_history h
                     LEFT JOIN alarms_catalog a ON h.alarm_id = a.alarm_id
-                    WHERE 1=1
+                    WHERE 1=1 AND h.alarm_id != '0'
                 """
                 params = []
-                
+                # Excluir alarma 0 (watchdog interno PLC) de las consultas
+
                 if alarm_id:
                     query += " AND h.alarm_id = ?"
                     params.append(alarm_id)
@@ -595,7 +648,7 @@ class Database:
                     3: "UNTRIGGERED - NOT ACKNOWLEDGE",
                     4: "UNTRIGGERED - ACKNOWLEDGE",
                 }
-                connection_alarm_ids = {"PLC_CONNECTION", "EATON_PLC_CONNECTION"}
+                connection_alarm_ids = {"PLC_CONNECTION"}
 
                 # Convertir a lista de diccionarios
                 result = []
@@ -647,10 +700,10 @@ class Database:
                         SUM(CASE WHEN state = 3 THEN 1 ELSE 0 END) as reset_count,
                         SUM(CASE WHEN state = 4 THEN 1 ELSE 0 END) as acknowledged_reset_count
                     FROM alarms_history
-                    WHERE 1=1
+                    WHERE 1=1 AND alarm_id != '0'
                 """
                 params = []
-                
+
                 if alarm_id:
                     query += " AND alarm_id = ?"
                     params.append(alarm_id)
@@ -680,3 +733,48 @@ class Database:
         except Exception as e:
             logger.error(f"❌ Error obteniendo estadísticas: {e}")
             return {}
+
+    def purge_old_history(self, keep_days: int = 90, vacuum: bool = False) -> Dict[str, int]:
+        """
+        Borra registros antiguos de las 3 tablas _history (retención en días).
+        Útil para evitar que la BD crezca sin límite.
+
+        Args:
+            keep_days: Conservar solo los últimos N días (por defecto 90).
+            vacuum: Si True, ejecuta VACUUM después para recuperar espacio en disco.
+
+        Returns:
+            Dict con número de filas borradas por tabla: alarms_history, events_history, analog_history.
+        """
+        if keep_days < 1:
+            keep_days = 1
+        cutoff = (datetime.utcnow() - timedelta(days=keep_days)).strftime("%Y-%m-%d %H:%M:%S")
+        result = {"alarms_history": 0, "events_history": 0, "analog_history": 0}
+        try:
+            with self._get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(
+                    "DELETE FROM alarms_history WHERE timestamp < ?", (cutoff,)
+                )
+                result["alarms_history"] = cursor.rowcount
+                cursor.execute(
+                    "DELETE FROM events_history WHERE timestamp < ?", (cutoff,)
+                )
+                result["events_history"] = cursor.rowcount
+                cursor.execute(
+                    "DELETE FROM analog_history WHERE timestamp < ?", (cutoff,)
+                )
+                result["analog_history"] = cursor.rowcount
+                conn.commit()
+            if vacuum:
+                with self._get_connection() as conn:
+                    conn.execute("VACUUM")
+                logger.info("✅ Purga completada y VACUUM ejecutado")
+            else:
+                logger.info(
+                    f"✅ Purga completada (antigüedad > {keep_days} días): "
+                    f"alarms={result['alarms_history']}, events={result['events_history']}, analog={result['analog_history']}"
+                )
+        except Exception as e:
+            logger.error(f"❌ Error en purge_old_history: {e}")
+        return result

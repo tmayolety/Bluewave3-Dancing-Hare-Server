@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="Alarms History API",
-    description="API para consultar el histórico de cambios de estado de alarmas",
+    description="API histórico: alarmas, eventos y señales analógicas (catálogos e histórico)",
     version="1.0.0"
 )
 
@@ -39,19 +39,22 @@ async def root():
     return {
         "name": "Alarms History API",
         "version": "1.0.0",
-        "description": "API para consultar el histórico de cambios de estado de alarmas",
+        "description": "API histórico: alarmas, eventos y señales analógicas",
         "endpoints": {
-            "history": "/api/alarms/history",
-            "alarm_history": "/api/alarms/{alarm_id}/history",
-            "statistics": "/api/alarms/statistics",
+            "alarms_history": "/api/alarms/history",
+            "alarm_history_by_id": "/api/alarms/{alarm_id}/history",
+            "alarms_statistics": "/api/alarms/statistics",
+            "alarms_catalog": "/api/alarms/catalog",
             "events_history": "/api/events",
-            "analog_history": "/api/signals/analog/history",
-            "analog_catalog": "/api/signals/analog/catalog",
+            "events_catalog": "/api/events/catalog",
+            "signals_analog_history": "/api/signals/analog/history",
+            "signals_analog_catalog": "/api/signals/analog/catalog",
+            "health": "/health",
             "docs": "/docs"
         }
     }
 
-@app.get("/api/alarms/history")
+@app.get("/api/alarms/history", tags=["Alarmas"])
 async def get_alarms_history(
     limit: int = Query(100, ge=1, le=1000, description="Número máximo de registros a retornar"),
     offset: int = Query(0, ge=0, description="Offset para paginación"),
@@ -110,7 +113,7 @@ async def get_alarms_history(
         logger.error(f"❌ Error obteniendo histórico: {e}")
         raise HTTPException(status_code=500, detail=f"Error interno del servidor: {str(e)}")
 
-@app.get("/api/alarms/{alarm_id}/history")
+@app.get("/api/alarms/{alarm_id}/history", tags=["Alarmas"])
 async def get_alarm_history(
     alarm_id: str,
     limit: int = Query(100, ge=1, le=1000, description="Número máximo de registros a retornar"),
@@ -142,7 +145,7 @@ async def get_alarm_history(
         logger.error(f"❌ Error obteniendo histórico de alarma {alarm_id}: {e}")
         raise HTTPException(status_code=500, detail=f"Error interno del servidor: {str(e)}")
 
-@app.get("/api/alarms/statistics")
+@app.get("/api/alarms/statistics", tags=["Alarmas"])
 async def get_alarms_statistics(
     alarm_id: Optional[str] = Query(None, description="ID de alarma específica para filtrar"),
     start_date: Optional[str] = Query(None, description="Fecha de inicio (ISO format)"),
@@ -190,7 +193,7 @@ async def get_alarms_statistics(
         logger.error(f"❌ Error obteniendo estadísticas: {e}")
         raise HTTPException(status_code=500, detail=f"Error interno del servidor: {str(e)}")
 
-@app.get("/api/alarms/catalog")
+@app.get("/api/alarms/catalog", tags=["Alarmas"])
 async def get_alarms_catalog():
     """
     Obtiene el catálogo completo de alarmas.
@@ -234,7 +237,7 @@ async def get_alarms_catalog():
         logger.error(f"❌ Error obteniendo catálogo: {e}")
         raise HTTPException(status_code=500, detail=f"Error interno del servidor: {str(e)}")
 
-@app.get("/api/events")
+@app.get("/api/events", tags=["Eventos"])
 async def get_events_history(
     limit: int = Query(100, ge=1, le=5000, description="Número máximo de registros a retornar"),
     offset: int = Query(0, ge=0, description="Offset para paginación"),
@@ -269,15 +272,53 @@ async def get_events_history(
             end_date=end_dt
         )
 
-        # Mantener formato simple para el frontend existente
-        return history
+        return {
+            "success": True,
+            "count": len(history),
+            "limit": limit,
+            "offset": offset,
+            "data": history
+        }
     except HTTPException:
         raise
     except Exception as e:
         logger.error(f"❌ Error obteniendo histórico de eventos: {e}")
         raise HTTPException(status_code=500, detail=f"Error interno del servidor: {str(e)}")
 
-@app.get("/api/signals/analog/history")
+@app.get("/api/events/catalog", tags=["Eventos"])
+async def get_events_catalog():
+    """
+    Obtiene el catálogo completo de eventos.
+    """
+    try:
+        with db._get_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute("""
+                SELECT event_id, description, group_name, signal_id, operator, condition_value, delay, number_array, position
+                FROM events_catalog
+                ORDER BY event_id
+            """)
+            rows = cursor.fetchall()
+            catalog = [
+                {
+                    "event_id": row["event_id"],
+                    "description": row["description"],
+                    "group": row["group_name"],
+                    "signal_id": row["signal_id"],
+                    "operator": row["operator"],
+                    "condition": row["condition_value"],
+                    "delay": row["delay"],
+                    "number_array": row["number_array"],
+                    "position": row["position"],
+                }
+                for row in rows
+            ]
+            return {"success": True, "count": len(catalog), "data": catalog}
+    except Exception as e:
+        logger.error("Error obteniendo catálogo de eventos: %s", e)
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/api/signals/analog/history", tags=["Señales analógicas"])
 async def get_analog_history(
     limit: Optional[int] = Query(None, ge=1, le=5000, description="Número máximo de registros a retornar"),
     offset: int = Query(0, ge=0, description="Offset para paginación"),
@@ -359,7 +400,7 @@ async def get_analog_history(
         logger.error(f"❌ Error obteniendo histórico analógico: {e}")
         raise HTTPException(status_code=500, detail=f"Error interno del servidor: {str(e)}")
 
-@app.get("/api/signals/analog/catalog")
+@app.get("/api/signals/analog/catalog", tags=["Señales analógicas"])
 async def get_analog_catalog():
     """
     Obtiene el catálogo de señales analógicas.
@@ -419,19 +460,21 @@ async def get_analog_catalog():
         logger.error(f"❌ Error obteniendo catálogo analógico: {e}")
         raise HTTPException(status_code=500, detail=f"Error interno del servidor: {str(e)}")
 
-@app.get("/health")
+@app.get("/health", tags=["Sistema"])
 async def health_check():
-    """Endpoint de salud para verificar que el servidor está funcionando"""
+    """Endpoint de salud: verifica que el servidor y la BD responden."""
+    try:
+        with db._get_connection() as conn:
+            conn.execute("SELECT 1")
+        db_status = "connected"
+    except Exception as e:
+        logger.warning("Health check DB: %s", e)
+        db_status = "error"
     return {
-        "status": "healthy",
-        "database": "connected"
+        "status": "healthy" if db_status == "connected" else "degraded",
+        "database": db_status
     }
 
 if __name__ == "__main__":
     import uvicorn
-    logger.info("🚀 === API SERVER DE HISTÓRICO DE ALARMAS ===")
-    logger.info("")
-    logger.info(f"📖 Documentación disponible en: http://{API_HOST}:{API_PORT}/docs")
-    logger.info(f"🔌 API disponible en: http://{API_HOST}:{API_PORT}/api")
-    logger.info("")
     uvicorn.run(app, host=API_HOST, port=API_PORT)

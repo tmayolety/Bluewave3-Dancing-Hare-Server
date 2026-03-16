@@ -12,7 +12,7 @@ Lista de lo necesario para el cambio de arquitectura (Server = único cliente OP
 - [x] iFbkActiveStation → engine_room_active / bridge_active en signals_cache
 - [x] Bombas (GlobalFdDv udiTotalHours) → signals_cache
 - [x] arrEvents → historiador (process_event_update)
-- [x] Arrays de terceros (consilium, navigation, asea, aventics, murphy) → signals_cache
+- [x] Arrays de terceros (THIRD_PARTY_ARRAYS; actualmente vacío) → signals_cache
 
 ### Escrituras / comandos
 - [x] openLimitEdit, closeLimitEdit, resetLimitError
@@ -53,4 +53,4 @@ Lista de lo necesario para el cambio de arquitectura (Server = único cliente OP
 
 ## Resumen
 
-La arquitectura está alineada con el Display (array único arrRealValues, UI_arrInhibitInput, mismos comandos y formato WebSocket). Tras actualizar el Server con las mismas prácticas que Maraya (documentación, update_to_opt.sh, BRIDGE_PERFORMANCE, logs [ALARM]/[ACQ]/[WS]/[PERF]), el puente Mirage está listo para producción.
+La arquitectura está alineada con el Display (array único arrRealValues, UI_arrInhibitInput, mismos comandos y formato WebSocket). Tras actualizar el Server con las mismas prácticas que Mirage (documentación, update_to_opt.sh, BRIDGE_PERFORMANCE, logs [ALARM]/[ACQ]/[WS]/[PERF]), el puente Mirage está listo para producción.

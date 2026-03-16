@@ -1,672 +1,562 @@
 {
   "1": {
+    "address": 1,
     "description": "Hydrophone Pump 1 Running",
-    "group": "MSB Starters",
-    "signalId": "1",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "2": {
+    "address": 2,
     "description": "Hydrophone Pump 1 Local switch enabled",
-    "group": "MSB Starters",
-    "signalId": "2",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "3": {
+    "address": 3,
     "description": "Hydrophone Pump 2  Running",
-    "group": "MSB Starters",
-    "signalId": "3",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "4": {
+    "address": 4,
     "description": "Hydrophone Pump 2 Local switch enabled",
-    "group": "MSB Starters",
-    "signalId": "4",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "5": {
+    "address": 5,
     "description": "Sanitary Pump 1  Running",
-    "group": "MSB Starters",
-    "signalId": "5",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "6": {
+    "address": 6,
     "description": "Sanitary Pump 1 Local switch enabled",
-    "group": "MSB Starters",
-    "signalId": "6",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "7": {
+    "address": 7,
     "description": "Sanitary Pump 2  Running",
-    "group": "MSB Starters",
-    "signalId": "7",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "8": {
+    "address": 8,
     "description": "Sanitary Pump 2 Local switch enabled",
-    "group": "MSB Starters",
-    "signalId": "8",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "9": {
+    "address": 9,
     "description": "Calorifier 1  Running",
-    "group": "MSB Starters",
-    "signalId": "9",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "10": {
+    "address": 10,
     "description": "Calorifier 2  Running",
-    "group": "MSB Starters",
-    "signalId": "11",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "11": {
+    "address": 11,
     "description": "Calorifier 3  Running",
-    "group": "MSB Starters",
-    "signalId": "13",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "12": {
+    "address": 12,
     "description": "Calorifier 4  Running",
-    "group": "MSB Starters",
-    "signalId": "15",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "13": {
+    "address": 13,
     "description": "Bilge Pump  Running",
-    "group": "MSB Starters",
-    "signalId": "17",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "14": {
+    "address": 14,
     "description": "Bilge Pump Manual/Auto feedback",
-    "group": "MSB Starters",
-    "signalId": "18",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "15": {
+    "address": 15,
     "description": "Fire Pump  Running",
-    "group": "MSB Starters",
-    "signalId": "19",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "16": {
+    "address": 16,
     "description": "Fire Pump Manual/Auto feedback",
-    "group": "MSB Starters",
-    "signalId": "20",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "17": {
+    "address": 17,
     "description": "Grey Water 1  Running",
-    "group": "MSB Starters",
-    "signalId": "21",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "18": {
+    "address": 18,
     "description": "Grey Water Manual/Auto feedback",
-    "group": "MSB Starters",
-    "signalId": "22",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "19": {
+    "address": 19,
     "description": "Grey Water 2  Running",
-    "group": "MSB Starters",
-    "signalId": "23",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "20": {
+    "address": 20,
     "description": "Grey Water 2 Manual/Auto feedback",
-    "group": "MSB Starters",
-    "signalId": "24",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "21": {
+    "address": 21,
     "description": "Air Compressor ER  Running",
-    "group": "MSB Starters",
-    "signalId": "25",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "22": {
+    "address": 22,
     "description": "Air Compressor ER Manual/Auto feedback",
-    "group": "MSB Starters",
-    "signalId": "26",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "23": {
+    "address": 23,
     "description": "Black Water OB Discharge  Running",
-    "group": "MSB Starters",
-    "signalId": "27",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "24": {
+    "address": 24,
     "description": "Black Water OB Discharge Manual/Auto feedback",
-    "group": "MSB Starters",
-    "signalId": "28",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "25": {
+    "address": 25,
     "description": "Fuel transfer Pump  Running",
-    "group": "MSB Starters",
-    "signalId": "31",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "26": {
+    "address": 26,
     "description": "Fuel transfer Pump Manual/Auto feedback",
-    "group": "MSB Starters",
-    "signalId": "32",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "27": {
+    "address": 27,
     "description": "Hot Water Circ. Pump 1  Running",
-    "group": "MSB Starters",
-    "signalId": "33",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "28": {
+    "address": 28,
     "description": "Hot Water Circ. Pump 1 Manual/Auto feedback",
-    "group": "MSB Starters",
-    "signalId": "34",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "29": {
+    "address": 29,
     "description": "Hot Water Circ. Pump 2  Running",
-    "group": "MSB Starters",
-    "signalId": "35",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "30": {
+    "address": 30,
     "description": "Hot Water Circ. Pump 2 Manual/Auto feedback",
-    "group": "MSB Starters",
-    "signalId": "36",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "31": {
+    "address": 31,
     "description": "Clean Oil Pump  Running",
-    "group": "MSB Starters",
-    "signalId": "37",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "32": {
+    "address": 32,
     "description": "Clean Oil Pump Manual/Auto feedback",
-    "group": "MSB Starters",
-    "signalId": "38",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "33": {
+    "address": 33,
     "description": "Dirty Oil Pump  Running",
-    "group": "MSB Starters",
-    "signalId": "39",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "34": {
+    "address": 34,
     "description": "Dirty Oil Pump Manual/Auto feedback",
-    "group": "MSB Starters",
-    "signalId": "40",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "35": {
+    "address": 35,
     "description": "ER Fwd Water Tight Door",
-    "group": "Doors",
-    "signalId": "47",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "36": {
+    "address": 36,
     "description": "Oily Water Separator In Service",
-    "group": "ERM",
-    "signalId": "49",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "ERM",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "37": {
+    "address": 37,
     "description": "Hamman Sewage Main Switch On",
-    "group": "Machinery",
-    "signalId": "51",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Machinery",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "38": {
+    "address": 38,
     "description": "Hamman Sewage Release Transfer",
-    "group": "Machinery",
-    "signalId": "54",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Machinery",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "39": {
+    "address": 39,
     "description": "Door Engine Room Deck Entrance",
-    "group": "Doors",
-    "signalId": "59",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "40": {
+    "address": 40,
     "description": "Engine Room Aft Water Tight Door",
-    "group": "Doors",
-    "signalId": "195",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "41": {
+    "address": 41,
     "description": "Steering Gear 1 Pump Running Feedback",
-    "group": "Machinery",
-    "signalId": "230",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Machinery",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "42": {
+    "address": 42,
     "description": "Steering Gear 2 Pump Running Feedback",
-    "group": "Machinery",
-    "signalId": "236",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Machinery",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "43": {
+    "address": 43,
     "description": "Water Tight Doors Aft Deck Hatch",
-    "group": "Doors",
-    "signalId": "242",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "44": {
+    "address": 44,
     "description": "Water Tight Door Laz Port Door",
-    "group": "Doors",
-    "signalId": "243",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "45": {
+    "address": 45,
     "description": "Water Tight Door Laz STBD Door",
-    "group": "Doors",
-    "signalId": "244",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "46": {
+    "address": 46,
     "description": "Water Tight Doors Passarelle Hatch",
-    "group": "Doors",
-    "signalId": "245",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "47": {
+    "address": 47,
     "description": "AFT Sliding Doors",
-    "group": "Doors",
-    "signalId": "277",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "48": {
+    "address": 48,
     "description": "Water Tight Door Crew Area",
-    "group": "Doors",
-    "signalId": "420",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "49": {
+    "address": 49,
     "description": "Alarm Ack Panel (Crew Mess)",
-    "group": "Electric",
-    "signalId": "421",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Electric",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "50": {
+    "address": 50,
     "description": "Alarm Ack Panel (Chief Engineers Cabin)",
-    "group": "Electric",
-    "signalId": "422",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Electric",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "51": {
+    "address": 51,
     "description": "Water Tight Doors Crew FWD Escape",
-    "group": "Doors",
-    "signalId": "474",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "52": {
+    "address": 52,
     "description": "Door Crew Entrance",
-    "group": "Doors",
-    "signalId": "501",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "53": {
+    "address": 53,
     "description": "Master Cabin Escape Hatch",
-    "group": "Doors",
-    "signalId": "502",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "54": {
+    "address": 54,
     "description": "Door Port Bridge Entrance",
-    "group": "Doors",
-    "signalId": "503",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "55": {
+    "address": 55,
     "description": "Door STBD Bridge Entrance",
-    "group": "Doors",
-    "signalId": "504",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "56": {
+    "address": 56,
     "description": "Door STBD Main Deck Door",
-    "group": "Doors",
-    "signalId": "512",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "57": {
+    "address": 57,
     "description": "Alarm Ack Panel (Bridge)",
-    "group": "Electric",
-    "signalId": "511",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Electric",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "58": {
+    "address": 58,
     "description": "Sky Lounge Doors",
-    "group": "Doors",
-    "signalId": "558",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "59": {
+    "address": 59,
     "description": "Chain Locker Water Tight Hatch",
-    "group": "Doors",
-    "signalId": "475",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "60": {
+    "address": 60,
     "description": "Door SB Main Deck Guest Corridor",
-    "group": "Doors",
-    "signalId": "505",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "Doors",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "61": {
+    "address": 61,
     "description": "Alarm ACK Pushbutton Watch Room",
-    "group": "AMS",
-    "signalId": "98",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "AMS",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "62": {
+    "address": 62,
     "description": "Alarm ACK Pushbutton Engine Control Room",
-    "group": "AMS",
-    "signalId": "99",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "AMS",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "63": {
+    "address": 63,
     "description": "Black Water Pump 2 Running",
-    "group": "MSB Starters",
-    "signalId": "16",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "MSB Starters",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "64": {
+    "address": 64,
     "description": "PLC 1 Error",
-    "group": "AMS",
-    "signalId": "",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "AMS",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "65": {
+    "address": 65,
     "description": "PLC 2 Error",
-    "group": "AMS",
-    "signalId": "",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "AMS",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "66": {
+    "address": 66,
     "description": "CANopen Error",
-    "group": "AMS",
-    "signalId": "",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "AMS",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   },
   "67": {
+    "address": 67,
     "description": "Server Error",
-    "group": "AMS",
-    "signalId": "",
-    "operator": "==",
-    "condition": "1",
-    "delay": "0",
-    "numberArray": "",
-    "position": ""
+    "Group": "AMS",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
+  },
+  "68": {
+    "address": 68,
+    "description": "Spare",
+    "Group": "AMS",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
+  },
+  "69": {
+    "address": 69,
+    "description": "Spare",
+    "Group": "AMS",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
+  },
+  "70": {
+    "address": 70,
+    "description": "Spare",
+    "Group": "AMS",
+    "condition": "==",
+    "valueCondition": 1,
+    "bit": 0
   }
 }

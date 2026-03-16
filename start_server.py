@@ -1,8 +1,8 @@
 """
 Script principal para iniciar el servidor de datos históricos.
-- Con USE_BRIDGE=1: inicia el puente OPC UA (única conexión al PLC) + API REST.
+- Con USE_BRIDGE=1: inicia el puente Modbus TCP (única conexión al PLC) + API REST.
   Los paneles Display se conectan por WebSocket al Server; el historiador recibe datos del puente.
-- Sin USE_BRIDGE: inicia el monitor de alarmas (conexión directa al PLC) + API REST (comportamiento anterior).
+- Sin USE_BRIDGE: inicia el monitor de alarmas (conexión directa al PLC por Modbus) + API REST.
 """
 import asyncio
 import logging
@@ -26,7 +26,6 @@ api_server = None
 
 def signal_handler(sig, frame):
     """Maneja señales de interrupción (Ctrl+C)"""
-    logger.info("🛑 Recibida señal de interrupción. Cerrando servidores...")
     if bridge:
         bridge.stop()
     if monitor:
@@ -39,12 +38,11 @@ def signal_handler(sig, frame):
 def run_api():
     """Ejecuta el servidor API"""
     global api_server
-    logger.info(f"🚀 Iniciando API server en http://{API_HOST}:{API_PORT}")
     uvicorn.run(app, host=API_HOST, port=API_PORT, log_level="info")
 
 
 async def run_bridge():
-    """Inicia el puente OPC UA (única conexión al PLC) y WebSocket para paneles."""
+    """Inicia el puente Modbus TCP (única conexión al PLC) y WebSocket para paneles."""
     global monitor, bridge
     from plc_bridge import PLCBridge
     monitor = AlarmMonitor()
@@ -55,9 +53,7 @@ async def run_bridge():
     except asyncio.CancelledError:
         pass
     except Exception as e:
-        logger.error(f"❌ Error en puente: {e}")
-        import traceback
-        logger.error(traceback.format_exc())
+        raise
 
 
 async def run_monitor():
@@ -76,21 +72,15 @@ async def main():
     signal.signal(signal.SIGINT, signal_handler)
     signal.signal(signal.SIGTERM, signal_handler)
 
-    logger.info("🚀 === SERVIDOR DE DATOS HISTÓRICOS ===")
-    logger.info("")
     if USE_BRIDGE:
-        logger.info("📡 Modo PUENTE: una sola conexión OPC UA al PLC; paneles conectan por WebSocket aquí.")
-        logger.info("")
         import threading
         api_thread = threading.Thread(target=run_api, daemon=True)
         api_thread.start()
         try:
             await run_bridge()
         except asyncio.CancelledError:
-            logger.info("🛑 Puente cancelado")
+            pass
     else:
-        logger.info("📊 Iniciando monitor de alarmas y API REST...")
-        logger.info("")
         import threading
         api_thread = threading.Thread(target=run_api, daemon=True)
         api_thread.start()
@@ -105,8 +95,6 @@ if __name__ == "__main__":
     try:
         asyncio.run(main())
     except KeyboardInterrupt:
-        logger.info("🛑 Servidor detenido por el usuario")
+        pass
     except Exception as e:
-        logger.error(f"❌ Error crítico: {e}")
-        import traceback
-        logger.error(traceback.format_exc())
+        logger.error("Error crítico: %s", e)

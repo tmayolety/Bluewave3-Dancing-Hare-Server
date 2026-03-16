@@ -4,8 +4,8 @@
 # Para PostgreSQL: psycopg2-binary
 # Para MySQL: mysql-connector-python
 
-# OPC UA Client para conectar directamente al PLC
-opcua==0.98.13
+# Modbus TCP para conectar al PLC (sustituye OPC UA)
+pymodbus==3.6.9
 
 # API REST
 fastapi==0.104.1
